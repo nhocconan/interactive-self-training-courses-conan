@@ -3,199 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ghi chép về AI và hệ ra quyết định · @nhocconan</title>
-<meta name="description" content="Tự học cách dùng AI, xây agent và thiết kế hệ ra quyết định qua bài giải thích, ví dụ, sơ đồ và bài thực hành.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<title>Lộ trình tự học AI: dùng AI, xây agent, thiết kế hệ ra quyết định · Tiến Lê</title>
+<meta name="description" content="14 khóa tự học tương tác bằng tiếng Việt, xếp thành 4 lộ trình: dùng AI trong công việc, kỹ nghệ agent, chuyên sâu RAG và fine-tuning, dữ liệu và hệ ra quyết định.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lộ trình tự học AI · 14 khóa tương tác">
+<meta property="og:description" content="Dùng AI trong công việc, xây agent có kiểm thử, RAG, fine-tuning và hệ ra quyết định. Miễn phí, chạy ngay trên trình duyệt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a2540'/%3E%3Cpath d='M7 22h6l3-6 3 6h6' fill='none' stroke='%236ea8ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Design tokens — theo chuẩn nhà (interactive-course-builder). Light mặc định, dark qua toggle (persisted). */
+/* Tokens theo chuẩn khóa học: light mặc định, dark qua nút gạt (lưu localStorage). */
 :root{
-  --accent-2:#2563eb;
-  --bg:#ffffff; --surface:#ffffff; --surface-2:#f1f5f9;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f4f6fa; --surface-3:#eaeef5;
   --border:#e2e8f0; --border-strong:#cbd5e1;
-  --ink:#0a2540; --ink-2:#475569; --ink-3:#64748b;
+  --ink:#0a2540; --ink-2:#425466; --ink-3:#5b6b80;
+  --accent:#1d4ed8; --accent-soft:#e8efff;
+  --t-work:#0f766e; --t-eng:#1d4ed8; --t-deep:#7c3aed; --t-dec:#b45309;
+  --t-work-soft:#e6f4f2; --t-eng-soft:#e8efff; --t-deep-soft:#f1ebfe; --t-dec-soft:#fbf0e3;
+  --done:#15803d;
+  --shadow:0 1px 2px rgba(10,37,64,.06),0 8px 24px -12px rgba(10,37,64,.18);
   --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
 }
 [data-mode="dark"]{
-  --bg:#0b1526; --surface:#101d33; --surface-2:#16253f;
-  --border:#243a5e; --border-strong:#2f4a75;
-  --ink:#e8eefb; --ink-2:#aebdd6; --ink-3:#8296b4;
-  --accent-2:#6ea8ff;
+  --bg:#0b1526; --surface:#101d33; --surface-2:#132340; --surface-3:#1a2d4f;
+  --border:#243a5e; --border-strong:#33507e;
+  --ink:#e8eefb; --ink-2:#b4c2da; --ink-3:#93a5c2;
+  --accent:#7cb0ff; --accent-soft:#16294a;
+  --t-work:#2dd4bf; --t-eng:#7cb0ff; --t-deep:#b69cfb; --t-dec:#f5b544;
+  --t-work-soft:#0f2b2d; --t-eng-soft:#16294a; --t-deep-soft:#231d45; --t-dec-soft:#2e2414;
+  --done:#4ade80;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--accent-2)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:6px}
-.wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
-.topbar{border-bottom:1px solid var(--border);background:var(--bg)}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px}
-.brand{font-weight:600;color:var(--ink-2);text-decoration:none}
-.mode-toggle{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:6px;background:none;color:var(--ink-2);cursor:pointer}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;font-feature-settings:"cv11","ss01"}
+::selection{background:var(--accent-soft);color:var(--ink)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{left:12px}
+
+/* Top bar */
+.topbar{border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:16px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.top-nav{display:flex;align-items:center;gap:4px}
+.top-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px;border-radius:6px}
+.top-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.mode-toggle{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--ink-2);cursor:pointer}
 .mode-toggle:hover{background:var(--surface-2)}
 .mode-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .mode-toggle .sun,[data-mode="dark"] .mode-toggle .moon{display:none}
 [data-mode="dark"] .mode-toggle .sun{display:block}
-.hero{padding:clamp(28px,4vw,56px) 0 22px}
-.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance}
-.hero p{margin-top:10px;color:var(--ink-2);font-size:17px}
-.route-map{display:flex;flex-wrap:wrap;gap:2px 24px;padding:4px 0;border-block:1px solid var(--border)}
-.route-map a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--ink-2);text-underline-offset:4px}
-.catalog-group{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2.7fr);gap:40px;margin:40px 0 56px;scroll-margin-top:24px}
-.catalog-group h2{font-size:clamp(21px,2vw,27px);line-height:1.25;letter-spacing:-.017em;text-wrap:balance}
-.card{padding:18px 0;border-bottom:1px solid var(--border)}
-.card:first-child{padding-top:0}
-.card h3{font-size:20px;line-height:1.35;letter-spacing:-.01em;text-wrap:pretty}
-.card h3 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--border-strong);text-underline-offset:4px}
-.card h3 a:hover,.card h3 a:focus-visible{color:var(--accent-2);text-decoration:underline;text-underline-offset:3px}
-.card p{margin-top:5px;font-size:16px;color:var(--ink-2)}
-.card .course-meta{margin-top:5px;font-size:14px}
-footer{margin-top:auto;border-top:1px solid var(--border);padding:18px 0;font-size:14px;color:var(--ink-2)}
+
+/* Hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin-top:18px;color:var(--ink-2);font-size:clamp(17px,1.5vw,19px);max-width:58ch;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:14px;background:var(--surface-2);overflow:hidden}
+.facts div{padding:16px 18px;border-right:1px solid var(--border)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--ink-2)}
+.resume{margin-top:14px;display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.resume.on{display:flex}
+.resume p{font-size:15px;color:var(--ink-2);flex:1;min-width:200px}
+.resume p b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+.btn:hover{opacity:.9}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Section heads */
+.sec{padding:clamp(36px,5vw,64px) 0 0;scroll-margin-top:64px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.sec-head p{color:var(--ink-2);max-width:60ch;margin-top:6px}
+
+/* Persona picker */
+.starts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.start{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.start:hover{border-color:var(--border-strong);box-shadow:var(--shadow);transform:translateY(-2px)}
+.start .who{font-weight:700;font-size:17px;letter-spacing:-.01em;line-height:1.3}
+.start .why{font-size:14.5px;color:var(--ink-2);flex:1}
+.start .go{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--tc);display:flex;align-items:center;gap:6px}
+.start .go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.start:hover .go svg{transform:translateX(3px)}
+.start .dot{width:10px;height:10px;border-radius:50%;background:var(--tc)}
+
+/* Route map */
+.map{border:1px solid var(--border);border-radius:18px;background:var(--surface-2);padding:clamp(18px,3vw,32px)}
+.line{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;padding:18px 0;border-bottom:1px dashed var(--border-strong)}
+.line:first-child{padding-top:4px}
+.line:last-child{border-bottom:0;padding-bottom:4px}
+.line-name{display:flex;gap:10px;align-items:flex-start}
+.line-name .swatch{flex:none;margin-top:6px;width:22px;height:6px;border-radius:3px;background:var(--tc)}
+.line-name b{display:block;font-size:16px;line-height:1.3}
+.line-name span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.stops{list-style:none;display:flex;position:relative;gap:0}
+.stop{position:relative;flex:1 1 0;min-width:0;padding-right:12px}
+.stop:not(:last-child)::before{content:"";position:absolute;left:13px;right:-13px;top:11px;height:4px;background:var(--tc);opacity:.85}
+.stops.branch .stop:not(:last-child)::before{background:repeating-linear-gradient(90deg,var(--tc) 0 10px,transparent 10px 18px)}
+.stop a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);border-radius:8px;padding-bottom:4px}
+.stop .txt{display:flex;flex-direction:column;gap:3px}
+.stop .node{position:relative;width:26px;height:26px;border-radius:50%;background:var(--surface);border:4px solid var(--tc);display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.stop .node::after{content:"";position:absolute;inset:3px;border-radius:50%;background:conic-gradient(var(--tc) calc(var(--p,0)*1%),transparent 0)}
+.stop.done .node{background:var(--tc)}
+.stop.done .node::after{display:none}
+.stop .node svg{position:relative;z-index:1;width:12px;height:12px;fill:none;stroke:var(--surface);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;display:none}
+.stop.done .node svg{display:block}
+.stop a:hover .node{transform:scale(1.15)}
+.stop .nm{font-weight:600;font-size:14.5px;line-height:1.3;text-wrap:balance}
+.stop a:hover .nm{color:var(--tc);text-decoration:underline;text-underline-offset:3px}
+.stop .meta{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.map-note{margin-top:14px;font-size:14px;color:var(--ink-3)}
+
+/* Course list */
+.track{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,3fr);gap:clamp(20px,4vw,48px);padding:clamp(28px,4vw,40px) 0;border-top:1px solid var(--border);scroll-margin-top:64px}
+.track-head h3{font-size:21px;line-height:1.25;letter-spacing:-.015em;display:flex;align-items:center;gap:10px}
+.track-head h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--tc);flex:none}
+.track-head p{margin-top:8px;font-size:15px;color:var(--ink-2)}
+.courses{list-style:none;display:flex;flex-direction:column;gap:10px}
+.course{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:var(--surface);transition:border-color .2s,box-shadow .2s}
+.course:hover{border-color:var(--border-strong);box-shadow:var(--shadow)}
+.course h3,.course h4{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.course h3 a,.course h4 a{color:var(--ink);text-decoration:none}
+.course h3 a::after,.course h4 a::after{content:"";position:absolute;inset:0}
+.course{position:relative}
+.course h3 a:hover,.course h4 a:hover{color:var(--tc);text-decoration:underline}
+.course .desc{grid-column:1/2;font-size:15.5px;color:var(--ink-2);max-width:72ch}
+.course .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--border)}
+.tag.lv{background:var(--tsoft);color:var(--ink);border-color:transparent;font-weight:600}
+.course .side{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:120px}
+.bar{width:120px;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--tc);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.pct{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.course .out{grid-column:1/-1;font-size:14px;color:var(--ink-2);margin-top:4px}
+.course .out b{color:var(--ink);font-weight:600}
+.en{position:relative;z-index:1;font-size:13px;font-weight:600}
+
+.t-work{--tc:var(--t-work);--tsoft:var(--t-work-soft)}
+.t-eng{--tc:var(--t-eng);--tsoft:var(--t-eng-soft)}
+.t-deep{--tc:var(--t-deep);--tsoft:var(--t-deep-soft)}
+.t-dec{--tc:var(--t-dec);--tsoft:var(--t-dec-soft)}
+
+/* How to learn */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:8px 0 0}
+.how h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.how p{font-size:15px;color:var(--ink-2)}
+
+footer{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--border);padding:22px 0;font-size:14px;color:var(--ink-2)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer a{color:inherit}
-@media(max-width:740px){
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;align-items:start}
+  .starts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .line{grid-template-columns:1fr;gap:14px}
+  .track{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:640px){
   .wrap{width:calc(100% - 32px)}
-  .catalog-group{display:block;margin:28px 0 36px}
-  .catalog-group h2{margin:0 0 18px}
-  .route-map{column-gap:18px}
+  .top-nav a.opt{display:none}
+  .starts{grid-template-columns:1fr}
+  .facts b{font-size:22px}
+  .facts div{padding:12px 14px}
+  .stops{flex-direction:column;gap:14px}
+  .stop:not(:last-child)::before{left:11px;right:auto;top:13px;bottom:-27px;width:4px;height:auto}
+  .stops.branch .stop:not(:last-child)::before{background:repeating-linear-gradient(180deg,var(--tc) 0 10px,transparent 10px 18px)}
+  .stop{padding-right:0}
+  .stop a{flex-direction:row;align-items:center;gap:12px}
+  .stop .node{flex:none}
+  .course{grid-template-columns:1fr;padding:16px}
+  .course .side{grid-row:auto;grid-column:1;flex-direction:row;align-items:center;min-width:0}
+  .course .desc{grid-column:1}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="https://tienle.com">Tiến Lê</a>
-    <button class="mode-toggle" id="modeToggle" type="button" aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
-    </button>
+    <nav class="top-nav" aria-label="Điều hướng trang">
+      <a class="opt" href="#bat-dau">Bắt đầu</a>
+      <a class="opt" href="#lo-trinh">Lộ trình</a>
+      <a href="#khoa-hoc">Khóa học</a>
+      <button class="mode-toggle" id="modeToggle" type="button" aria-label="Chuyển sang giao diện tối">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+      </button>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <header class="hero">
-    <h1>Khóa học về AI và hệ ra quyết định</h1>
-    <p>14 khóa tự học, từ kiểm chứng câu trả lời của AI đến thiết kế hệ thống ra quyết định.</p>
-  </header>
-  <nav class="route-map" aria-label="Đến nhóm khóa học">
-    <a href="#nen-tang">Nền tảng</a>
-    <a href="#ung-dung">Ứng dụng AI</a>
-    <a href="#quyet-dinh">Ra quyết định</a>
-  </nav>
-
-  <section class="catalog-group" id="nen-tang">
-    <h2>Kiến thức nền</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a class="go" href="ai-practical-playbook.html">Practical AI</a></h3>
-        <p>Giao một việc cụ thể cho ChatGPT, Claude hoặc Gemini. Kiểm lại trích dẫn, tính lại số liệu và chọn những tệp có thể chia sẻ trước khi dùng kết quả.</p>
-        <p class="course-meta">19 bài · <a href="ai-practical-playbook.en.html" hreflang="en" lang="en" aria-label="English edition: Practical AI">English</a></p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="ai-work-agents-practical-guide.html">AI Work Agents</a></h3>
-        <p>Giao một công việc văn phòng nhiều bước cho agent. Chọn tệp được phép đọc, giới hạn thao tác trên ứng dụng và đối chiếu bản bàn giao với yêu cầu ban đầu.</p>
-        <p class="course-meta">14 bài</p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="ai-agent-operational-training.html">Vận hành AI Agent</a></h3>
-        <p>Chạy thử một nhiệm vụ trong môi trường cách ly. Xác định lúc nào agent cần xin phép, ghi lại các bước đã chạy và khôi phục khi công việc bị gián đoạn.</p>
-        <p class="course-meta">23 bài · <a href="ai-agent-operational-training.en.html" hreflang="en" lang="en" aria-label="English edition: Vận hành AI Agent">English</a></p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="context-harness-engineering.html">Context &amp; Harness Engineering</a></h3>
-        <p>Chọn thông tin gửi vào mỗi lượt gọi mô hình. Theo dõi cách Claude Code và Codex dùng công cụ, lưu trạng thái và tiếp tục công việc sau lỗi.</p>
-        <p class="course-meta">17 bài · Cần kiến thức lập trình · <a href="context-harness-engineering.en.html" hreflang="en" lang="en" aria-label="English edition: Context &amp; Harness Engineering">English</a></p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="agent-reliability-evaluation.html">Agent Reliability &amp; Evaluation</a></h3>
-        <p>Lập bộ ca kiểm thử từ một nhiệm vụ thực tế. Đọc nhật ký để tìm bước gây lỗi và dùng kết quả chấm để quyết định có mở rộng triển khai hay không.</p>
-        <p class="course-meta">19 bài</p>
-      </article>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Tự học AI theo lộ trình, <em>từ dùng đúng đến xây hệ thống</em></h1>
+      <p class="lede">Mỗi khóa là một trang tương tác chạy ngay trên trình duyệt: tình huống thật, sơ đồ, câu hỏi kiểm tra và bài thực hành có đáp án. Chọn điểm xuất phát theo việc bạn đang làm, rồi đi tiếp theo tuyến.</p>
+    </div>
+    <div>
+      <div class="facts" role="list">
+        <div role="listitem"><b>14</b><span>khóa, 4 lộ trình</span></div>
+        <div role="listitem"><b id="fact-lessons">270</b><span>bài học</span></div>
+        <div role="listitem"><b>5</b><span>khóa có bản tiếng Anh</span></div>
+      </div>
+      <div class="resume" id="resume" aria-live="polite">
+        <p id="resume-text"></p>
+        <a class="btn" id="resume-link" href="#">Học tiếp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </section>
 
-  <section class="catalog-group" id="ung-dung">
-    <h2>Xây ứng dụng AI</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a class="go" href="ai-application-engineering.html">Xây ứng dụng AI có kiểm thử</a></h3>
-        <p>Chạy bài thực hành đặt phụ tùng bằng Python và SQLite ngay trên máy. Viết bước kiểm tra đề xuất, thử gửi lại yêu cầu sau lỗi và dùng SQL để kiểm số đơn đã tạo.</p>
-        <p class="course-meta">12 bài · Cần Python và SQL cơ bản</p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="loop-engineering.html">Loop Engineering</a></h3>
-        <p>Thiết kế vòng lặp có điều kiện dừng và bộ kiểm tra độc lập. Thử thay đổi số agent, số lượt chạy và quan sát chi phí trong mô phỏng.</p>
-        <p class="course-meta">12 bài · Học sau Context &amp; Harness</p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="mcp-tool-layer.html">MCP &amp; Tool Layer</a></h3>
-        <p>Theo dõi một yêu cầu từ ứng dụng qua MCP client đến server. Thiết kế đầu vào, quyền truy cập và phản hồi lỗi cho công cụ mà agent sẽ gọi.</p>
-        <p class="course-meta">18 bài · Học sau Context &amp; Harness</p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="rag-information-retrieval-course.html">RAG, Layer by Layer</a></h3>
-        <p>Tìm nguyên nhân một chatbot trả lời thiếu căn cứ. So sánh cách chia tài liệu, kết hợp tìm kiếm từ khóa với vector và xếp hạng lại kết quả trên cùng bộ câu hỏi.</p>
-        <p class="course-meta">21 bài · <a href="rag-information-retrieval-course.en.html" hreflang="en" lang="en" aria-label="English edition: RAG, Layer by Layer">English</a></p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="llm-finetuning.html">LLM Fine-tuning &amp; Model Customization</a></h3>
-        <p>Dùng bộ đánh giá để chọn giữa sửa prompt, bổ sung tài liệu và huấn luyện thêm. Tách dữ liệu, thử LoRA hoặc QLoRA rồi so sánh kết quả với mô hình ban đầu.</p>
-        <p class="course-meta">17 bài · Cần Python</p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="agentic-software-development.html">Agentic Software Development</a></h3>
-        <p>Chia một thay đổi phần mềm cho nhiều agent. Bàn giao đúng phiên bản mã, kiểm bản sửa và nối lại công việc sau gián đoạn.</p>
-        <p class="course-meta">26 bài · Cần kinh nghiệm phát triển phần mềm · <a href="agentic-software-development.en.html" hreflang="en" lang="en" aria-label="English edition: Agentic Software Development">English</a></p>
-      </article>
+  <section class="sec" id="bat-dau" aria-labelledby="start-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="start-title">Bắt đầu từ đâu?</h2>
+        <p>Chọn mô tả gần với công việc của bạn nhất. Mỗi điểm xuất phát dẫn vào một tuyến trên bản đồ bên dưới.</p>
+      </div>
+    </div>
+    <div class="starts">
+      <a class="start t-work" href="ai-practical-playbook.html">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="who">Tôi dùng AI cho việc văn phòng</span>
+        <span class="why">Viết brief, kiểm nguồn và số liệu, rồi giao việc nhiều bước cho agent mà không cần viết code.</span>
+        <span class="go">Practical AI <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="start t-eng" href="context-harness-engineering.html">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="who">Tôi là kỹ sư, muốn xây agent</span>
+        <span class="why">Bắt đầu từ cách mô hình nhận context và cách harness gọi công cụ, rồi học đo và gác cổng trước khi ship.</span>
+        <span class="go">Context &amp; Harness <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="start t-eng" href="#cto">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="who">Tôi là tech lead hoặc CTO</span>
+        <span class="why">Năm khóa chọn lọc để quyết định kiến trúc, đo chất lượng agent và đưa coding agent vào quy trình của team.</span>
+        <span class="go">Xem lộ trình CTO <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="start t-dec" href="dss-datawarehouse-idss-course.html">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="who">Tôi làm dữ liệu hoặc BI</span>
+        <span class="why">Từ kho dữ liệu có đối soát đến hệ ra quyết định biết khi nào phải dừng và hỏi người.</span>
+        <span class="go">DSS &amp; Data Warehouse <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
   </section>
 
-  <section class="catalog-group" id="quyet-dinh">
-    <h2>Dữ liệu và quyết định</h2>
-    <div class="grid">
-      <article class="card">
-        <h3><a class="go" href="dss-datawarehouse-idss-course.html">Kho dữ liệu và hệ hỗ trợ quyết định</a></h3>
-        <p>Thiết kế kho dữ liệu cho một hệ thống bán lẻ. Theo dõi dữ liệu từ giao dịch gốc đến báo cáo, rồi xét ảnh hưởng của độ bất định lên quyết định nhập hàng.</p>
-        <p class="course-meta">21 bài</p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="decision-intelligence-agentic-systems.html">Agentic Decision Systems</a></h3>
-        <p>So sánh các chính sách ra quyết định trên dữ liệu đã ghi nhận. Phân biệt dự báo với tác động của một hành động và thử phân bổ ngân sách khi nguồn lực có hạn.</p>
-        <p class="course-meta">23 bài · Học sau DSS &amp; Data Warehouse</p>
-      </article>
-      <article class="card">
-        <h3><a class="go" href="typed-decision-systems-jev.html">Typed Decision Systems với JEV</a></h3>
-        <p>Biểu diễn phán đoán bằng các kiểu Choice, Score và Noul trong Jev. Kiểm tra độ tin cậy và quyền thực thi trước khi đưa kết quả vào ứng dụng.</p>
-        <p class="course-meta">18 bài · Cần kiến thức API</p>
-      </article>
+  <section class="sec" id="lo-trinh" aria-labelledby="map-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="map-title">Bản đồ lộ trình</h2>
+        <p>Đi từ trái sang phải trên mỗi tuyến. Vòng tròn tự tô theo tiến độ bạn đã đánh dấu trong từng khóa.</p>
+      </div>
+    </div>
+    <div class="map" id="map"></div>
+    <p class="map-note">Số giờ là ước tính cho việc đọc và làm phần thực hành chính. Đường nét đứt là nhánh tùy chọn: học khi công việc cần.</p>
+  </section>
+
+  <section class="sec" id="cto" aria-labelledby="cto-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="cto-title">Lộ trình cho tech lead và CTO</h2>
+        <p>Khoảng 45 giờ. Mỗi khóa kết thúc bằng một sản phẩm bạn mang về dùng cho team, nên có thể dừng sau bất kỳ khóa nào mà vẫn có kết quả.</p>
+      </div>
+    </div>
+    <ol class="courses" id="cto-list"></ol>
+  </section>
+
+  <section class="sec" id="khoa-hoc" aria-labelledby="all-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="all-title">Tất cả khóa học</h2>
+        <p>Mỗi khóa học độc lập được. Phần "Cần trước" là gợi ý, không phải điều kiện.</p>
+      </div>
+    </div>
+    <div id="tracks"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-title">
+    <div class="sec-head"><h2 id="how-title">Cách học hiệu quả với các khóa này</h2></div>
+    <div class="how">
+      <div><h3>Làm trước khi đọc tiếp</h3><p>Mỗi bài có phần dự đoán hoặc bài tập. Trả lời trước rồi mới mở đáp án: nhớ lâu hơn hẳn so với chỉ đọc.</p></div>
+      <div><h3>Mang việc thật vào</h3><p>Phần thực hành dùng dữ liệu giả lập. Sau mỗi phần, thử lại trên một việc của chính bạn, với dữ liệu được phép dùng.</p></div>
+      <div><h3>Tiến độ lưu trên máy bạn</h3><p>Bấm "Đánh dấu hoàn thành" ở cuối mỗi bài. Tiến độ lưu trong trình duyệt này, không gửi đi đâu, và hiện lại trên bản đồ.</p></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Tiến Lê</span>
-    <span><a href="https://x.com/nhocconan">X</a> · <a href="https://github.com/nhocconan">GitHub</a> · <a href="https://tienle.com">tienle.com</a></span>
+    <span>© 2026 Tiến Lê · Nội dung tự học, miễn phí</span>
+    <span><a href="https://x.com/nhocconan">X</a> · <a href="https://github.com/nhocconan/interactive-self-training-courses-conan">GitHub</a> · <a href="https://tienle.com">tienle.com</a></span>
   </div>
 </footer>
 
 <script>
 (function(){
+  /* ---------- Theme: light mặc định, dark khi người dùng chọn (lưu lại) ---------- */
   var KEY='courses-hub-mode', root=document.documentElement, btn=document.getElementById('modeToggle');
   function apply(mode){
     root.setAttribute('data-mode',mode);
-    var action=mode==='dark'?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối';
-    btn.setAttribute('aria-label',action);
-    btn.title=action;
+    var a=mode==='dark'?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối';
+    btn.setAttribute('aria-label',a); btn.title=a;
   }
   var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
-  apply(saved==='dark'||saved==='light'?saved:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  apply(saved==='dark'?'dark':'light');
   btn.addEventListener('click',function(){
     var next=root.getAttribute('data-mode')==='dark'?'light':'dark';
     apply(next); try{localStorage.setItem(KEY,next);}catch(e){}
   });
+
+  /* ---------- Catalog data (số bài = mảng LESSONS của từng khóa, gồm bài tổng kết) ---------- */
+  function ids(spec){ // "m1:3,m2:2" -> ["m1-l1","m1-l2","m1-l3","m2-l1","m2-l2"]
+    var out=[]; spec.split(',').forEach(function(p){var a=p.split(':');for(var i=1;i<=+a[1];i++)out.push(a[0]+'-l'+i);});
+    return out;
+  }
+  var C={
+    playbook:{f:'ai-practical-playbook.html',en:'ai-practical-playbook.en.html',slug:'ai-practical-playbook',slugEn:'ai-practical-playbook-en',
+      n:'Practical AI',lv:'Cơ bản',h:6,
+      d:'Giao một việc cụ thể cho ChatGPT, Claude hoặc Gemini. Kiểm lại trích dẫn, tính lại số liệu và chọn tệp được phép chia sẻ trước khi dùng kết quả.',
+      pre:'Không cần',out:'một bản brief, bảng kiểm nguồn và một phép tính đã đối chiếu'},
+    work:{f:'ai-work-agents-practical-guide.html',slug:'ai-work-agents-practical-guide',v2:true,
+      n:'AI Work Agents',lv:'Cơ bản',h:6,
+      d:'Giao một việc văn phòng nhiều bước cho agent. Chọn tệp được phép đọc, giới hạn thao tác và đối chiếu bản bàn giao với yêu cầu ban đầu.',
+      pre:'Practical AI',out:'một việc đã giao cho agent, có ranh giới quyền và biên bản kết quả'},
+    ops:{f:'ai-agent-operational-training.html',en:'ai-agent-operational-training.en.html',slug:'ai-agent-operational-training',
+      n:'Vận hành AI Agent',lv:'Trung cấp',h:6,
+      d:'Chạy một việc nghiệp vụ trong môi trường cách ly. Xác định lúc agent cần xin phép, ghi lại các bước đã chạy và khôi phục khi bị gián đoạn.',
+      pre:'AI Work Agents',out:'một quy trình staging có dòng nhận/loại rõ ràng và cách khôi phục'},
+    ctx:{f:'context-harness-engineering.html',en:'context-harness-engineering.en.html',slug:'context-harness-engineering',
+      n:'Context & Harness Engineering',lv:'Nâng cao',h:12,
+      d:'Chọn thông tin gửi vào mỗi lượt gọi mô hình. Theo dõi cách Claude Code và Codex dùng công cụ, lưu trạng thái và tiếp tục sau lỗi.',
+      pre:'Biết lập trình',out:'một runtime có context theo phạm vi, công cụ và tác động được bảo vệ'},
+    rel:{f:'agent-reliability-evaluation.html',slug:'agent-reliability-eval',
+      n:'Agent Reliability & Evaluation',lv:'Nâng cao',h:5,
+      d:'Lập bộ ca kiểm thử từ một nhiệm vụ thật. Đọc nhật ký để tìm bước gây lỗi và dùng kết quả chấm để quyết định có mở rộng triển khai hay không.',
+      pre:'Có một agent hoặc tác vụ để đo',out:'bộ eval giữ riêng, danh sách ca lỗi và một cổng rollout'},
+    lab:{f:'ai-application-engineering.html',slug:'ai-application-engineering',
+      n:'Xây ứng dụng AI có kiểm thử',lv:'Trung cấp',h:6,
+      d:'Bài thực hành đặt phụ tùng bằng Python và SQLite chạy ngay trên máy. Viết bước kiểm tra đề xuất của model, thử gửi lại sau lỗi và dùng SQL để kiểm số đơn đã tạo.',
+      pre:'Python, JSON, Git, SQL cơ bản',out:'một workflow offline có cổng duyệt và hành vi crash/replay đã kiểm'},
+    mcp:{f:'mcp-tool-layer.html',slug:'mcp-tool-layer',
+      n:'MCP & Tool Layer',lv:'Nâng cao',h:5,
+      d:'Theo một yêu cầu từ ứng dụng qua MCP client đến server theo spec 2026-07-28. Thiết kế đầu vào, quyền truy cập và phản hồi lỗi cho công cụ mà agent sẽ gọi.',
+      pre:'Context & Harness',out:'một hợp đồng công cụ có phiên bản, kiểm quyền và kiểm lỗi'},
+    loop:{f:'loop-engineering.html',slug:'loop-engineering',
+      n:'Loop Engineering',lv:'Nâng cao',h:10,
+      d:'Thiết kế vòng lặp agent có điều kiện dừng và bộ kiểm tra độc lập. Thử thay đổi số agent, số lượt chạy và xem chi phí thay đổi trong mô phỏng.',
+      pre:'Context & Harness, Reliability',out:'một vòng lặp có biên, verifier độc lập và trạng thái để chạy lại'},
+    asd:{f:'agentic-software-development.html',en:'agentic-software-development.en.html',slug:'agentic-software-development',
+      n:'Agentic Software Development',lv:'Nâng cao',h:12,
+      d:'Chia một thay đổi phần mềm cho nhiều coding agent. Bàn giao đúng phiên bản mã, kiểm bản sửa, đo năng suất thật và nối lại công việc sau gián đoạn.',
+      pre:'Context & Harness, kinh nghiệm phát triển phần mềm',out:'playbook cho repo của team và một thay đổi code review được'},
+    rag:{f:'rag-information-retrieval-course.html',en:'rag-information-retrieval-course.en.html',slug:'rag-layer-by-layer',
+      n:'RAG, Layer by Layer',lv:'Nâng cao',h:9,
+      d:'Tìm nguyên nhân một chatbot trả lời thiếu căn cứ. So sánh cách chia tài liệu, kết hợp tìm theo từ khóa với vector và xếp hạng lại trên cùng bộ câu hỏi.',
+      pre:'Tìm kiếm cơ bản, Reliability',out:'baseline có qrels, một ablation và phép thử quyền truy cập theo tenant'},
+    ft:{f:'llm-finetuning.html',slug:'llm-finetuning',
+      n:'LLM Fine-tuning',lv:'Nâng cao',h:5,
+      d:'Dùng bộ đánh giá để chọn giữa sửa prompt, bổ sung tài liệu và huấn luyện thêm. Tách dữ liệu, thử LoRA hoặc QLoRA rồi so với mô hình ban đầu.',
+      pre:'Có baseline prompt/context, Python',out:'bộ dữ liệu tách đúng cách và một phép so sánh ghép cặp với baseline'},
+    dss:{f:'dss-datawarehouse-idss-course.html',slug:'dss-dw-idss',
+      n:'Kho dữ liệu & hệ hỗ trợ quyết định',lv:'Trung cấp',h:7,
+      d:'Thiết kế kho dữ liệu cho một shop bán đa sàn. Theo dữ liệu từ giao dịch gốc đến báo cáo, rồi xét ảnh hưởng của độ bất định lên quyết định nhập hàng.',
+      pre:'Dữ liệu và lập trình cơ bản',out:'một thiết kế quyết định và dữ liệu, ghi rõ độ bất định và giới hạn bằng chứng'},
+    typed:{f:'typed-decision-systems-jev.html',slug:'typed-decision-systems-jev',
+      n:'Typed Decision Systems',lv:'Trung cấp',h:7,
+      d:'Tách phán đoán đầu ra đóng (chọn nhãn, chấm thang, có/không) khỏi quyền và hành động. Đo, chọn ngưỡng và rollout nó như một thành phần production.',
+      pre:'Gọi API, thống kê cơ bản',out:'một bộ chọn có kiểu, kiểm chính sách, hiệu chuẩn, shadow eval và quay lui'},
+    ads:{f:'decision-intelligence-agentic-systems.html',slug:'agentic-decision-systems',
+      n:'Agentic Decision Systems',lv:'Chuyên sâu',h:14,
+      d:'So sánh các chính sách ra quyết định trên dữ liệu đã ghi nhận. Phân biệt dự báo với tác động của một hành động và phân bổ ngân sách khi nguồn lực có hạn.',
+      pre:'DSS, Typed Decisions, thống kê',out:'hợp đồng quyết định, estimand, sổ bằng chứng và đường dừng khi không chắc'}
+  };
+  var L={ // lesson ids khớp mảng LESSONS
+    playbook:ids('m1:4,m2:4,m3:4,m4:3,m5:3,m6:1'), work:ids('m1:2,m2:3,m3:4,m4:3,m5:1,m6:1'),
+    ops:ids('m1:4,m2:4,m3:3,m4:3,m5:5,m6:1,m7:2,m8:1'),
+    ctx:['m1-l1','m2-l1','m2-l2','m3-l1','m3-l2','m4-l1','m5-l1','m5-l2','m6-l1','m6-l2','m7-l1','m8-l1','m9-l1','m10-l1','m11-l1','m12-l1','m13-l1','m14-l1'],
+    rel:ids('m1:3,m2:3,m3:4,m4:3,m5:4,m6:2,m7:1'), lab:ids('m1:2,m2:2,m3:2,m4:2,m5:3,m6:2'),
+    mcp:ids('m1:3,m2:3,m3:2,m4:3,m5:5,m6:2,m7:1'),
+    loop:['m1-l1','m2-l1','m3-l1','m4-l1','m5-l1','m5-l2','m6-l1','m6-l2','m6-l3','m7-l1','m8-l1','m9-l1','m10-l1'],
+    asd:ids('m1:3,m2:3,m3:4,m4:3,m5:11,m6:3,m7:1'), rag:ids('m1:4,m2:4,m3:6,m4:7,m5:1,m6:1'),
+    ft:ids('m1:3,m2:3,m3:3,m4:3,m5:3,m6:2,m7:1'), dss:ids('m1:3,m2:3,m3:3,m4:4,m5:4,m6:3,m7:1'),
+    typed:ids('m1:2,m2:4,m3:4,m4:4,m5:3,m6:1'), ads:ids('m1:3,m2:4,m3:5,m4:6,m5:3,m6:2')
+  };
+  var TRACKS=[
+    {k:'t-work',id:'tuyen-cong-viec',n:'Dùng AI trong công việc',s:'Không cần viết code',
+     p:'Dùng chatbot và agent của công ty đúng cách: biết câu trả lời từ đâu ra, giao việc có giới hạn quyền, kiểm bằng chứng trước khi gửi.',stops:['playbook','work','ops']},
+    {k:'t-eng',id:'tuyen-ky-nghe',n:'Kỹ nghệ agent',s:'Lõi cho kỹ sư và CTO',
+     p:'Từ context và harness, qua đo lường và cổng an toàn, đến tool, vòng lặp tự chạy và cách cả team làm việc cùng coding agent.',stops:['ctx','rel','lab','mcp','loop','asd']},
+    {k:'t-deep',id:'tuyen-chuyen-sau',n:'Chuyên sâu theo nhu cầu',s:'Nhánh tùy chọn',branch:true,
+     p:'Học khi sản phẩm cần: truy xuất tài liệu nội bộ có trích nguồn, hoặc tinh chỉnh mô hình khi prompt và context đã hết dư địa.',stops:['rag','ft']},
+    {k:'t-dec',id:'tuyen-quyet-dinh',n:'Dữ liệu và quyết định',s:'Cho data, BI và kiến trúc sư',
+     p:'Từ số liệu tin được, qua phán đoán có kiểu và ngưỡng, đến hệ ra quyết định có bằng chứng nhân quả và quyền tự chủ theo bậc.',stops:['dss','typed','ads']}
+  ];
+  var CTO=['ctx','rel','asd','mcp','typed'];
+
+  /* ---------- Progress từ localStorage (key do từng khóa ghi: ai-course:<slug>[:v2]:<lessonId>) ---------- */
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function countDone(slug,list,v2){var n=0;list.forEach(function(id){if(get('ai-course:'+slug+(v2?':v2:':':')+id)==='done')n++;});return n;}
+  var total=0;
+  Object.keys(C).forEach(function(k){
+    var c=C[k], list=L[k]; c.total=list.length; total+=list.length;
+    var d=countDone(c.slug,list,c.v2); if(c.slugEn)d=Math.max(d,countDone(c.slugEn,list,false));
+    c.done=d; c.p=Math.round(d*100/list.length);
+  });
+  document.getElementById('fact-lessons').textContent=total;
+
+  var ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function progLabel(c){return c.done?(c.done===c.total?'Đã xong':c.done+'/'+c.total+' bài'):c.total+' bài';}
+
+  /* Route map */
+  var map=document.getElementById('map'), mh='';
+  TRACKS.forEach(function(t){
+    mh+='<div class="line '+t.k+'"><div class="line-name"><span class="swatch" aria-hidden="true"></span><div><b>'+t.n+'</b><span>'+t.s+'</span></div></div>';
+    mh+='<ol class="stops'+(t.branch?' branch':'')+'" aria-label="Tuyến '+t.n+'">';
+    t.stops.forEach(function(k){var c=C[k];
+      mh+='<li class="stop'+(c.p===100?' done':'')+'" style="--p:'+c.p+'"><a href="'+c.f+'" aria-label="'+esc(c.n)+', '+c.lv+', khoảng '+c.h+' giờ, '+(c.done?'đã học '+c.done+' trên '+c.total+' bài':c.total+' bài')+'">'
+        +'<span class="node" aria-hidden="true">'+CHECK+'</span><span class="txt"><span class="nm">'+esc(c.n)+'</span><span class="meta">~'+c.h+' giờ · '+progLabel(c)+'</span></span></a></li>';
+    });
+    mh+='</ol></div>';
+  });
+  map.innerHTML=mh;
+
+  /* Course rows */
+  function row(k,trackKey,tag){
+    var c=C[k];
+    return '<li class="course '+trackKey+'"><div><'+tag+'><a href="'+c.f+'">'+esc(c.n)+'</a></'+tag+'></div>'
+      +'<div class="side"><span class="pct">'+(c.done?c.p+'% · '+c.done+'/'+c.total:'Chưa bắt đầu')+'</span><span class="bar" role="img" aria-label="Tiến độ '+c.p+'%"><i style="width:'+c.p+'%"></i></span></div>'
+      +'<p class="desc">'+esc(c.d)+'</p>'
+      +'<p class="out"><b>Mang về:</b> '+esc(c.out)+'.</p>'
+      +'<div class="tags"><span class="tag lv">'+c.lv+'</span><span class="tag">'+c.total+' bài</span><span class="tag">~'+c.h+' giờ</span><span class="tag">Cần trước: '+esc(c.pre)+'</span>'
+      +(c.en?'<a class="en" href="'+c.en+'" hreflang="en" lang="en" aria-label="English edition: '+esc(c.n)+'">English</a>':'')+'</div></li>';
+  }
+  var th='';
+  TRACKS.forEach(function(t){
+    th+='<section class="track '+t.k+'" id="'+t.id+'" aria-labelledby="'+t.id+'-h"><div class="track-head"><h3 id="'+t.id+'-h">'+t.n+'</h3><p>'+t.p+'</p></div><ol class="courses">';
+    t.stops.forEach(function(k){th+=row(k,t.k,'h4');});
+    th+='</ol></section>';
+  });
+  document.getElementById('tracks').innerHTML=th;
+  var trackOf={}; TRACKS.forEach(function(t){t.stops.forEach(function(k){trackOf[k]=t.k;});});
+  document.getElementById('cto-list').innerHTML=CTO.map(function(k){return row(k,trackOf[k],'h3');}).join('');
+
+  /* Resume: khóa đang học dở có tiến độ cao nhất */
+  var cur=null; Object.keys(C).forEach(function(k){var c=C[k]; if(c.done&&c.done<c.total&&(!cur||c.p>C[cur].p))cur=k;});
+  var all=0; Object.keys(C).forEach(function(k){all+=C[k].done;});
+  if(all){
+    var r=document.getElementById('resume'); r.classList.add('on');
+    var doneCourses=Object.keys(C).filter(function(k){return C[k].p===100;}).length;
+    document.getElementById('resume-text').innerHTML='Bạn đã học <b>'+all+'</b> bài'+(doneCourses?', xong <b>'+doneCourses+'</b> khóa':'')+'.'+(cur?' Đang dở: <b>'+esc(C[cur].n)+'</b> ('+C[cur].done+'/'+C[cur].total+').':'');
+    var link=document.getElementById('resume-link');
+    if(cur)link.href=C[cur].f; else link.style.display='none';
+  }
 })();
 </script>
 </body>

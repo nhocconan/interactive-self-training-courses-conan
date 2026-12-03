@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- TRANSLATION_PARENT: vi LOCALE: vi LAST_SYNCED: 2026-11-13 SIBLINGS: context-harness-engineering.en.html -->
+<!-- TRANSLATION_PARENT: vi LOCALE: vi LAST_SYNCED: 2026-12-03 SIBLINGS: context-harness-engineering.en.html -->
 <!-- Context & Harness Engineering — Vietnamese · house standard (interactive-course-builder) · theme: midnight -->
 <html lang="vi">
 <head>
@@ -325,7 +325,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
       <div class="hero">
         <div class="hero-inner">
           <h1>Context &amp; Harness Engineering</h1>
-          <p class="hero-sub">Lần theo một lượt gọi công cụ bị lỗi, từ chỉ dẫn và dữ liệu mô hình nhận được đến lúc thực thi. Dựa vào trace để xác định cần sửa prompt, dữ liệu truy xuất hay quyền gọi công cụ.</p>
+          <p class="hero-sub">Chẩn đoán và thiết kế hệ AI theo ba lớp prompt, context và harness: kiểm soát ngân sách chú ý, prompt caching, vòng đời bộ nhớ, giới hạn vòng lặp và quyền thực thi ở tầng runtime.</p>
           <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
             <a class="btn btn-primary" id="start-btn">Bắt đầu học</a>
             <a class="btn btn-ghost" href="#curriculum">Xem lộ trình</a>
@@ -345,31 +345,36 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
           <table>
             <thead><tr><th style="width:220px">Thuật ngữ</th><th class="detail-column">Nghĩa (như dùng trong khoá)</th></tr></thead>
             <tbody>
-              <tr><td><strong>Context window</strong></td><td>Toàn bộ chuỗi token mô hình nhìn thấy trong một lượt suy luận (forward pass) — system prompt, tool, tài liệu, lịch sử, message hiện tại.</td></tr>
-              <tr><td><strong>Context rot</strong></td><td>Tên gọi cho hiện tượng nhiều model dùng context kém ổn định hơn khi input dài; mức giảm phụ thuộc model, task, vị trí và nhiễu. Nguồn của tên gọi này là báo cáo <em>Context Rot</em> (Chroma, 07/2025), đo trên 18 LLM mà theo chính báo cáo là "including the state-of-the-art GPT-4.1, Claude 4, Gemini 2.5, and Qwen3 models": bốn cái tên đó là phần mới nhất của danh sách, không phải cả 18. Không có model đời 2026.</td></tr>
-              <tr><td><strong>Attention budget</strong></td><td>Một mental model hữu ích: mỗi token mới thêm cả tín hiệu lẫn cạnh tranh. Đây không phải đồng hồ đo chính thức trong API.</td></tr>
-              <tr><td><strong>Lost in the middle</strong></td><td>Kết quả thực nghiệm cho thấy thông tin ở giữa input dài có thể được dùng kém hơn đầu hoặc cuối; không phải mọi model/task đều có cùng một đường chữ U. Bài gốc (TACL, 2024) đo trên model đời 2023 — hãy đọc như cảnh báo thiết kế, không phải số liệu cho model bạn đang chạy.</td></tr>
-              <tr><td><strong>Prompt caching / prefix</strong></td><td>Tái sử dụng xử lý cho phần <em>prefix đã render</em> trùng nhau tới một cache boundary hợp lệ. Mỗi provider khác nhau về breakpoint, TTL và giá; nguyên tắc bền là prefix ổn định trước, suffix biến thiên sau.</td></tr>
-              <tr><td><strong>Tool registry</strong></td><td>Danh mục tool có sẵn. Nạp upfront đưa định nghĩa vào context; API deferred loading giữ toàn bộ định nghĩa deferred bên ngoài tới khi tìm thấy. Claude Code dùng chỉ mục tên tool và server instructions. Đo request thật.</td></tr>
-              <tr><td><strong>JIT retrieval</strong></td><td>Lấy thông tin <em>khi cần</em> qua tool search thay vì nạp sẵn tất cả — giảm token, tăng độ chính xác.</td></tr>
-              <tr><td><strong>Compaction</strong></td><td>Tóm tắt-và-reset lịch sử hội thoại đã phình để lấy lại ngân sách token và chống context rot.</td></tr>
-              <tr><td><strong>Working memory / scratchpad</strong></td><td>State agent được ghi ra file/ghi chú bên ngoài thay vì giữ hết trong cửa sổ context.</td></tr>
-              <tr><td><strong>Subagent</strong></td><td>Agent con chạy việc nặng trong ngữ cảnh cô lập, chỉ trả tóm tắt gọn về agent cha.</td></tr>
-              <tr><td><strong>Provenance</strong></td><td>Nguồn gốc + mức tin cậy/authority + freshness của một mảnh context: ai tạo, nó được phép override loại claim nào, và còn đúng tới lúc nào.</td></tr>
-              <tr><td><strong>Trust boundary / untrusted context</strong></td><td>Ranh giới giữa chỉ dẫn bạn chủ động tin cậy và nội dung agent chỉ đang đọc. Web, email, tài liệu, RAG chunk và tool output mặc định là dữ liệu; chúng không tự cấp quyền chỉ vì bên trong viết dưới dạng mệnh lệnh.</td></tr>
-              <tr><td><strong>Write gate</strong></td><td>Cổng kiểm chứng đặt trước một fact được ghi vào bộ nhớ dài hạn — chỉ cái đã qua verifier hoặc người mới được vào, để một lần hiểu nhầm không bám lại mọi phiên sau.</td></tr>
-              <tr><td><strong>Structured output</strong></td><td>Ép mô hình trả về theo schema (JSON) để hạ tầng tiêu thụ được &amp; kiểm định được.</td></tr>
-              <tr><td><strong>Harness</strong></td><td>Toàn bộ runtime quanh mô hình: tool, loop, memory, recovery, observability, authorization — nơi tính năng AI thành sản phẩm.</td></tr>
-              <tr><td><strong>Hook</strong></td><td>Điểm móc trong harness tự động chạy hành động (ví dụ chạy test sau mỗi edit) mà không cần model chủ động gọi.</td></tr>
-              <tr><td><strong>MCP / ToolSearch</strong></td><td>MCP là một chuẩn kết nối tool bên ngoài vào agent; tool search/deferred loading giữ phần lớn schema ngoài model context cho tới khi cần, hạ thuế token registry.</td></tr>
-              <tr><td><strong>Programmatic tool calling</strong></td><td>Cho model viết code để chain, lọc hoặc aggregate nhiều tool call trong sandbox, nhờ đó kết quả trung gian không phải chui hết vào lịch sử hội thoại.</td></tr>
+              <tr><td><strong>Context window</strong></td><td>Cửa sổ ngữ cảnh là toàn bộ chuỗi token mô hình nhìn thấy trong một lượt suy luận (forward pass), gồm system prompt, định nghĩa tool, tài liệu, lịch sử và yêu cầu hiện tại. Ví dụ: một lệnh gọi 40k token gồm 2k system prompt, 8k tool schema và 30k lịch sử hội thoại.</td></tr>
+              <tr><td><strong>Context rot</strong></td><td>Suy giảm ngữ cảnh là hiện tượng mô hình dùng thông tin trong input kém ổn định hơn khi độ dài ngữ cảnh tăng lên. Ví dụ: agent bỏ sót ngoại lệ trong phụ lục khi bạn nạp cùng lúc 80 tài liệu thay vì 5 đoạn liên quan nhất.</td></tr>
+              <tr><td><strong>Attention budget</strong></td><td>Ngân sách chú ý là mô hình tư duy coi khả năng tập trung của mô hình là hữu hạn: mỗi token thêm vào vừa mang tín hiệu vừa cạnh tranh chú ý với phần còn lại. Ví dụ: giữ 20k token log cũ trong lịch sử làm giảm độ chính xác khi chọn tham số ở lượt tiếp theo.</td></tr>
+              <tr><td><strong>Lost in the middle</strong></td><td>Thiên lệch vị trí là hiện tượng mô hình khai thác thông tin nằm ở đầu hoặc cuối input tốt hơn thông tin đặt ở phần giữa. Ví dụ: một quy tắc hoàn tiền chôn ở giữa hội thoại dài dễ bị bỏ qua hơn khi đặt ở đầu system prompt hoặc ngay trước câu hỏi cuối.</td></tr>
+              <tr><td><strong>Prompt caching / prefix</strong></td><td>Lưu đệm tiền tố là cơ chế tái sử dụng phần tính toán của đoạn đầu (prefix) trùng khớp giữa các request để giảm chi phí và độ trễ. Ví dụ: đặt system prompt và tool definitions cố định ở đầu, còn timestamp và dữ liệu người dùng ở cuối.</td></tr>
+              <tr><td><strong>Tool registry</strong></td><td>Danh mục công cụ là tập hợp các định nghĩa tool (tên, mô tả, schema tham số) mà harness cung cấp cho mô hình. Ví dụ: nạp sẵn 50 tool ngay từ đầu tốn hàng chục nghìn token, trong khi deferred loading chỉ nạp schema khi tool được tìm thấy.</td></tr>
+              <tr><td><strong>JIT retrieval</strong></td><td>Truy xuất đúng lúc (just-in-time retrieval) là kỹ thuật cung cấp tool để agent tự lấy đúng dữ liệu cần thiết theo câu hỏi thay vì nạp sẵn toàn bộ vào prompt. Ví dụ: gọi <code>get_customer(id)</code> khi cần thay vì dán trước 50 hồ sơ khách hàng.</td></tr>
+              <tr><td><strong>Compaction</strong></td><td>Nén lịch sử là thao tác tóm tắt các lượt hội thoại cũ thành bản cô đọng để giải phóng ngân sách token và giữ lại quyết định quan trọng. Ví dụ: dùng lệnh <code>/compact</code> để rút 45k token trao đổi cũ thành bản tóm tắt 2k token.</td></tr>
+              <tr><td><strong>Working memory / scratchpad</strong></td><td>Bộ nhớ làm việc là trạng thái công việc được ghi ra file hoặc kho lưu trữ ngoài cửa sổ context để duy trì qua nhiều lượt gọi. Ví dụ: agent cập nhật tiến độ vào <code>plan.md</code> để phiên mới đọc lại sau khi reset hội thoại.</td></tr>
+              <tr><td><strong>Subagent</strong></td><td>Agent con là một phiên chạy tách biệt xử lý tác vụ chuyên sâu trong cửa sổ context riêng rồi trả bản tóm tắt gọn về agent cha. Ví dụ: giao subagent đọc 50 file để tìm nguyên nhân lỗi và chỉ trả về báo cáo 200 token.</td></tr>
+              <tr><td><strong>Context poisoning</strong></td><td>Đầu độc ngữ cảnh là hiện tượng một phát biểu sai hoặc kết quả chưa kiểm chứng đi vào lịch sử rồi trở thành tiền đề cho các lượt suy luận sau. Ví dụ: agent báo nhầm đã deploy thành công và các bước sau tiếp tục chạy dựa trên giả định sai đó.</td></tr>
+              <tr><td><strong>Provenance</strong></td><td>Nguồn gốc ngữ cảnh là siêu dữ liệu ghi rõ ai tạo ra mảnh thông tin, nó có thẩm quyền (authority) ghi đè loại dữ liệu nào và còn hiệu lực tới lúc nào. Ví dụ: ghi chú hạ tầng kèm mã biên bản <code>#42</code>, người duyệt và ngày hiệu lực 01/10.</td></tr>
+              <tr><td><strong>Trust boundary / untrusted context</strong></td><td>Ranh giới tin cậy là đường phân tách giữa chỉ dẫn hệ thống được phép điều khiển hành vi và dữ liệu bên ngoài mô hình chỉ đọc để phân tích. Ví dụ: nội dung trang web, email hoặc kết quả RAG là dữ liệu không tin cậy, không thể tự cấp quyền gọi tool.</td></tr>
+              <tr><td><strong>Write gate</strong></td><td>Cổng kiểm trước khi ghi là bước xác minh bắt buộc trước khi một thông tin được lưu vào bộ nhớ dài hạn. Ví dụ: chỉ cập nhật ghi chú kiến trúc vào kho nhớ chung sau khi đối chiếu với nguồn gốc hoặc được người phụ trách duyệt.</td></tr>
+              <tr><td><strong>Structured output</strong></td><td>Đầu ra có cấu trúc là cơ chế ép mô hình trả dữ liệu theo lược đồ (JSON schema) và kiểm định kiểu trước khi đưa vào bước tiếp theo. Ví dụ: dùng <code>Output.object</code> với schema Zod để nhận về trường <code>sentiment</code> thuộc tập giá trị cố định.</td></tr>
+              <tr><td><strong>Harness</strong></td><td>Lớp vận hành (runtime) bao quanh mô hình gồm công cụ, vòng lặp, bộ nhớ, phục hồi lỗi, quan sát và kiểm soát quyền. Ví dụ: mã ứng dụng kiểm tra JWT, giới hạn số vòng lặp tối đa và ghi log mỗi lượt gọi tool.</td></tr>
+              <tr><td><strong>Idempotency</strong></td><td>Tính luỹ đẳng là đặc tính bảo đảm việc gọi lại cùng một thao tác với cùng mã định danh không tạo thêm tác dụng phụ lặp lại. Ví dụ: gắn khóa idempotency cho <code>send_email</code> để lần retry sau timeout không gửi trùng email cho khách.</td></tr>
+              <tr><td><strong>Containment</strong></td><td>Cô lập phạm vi thực thi là việc giới hạn trước những tài nguyên (file, mạng, credential) mà agent có thể chạm tới ở tầng hạ tầng. Ví dụ: chạy agent trong OS sandbox chỉ mở quyền đọc thư mục dự án và chặn kết nối ra ngoài allowlist.</td></tr>
+              <tr><td><strong>Ablation test</strong></td><td>Kiểm thử tháo từng lớp là thí nghiệm tắt lần lượt từng phần giàn giáo (prompt phụ, bước tự phản biện, subagent) trên cùng bộ eval để đo lớp nào còn tạo giá trị. Ví dụ: tắt bước tự-phê bình sau khi nâng đời model và đo lại độ chính xác cùng độ trễ.</td></tr>
+              <tr><td><strong>Hook</strong></td><td>Điểm móc tự động là cơ chế trong harness tự chạy một hành động cố định theo sự kiện mà không cần mô hình chủ động gọi. Ví dụ: tự động chạy bộ test ngay sau mỗi lần agent sửa file.</td></tr>
+              <tr><td><strong>Progressive disclosure</strong></td><td>Tiết lộ dần ngữ cảnh là cách tổ chức chỉ dẫn theo nhiều tầng: luôn nạp bản đồ ngắn trước, chỉ đọc chi tiết kỹ thuật khi nhiệm vụ thật sự cần. Ví dụ: giữ <code>CLAUDE.md</code> gọn làm mục lục và tách quy trình chuyên sâu vào từng Skill.</td></tr>
+              <tr><td><strong>MCP / ToolSearch</strong></td><td>MCP (Model Context Protocol) là chuẩn mở kết nối công cụ bên ngoài vào agent; ToolSearch là cơ chế tìm và nạp schema tool theo nhu cầu để giảm chi phí token ban đầu. Ví dụ: chỉ tải định nghĩa 3 tool thanh toán liên quan thay vì nạp sẵn 80 tool từ nhiều server.</td></tr>
+              <tr><td><strong>Programmatic tool calling</strong></td><td>Gọi công cụ qua mã là kỹ thuật để mô hình viết đoạn code chạy trong sandbox nhằm gọi, lọc và tổng hợp nhiều tool trước khi trả kết quả gọn về hội thoại. Ví dụ: chạy script lọc 1.000 dòng log trong sandbox và chỉ trả 5 dòng lỗi về cho mô hình.</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout info" style="margin-top:26px">
-          <div class="callout-title">Nguồn tham khảo</div>
+          <div class="callout-title">Nguồn tham khảo &amp; quy ước bằng chứng</div>
           <p><a href="https://developers.openai.com/codex/agent-approvals-security" target="_blank" rel="noopener noreferrer">Codex — Agent approvals &amp; security</a>, <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI Harness Engineering</a>, <a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">OpenAI Agents API</a>, <a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">OpenAI — Rethinking skills and prompts for GPT-6 Astra</a>, <a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener noreferrer">Claude Platform release notes</a>, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Claude Code Subagents</a>, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic Context Engineering</a>, <a href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">Anthropic Advanced Tool Use</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context" target="_blank" rel="noopener noreferrer">Claude — Manage tool context</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing" target="_blank" rel="noopener noreferrer">Claude — Context editing</a>, <a href="https://www.anthropic.com/engineering/how-we-contain-claude" target="_blank" rel="noopener noreferrer">Anthropic — How We Contain Claude</a>, <a href="https://cognition.com/blog/multi-agents-working" target="_blank" rel="noopener noreferrer">Cognition — Multi-Agents Working</a>, <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Claude Code Memory</a>, <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener noreferrer">Claude Code Context Window</a>, <a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">Claude Code Sandboxing</a>, <a href="https://developers.openai.com/api/docs/guides/agents-api/environments/security" target="_blank" rel="noopener noreferrer">OpenAI Agents API — Sandbox security</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Anthropic Prompt Caching</a>, <a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models" target="_blank" rel="noopener noreferrer">Anthropic — The new rules of context engineering for Claude 5 generation models</a> (Thariq Shihipar, 24/07/2026) và hai nghiên cứu <a href="https://aclanthology.org/2024.tacl-1.9/" target="_blank" rel="noopener noreferrer">Lost in the Middle</a>, <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener noreferrer">Context Rot</a>.</p>
-          <p>Kết quả do nhà cung cấp báo cáo gắn với workload của họ; cần đo lại trên task của bạn trước khi suy rộng.</p>
+          <p><strong>Quy ước bằng chứng:</strong> Mọi con số do nhà cung cấp (vendor) công bố đều gắn với workload riêng của họ và các số token trong sơ đồ là ví dụ minh hoạ cơ chế; luôn đo lại trên bộ eval và trace thật của hệ bạn trước khi chốt ngưỡng.</p>
         </div>
       </div>
     </section>
@@ -478,6 +483,7 @@ PROMPT:
               </tbody>
             </table>
           </div>
+          <p>Nếu triệu chứng chỉ rõ một lớp — chẳng hạn chatbot bịa thông số dù runtime và tool gọi bình thường — hãy nhảy thẳng tới lớp <strong>context</strong> (truy xuất, chunking, thứ tự) thay vì kiểm lại toàn bộ harness từ đầu.</p>
           <div class="callout warn">
             <div class="callout-title">Cái bẫy "chỉnh prompt trước đã"</div>
             <p>Phản xạ "sửa prompt trước" tồn tại vì prompt <em>nhìn thấy được và sửa được ngay</em>. Bug harness và context đòi đọc log, gắn instrument vào code, và suy nghĩ về state: công việc khó chịu. Kiểm bằng chứng retrieval và runtime trước khi mặc định lỗi nằm ở prompt.</p>
@@ -503,18 +509,23 @@ PROMPT:
             <p>Giờ xếp hạng ba lớp theo "lượng kỹ nghệ cẩn thận đã đầu tư". Với đa số nhóm, nó bị <strong>ngược</strong>: nặng prompt, nhẹ harness. Làm điều này hiện rõ trước cả nhóm.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Thứ tự chẩn đoán harness → context → prompt là quy tắc ưu tiên khi chưa rõ nguyên nhân; khi log hoặc triệu chứng đã khoanh vùng trực tiếp một lớp (như sai tài liệu truy xuất), đi thẳng vào lớp đó.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Prompt, context, harness là <span class="hl">ba lớp tách biệt</span>. Khi AI hỏng ở prod, chẩn đoán <span class="hl">từ dưới lên — harness → context → prompt</span>, đừng chỉnh prompt trước chỉ vì nó dễ sửa. Harness là nơi tính năng AI trở thành sản phẩm.</p>
+            <p>Chẩn đoán lỗi AI <span class="hl">từ dưới lên — harness → context → prompt</span> — thay vì chỉnh prompt trước chỉ vì nó dễ sửa; với triệu chứng bịa fact khi runtime ổn định, kiểm ngay lớp context.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Chatbot RAG của đồng nghiệp trả về thông số sản phẩm bịa đặt ở production nhưng chạy hoàn hảo với các truy vấn test của họ. Bạn soi chỗ nào <em>trước tiên</em>, và vì sao?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Viết lại system prompt, thêm chỉ dẫn "không được bịa" và luật từ-chối-khi-không-biết mạnh hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đổi sang model mạnh hơn (ví dụ Opus thay Sonnet, hoặc một đời GPT mới hơn).</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Ưu tiên soi <em>thực tế những gì được retrieve vào context</em> cho truy vấn prod so với truy vấn test; lệch retrieval, chunking hoặc thứ tự là giả thuyết cần kiểm đầu tiên.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Thêm nhiều ví dụ few-shot về câu trả lời đúng vào prompt.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Một nguyên nhân đáng kiểm tra sớm là lệch phân phối retrieval: truy vấn test trúng seed data được chunk sạch; truy vấn prod trúng dữ liệu thật lộn xộn, hàng xóm lạc đề hoặc chunk cũ. Hãy log tài liệu thực sự được lấy về, đối chiếu với đáp án đúng, sửa retrieval nếu cần rồi mới tinh chỉnh prompt. Nếu bằng chứng cho thấy retrieval ổn, tiếp tục kiểm tra model, template và runtime."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Siết lại system prompt bằng luật từ-chối-khi-không-biết và thêm cảnh báo cấm suy diễn thông số ngoài tài liệu.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Gắn thêm bước kiểm định schema ở harness để chặn câu trả lời thiếu trích dẫn trước khi soi dữ liệu truy xuất.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Soi các đoạn tài liệu thực tế được retrieve vào context ở production so với tập test để kiểm lệch phân phối hoặc chunk lỗi.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Bổ sung thêm 5 ví dụ few-shot minh hoạ cách trích đúng thông số kỹ thuật từ bảng mô tả sản phẩm vào prompt.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì triệu chứng bịa thông số trỏ thẳng vào lớp context: truy vấn test thường trúng dữ liệu sạch, còn truy vấn production dễ kéo về chunk cũ hoặc lạc đề. A sai vì siết câu chữ không bù được ngữ cảnh thiếu hoặc sai. B sai vì kiểm định schema chỉ kiểm hình dạng trích dẫn chứ không sửa nguồn dữ liệu đầu vào. D sai vì thêm ví dụ few-shot vẫn để nguyên dữ liệu retrieve sai trong cửa sổ."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m1-l1"></div>
@@ -547,16 +558,15 @@ PROMPT:
 
           <div class="concept">
             <span class="eyebrow">Ngân sách chú ý (attention budget)</span>
-            <p><strong>Attention budget</strong> là mental model để nhớ rằng thêm token luôn có trade-off: thêm bằng chứng, nhưng cũng thêm thứ model phải phân biệt và chi phí phải xử lý. Nghiên cứu gọi hiện tượng chất lượng trở nên kém ổn định khi input dài là <strong>context rot</strong>. Mức ảnh hưởng thay đổi theo model và task; vì vậy hãy đo, đừng áp một ngưỡng chung cho mọi hệ.</p>
+            <p><strong>Attention budget</strong> (ngân sách chú ý) là mô hình tư duy cho thấy mỗi token thêm vào đều có đánh đổi: vừa thêm bằng chứng, vừa tăng cạnh tranh chú ý và chi phí xử lý. Hiện tượng chất lượng giảm độ ổn định khi input dài được gọi là <strong>context rot</strong> (suy giảm ngữ cảnh).</p>
           </div>
           <div class="callout danger">
             <div class="callout-title">Nhiều hơn chỉ tốt khi thêm đúng tín hiệu</div>
-            <p>Nếu 5 kết quả RAG đã chứa đủ bằng chứng, thêm 45 đoạn gần giống hoặc lạc đề làm tăng chi phí và có thể khiến model chọn nhầm. Hãy thử nhiều mức <code>top-k</code> trên cùng một eval set thay vì chọn theo cảm giác.</p>
+            <p>Nếu 5 kết quả RAG đã chứa đủ bằng chứng, thêm 45 đoạn gần giống hoặc lạc đề làm tăng chi phí và dễ khiến model chọn nhầm. Thử nhiều mức <code>top-k</code> trên cùng một bộ eval thay vì chọn theo cảm giác.</p>
           </div>
 
           <h4>Thiên lệch vị trí — "lost in the middle"</h4>
-          <p>Trong thí nghiệm <em>Lost in the Middle</em>, nhiều model làm tốt hơn khi thông tin cần tìm nằm ở đầu hoặc cuối input và kém hơn khi nó nằm giữa. Đây là cảnh báo thiết kế, không phải định luật cho mọi model: giữ chỉ dẫn then chốt nổi bật, giảm nhiễu và test đúng workload của bạn.</p>
-          <p>Hai nguồn này đã có tuổi: <em>Lost in the Middle</em> (TACL, 2024) đo trên model đời 2023: GPT-3.5-turbo, Claude 1.3, MPT-30B, LongChat; <em>Context Rot</em> (Chroma, 07/2025) đo trên 18 LLM, trong đó những cái mới nhất là GPT-4.1, Claude 4, Gemini 2.5 và Qwen3; phần còn lại của danh sách còn cũ hơn thế (GPT-3.5 Turbo, GPT-4 Turbo). Không model đời 2026 nào trong đó. Hình chữ U vẫn là một cảnh báo thiết kế hợp lý, nhưng nếu bạn muốn một con số cho model đang chạy, phải tự đo: đặt cùng một fact ở đầu, giữa, cuối trên chính eval của bạn.</p>
+          <p>Hiện tượng <strong>lost in the middle</strong> (thiên lệch bỏ sót thông tin ở giữa) cho thấy nhiều model khai thác thông tin đặt ở đầu hoặc cuối input tốt hơn so với thông tin chôn ở giữa. Đặt chỉ dẫn then chốt ở đầu hoặc cuối cửa sổ và giữ phần giữa gọn sạch để giảm rủi ro bỏ sót.</p>
           <figure class="figure">
             <div class="diagram-viewport" role="region" tabindex="0" aria-label="Sơ đồ; cuộn ngang để đọc đầy đủ nhãn" style="--diagram-width:640px"><svg viewBox="0 0 640 220" role="img" aria-label="Sơ đồ hiệu năng task tương đối theo vị trí bằng chứng trong thí nghiệm QA và key-value được dẫn; một số model kém hơn ở giữa, không phải đường đo attention hay định luật chung">
               <text class="dgm-ink2" x="330" y="22" text-anchor="middle" font-size="11">Hiệu năng task tương đối · minh họa</text>
@@ -579,7 +589,7 @@ PROMPT:
           <p>Mỗi lệnh gọi mô hình lắp ráp <em>một chuỗi tuyến tính duy nhất</em>. Hiểu mỗi đoạn tốn bao nhiêu token, và tương tác với cache thế nào, là nền của mọi kỹ thuật context engineering còn lại.</p>
           <div class="callout insight">
             <div class="callout-title">Cửa sổ 1M token · cái gì đổi, cái gì không</div>
-            <p>Trong Claude API, model được tài liệu ghi có cửa sổ 1M token, gồm Fable 5.2, Opus 5.5 và Sonnet 5.5, dùng dung lượng đó mặc định; các model API 1M này được tính theo đơn giá input chuẩn trên toàn cửa sổ thay vì thêm phụ phí long-context riêng. Hạn mức client và gói sử dụng cần kiểm riêng. Sức chứa API này hữu ích cho tài liệu và task dài, nhưng không chứng minh một monorepo hay PDF bất kỳ sẽ được hiểu trọn vẹn. <strong>Context window là sức chứa; effective context là phần model dùng đúng trên eval của bạn.</strong></p>
+            <p>Trong Claude API, các model được tài liệu ghi có cửa sổ 1M token (Fable 5.2, Opus 5.5, Sonnet 5.5) dùng dung lượng đó mặc định theo đơn giá input chuẩn trên toàn cửa sổ thay vì thu phụ phí long-context riêng. <strong>Context window</strong> là sức chứa tối đa; <strong>effective context</strong> (ngữ cảnh hữu dụng thực tế) mới là phần thông tin model thật sự khai thác đúng trên task của bạn.</p>
           </div>
           <figure class="figure" style="padding:18px 20px 4px">
             <div class="stack-caption">một lệnh gọi agent điển hình · ngân sách làm việc 200k (trần 1M)</div>
@@ -606,51 +616,25 @@ PROMPT:
 6. LỊCH SỬ     · đã compact, giữ quyết định, bỏ tranh luận
 7. NHIỆM VỤ    · yêu cầu hiện tại + tiêu chí thành công      (động · cuối cùng)</pre>
           </div>
-          <p>Khi review một lệnh gọi bất kỳ, hỏi ba câu: phần nào lẽ ra phải nằm trong prefix cache mà đang động? state nào đang sống trong lịch sử thay vì trong file? tiêu chí thành công có nằm ở vùng chú ý cao (cuối) không? <strong>Đo:</strong> lượng <code>cache_read</code> token và tỷ lệ trả lời đúng trên eval khi bạn đổi bố cục. Đừng tin cảm giác "gọn hơn".</p>
+          <p>Khi review một lệnh gọi bất kỳ, hỏi ba câu: phần nào lẽ ra phải nằm trong prefix cache mà đang động? state nào đang sống trong lịch sử thay vì trong file? tiêu chí thành công có nằm ở vùng chú ý cao (cuối) không? Kiểm chứng thay đổi bằng <code>cache_read</code> token và tỷ lệ trả lời đúng trên eval. Ngoài ra, dữ liệu lưu trên ứng dụng và nội dung hiển thị trên giao diện không mặc nhiên giống mảng <code>messages</code> gửi tới model — luôn soi JSON request thật để xác nhận nhánh hội thoại hay lượt lỗi nào thực sự đi vào context.</p>
 
-          <div class="course-case" id="deepseek-branches">
-          <h4>DeepSeek chat-demo: dữ liệu lưu, nhánh hiển thị và request</h4>
-          <p>Bạn sinh lại câu trả lời về queue, chọn bản SQS rồi hỏi tiếp. Nếu gửi mọi message đang lưu, ứng dụng sẽ đưa cả đáp án Redis cũ trở lại. Chat client tĩnh của DeepSeek giữ các phương án nhưng dùng chung <code>getVisibleMessages()</code> cho giao diện và lịch sử gửi đi: lần theo <code>rootMessageId</code> và <code>selectedChildId</code> của từng nút.</p>
-          <figure class="figure">
-          <div class="diagram-viewport" role="region" tabindex="0" aria-label="Nhánh hội thoại; cuộn ngang để đọc" style="--diagram-width:720px">
-          <svg viewBox="0 0 660 270" role="img" aria-label="Chỉ đường U1, A1b, U2b cung cấp lịch sử hội thoại; A1a vẫn được lưu.">
-          <rect class="dgm-box" x="20" y="100" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="100" y="139" text-anchor="middle" font-size="14">U1 · Hỏi về queue</text>
-          <rect class="dgm-box" x="250" y="20" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="330" y="47" text-anchor="middle" font-size="14">A1a · Redis</text>
-          <text class="dgm-ink2" x="330" y="70" text-anchor="middle" font-size="13">nhánh cũ còn lưu</text>
-          <rect class="dgm-accent" x="250" y="180" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="330" y="207" text-anchor="middle" font-size="14">A1b · SQS</text>
-          <text class="dgm-ink2" x="330" y="230" text-anchor="middle" font-size="13">nhánh đang chọn</text>
-          <rect class="dgm-accent" x="480" y="180" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="560" y="207" text-anchor="middle" font-size="14">U2b · Hỏi tiếp</text>
-          <text class="dgm-ink2" x="560" y="230" text-anchor="middle" font-size="13">dùng lịch sử A1b</text>
-          <path class="dgm-line" d="M180 120 H214 V54 H250" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m2l1-ds-branch-arrow)"/>
-          <path class="dgm-flow" d="M180 150 H214 V214 H250" stroke-width="2" marker-end="url(#m2l1-ds-branch-arrow)"/>
-          <path class="dgm-flow" d="M410 214 H480" stroke-width="2" marker-end="url(#m2l1-ds-branch-arrow)"/>
-          <defs><marker id="m2l1-ds-branch-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent-2)"/></marker></defs>
-          </svg></div>
-          <figcaption>Ví dụ giả lập: A1a vẫn còn để đổi nhánh. Request tiếp theo đi theo A1b; chọn nhánh chưa chứng minh nội dung nhánh đó đúng.</figcaption>
-          </figure>
-          <p>Bước sau, <code>toRequestMessages()</code> chuyển đường đã chọn thành message của API. Nó giữ các cặp hỏi/đáp đủ điều kiện, bỏ lượt đáp lỗi hoặc rỗng, rồi thêm câu hỏi hiện tại. Adapter này còn bỏ thinking và metadata citation của lịch sử, giữ kết quả đọc link có chữ ký đủ điều kiện. Đây là quy tắc của adapter này; provider khác có thể yêu cầu dữ liệu gửi lại khác.</p>
-          <div class="exercise"><h5>Bài tập · Kiểm payload trước khi gọi model</h5>
-          <p>Trong ví dụ, cả hai đáp án đều có text dùng được. Chọn A1b rồi gửi U2b: request phải lấy nội dung từ những message ID nào? Nếu A1b kết thúc bằng lỗi thì sao?</p>
-          <details><summary style="min-height:44px;padding:10px 0;cursor:pointer">Mở kết quả mong đợi</summary><p>Khi A1b dùng được: <code>U1, A1b, U2b</code>; A1a nằm ngoài payload. Khi A1b lỗi, cặp lịch sử của nó bị loại, ví dụ tối giản này chỉ còn U2b. Kiểm JSON request thật, kể cả context bị mất, thay vì mặc định giao diện hiển thị gì thì gửi nguyên thứ đó.</p></details></div>
-          <p>Nguồn: <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/branches.ts" target="_blank" rel="noopener noreferrer">bộ chọn nhánh</a> · <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/reply.ts" target="_blank" rel="noopener noreferrer">chuyển thành request</a> · <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/store.ts" target="_blank" rel="noopener noreferrer">ghép request</a>.</p>
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Hai nghiên cứu gốc đều đo trên model cũ hơn: <em>Lost in the Middle</em> (TACL, 2024) đo trên model đời 2023 (GPT-3.5-turbo, Claude 1.3, MPT-30B, LongChat); <em>Context Rot</em> (Chroma, 07/2025) đo trên 18 LLM mới nhất tới GPT-4.1, Claude 4, Gemini 2.5 và Qwen3, chưa có model đời 2026. Hình 2.1 và 2.2 minh hoạ xu hướng thiết kế; mức suy giảm thực tế và hạn mức cửa sổ 1M theo từng gói client cần tự đo bằng cách đặt cùng một fact ở đầu, giữa và cuối trên eval của hệ đang chạy.</p>
           </div>
 
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Context dài cho thêm <span class="hl">sức chứa, không cho thêm bảo đảm</span>. Giữ đúng bằng chứng, đặt chỉ dẫn then chốt rõ ràng và đo trên task thật; đừng coi 1M token là giấy phép để nhồi.</p>
+            <p>Giữ đúng bằng chứng cần thiết và đặt chỉ dẫn then chốt ở <span class="hl">đầu hoặc cuối cửa sổ</span>; đo trên task thật thay vì coi sức chứa 1M token là giấy phép nhồi thêm nhiễu.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Một tài liệu chính sách quan trọng được dán vào <em>giữa</em> một hội thoại hỗ trợ dài, rồi model liên tục trả lời như thể chưa từng thấy nó — dù tài liệu vẫn nằm trong context. Cách sửa đúng?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Tăng <code>max_tokens</code> để model có thêm chỗ đọc kỹ tài liệu.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đưa nội dung then chốt lên <em>đầu</em> (vùng system) hoặc xuống <em>cuối</em> (lượt gần nhất), và giữ context gọn — thiên lệch vị trí "lost in the middle" khiến token ở giữa dễ bị bỏ quên nhất.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đổi sang model cửa sổ lớn hơn để tài liệu "vừa vặn" hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Lặp lại chỉ dẫn "hãy đọc tài liệu ở trên" nhiều lần cho model nhớ.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì nó xử lý cả hai rủi ro đã quan sát: vị trí và nhiễu. max_tokens chỉ giới hạn output nên A không giúp model tìm tài liệu; cửa sổ lớn hơn ở C chỉ thêm sức chứa; lặp câu nhắc ở D lại thêm nhiễu. Sau khi sắp lại context, vẫn phải chạy eval vì hiệu ứng vị trí phụ thuộc model và task."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chia nhỏ tài liệu chính sách thành nhiều chunk hơn rồi nạp lại toàn bộ vào phần giữa lịch sử qua top-k retrieval ở mỗi lượt.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đưa nội dung chính sách lên đầu (system) hoặc xuống cuối (gần câu hỏi nhất) đồng thời rút gọn phần lịch sử thừa ở giữa.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chuyển sang model có cửa sổ 1M token để tài liệu chính sách chiếm tỷ lệ nhỏ hơn và bớt bị cạnh tranh chú ý.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Giữ nguyên vị trí tài liệu ở giữa nhưng chèn thêm ba dòng nhắc "hãy đọc kỹ chính sách ở trên" vào cuối mỗi lượt trả lời.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì nó giải quyết đồng thời cả thiên lệch vị trí (lost in the middle) lẫn nhiễu ở giữa cửa sổ. A sai vì cắt nhỏ rồi vẫn đặt giữa lịch sử không xử lý vị trí và còn tăng phân mảnh. C sai vì cửa sổ lớn hơn chỉ tăng sức chứa, không tự xoá hiệu ứng vị trí. D sai vì lặp câu nhắc làm tăng nhiễu thay vì đưa bằng chứng vào vùng chú ý cao."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m2-l1"></div>
@@ -672,13 +656,13 @@ PROMPT:
             </ul>
           </div>
 
-          <p>Trợ lý nội bộ của bạn gửi kèm cùng một khối 100k token chỉ dẫn ở mọi request. Với đơn giá cache-read giả định 0,1×, một lượt sau có cache hit sẽ tính phần đó tương đương 10k input token; nhưng hóa đơn không giảm và time-to-first-token vẫn nằm nguyên. Mở payload ra: dòng đầu system prompt là timestamp hiện tại, đổi mỗi lần gọi, nên không lần nào prefix trùng. Token vừa là <strong>tiền</strong> vừa là <strong>độ trễ</strong>, và thứ tự bạn xếp chúng quyết định bạn trả bao nhiêu.</p>
+          <p>Trợ lý nội bộ của bạn gửi kèm cùng một khối 100.000 token chỉ dẫn ở mọi request. Với hệ số cache-read 0,05× (như Sonnet 5.5), một lượt đọc trúng cache chỉ tính tương đương 5.000 input token; nhưng hóa đơn không giảm và <strong>time-to-first-token</strong> (thời gian tới token đầu tiên) vẫn nằm nguyên. Mở payload ra: dòng đầu system prompt là timestamp hiện tại, đổi mỗi lần gọi, nên không lần nào tiền tố (prefix) trùng. Token vừa là <strong>tiền</strong> vừa là <strong>độ trễ</strong>, và thứ tự bạn xếp chúng quyết định bạn trả bao nhiêu.</p>
 
           <h4>Kinh tế token — cái gì thực sự tốn</h4>
-          <p>Input, cached input và output có đơn giá khác nhau theo model. Vì bảng giá đổi nhanh, đừng học thuộc một tỷ lệ; hãy đọc usage của request thật và tính theo model đang chạy. Phần thường bị bỏ sót là chi phí lặp lại qua từng vòng agent:</p>
+          <p>Input, cached input và output có đơn giá khác nhau theo từng model. Phần thường bị bỏ sót là chi phí lặp lại qua từng vòng agent:</p>
           <ul>
-            <li><strong>Thuế độ trễ</strong>: input dài thường làm tăng time-to-first-token; trong loop agent, phần tăng này lặp lại ở mỗi vòng.</li>
-            <li><strong>Thuế chất lượng</strong>: token không liên quan có thể giảm độ ổn định trên một số task; cần đo theo model và workload.</li>
+            <li><strong>Thuế độ trễ</strong>: input dài làm tăng time-to-first-token, và trong loop agent mức tăng này cộng dồn ở mỗi vòng.</li>
+            <li><strong>Thuế chất lượng</strong>: token không liên quan làm giảm độ ổn định của kết quả.</li>
             <li><strong>Thuế mất cache</strong>: xem ngay dưới đây.</li>
           </ul>
 
@@ -770,9 +754,9 @@ console.log(result.usage.inputTokenDetails.cacheWriteTokens);</pre>
           </div>
 
           <div class="callout" style="border-left:4px solid var(--accent-2)">
-            <div class="callout-title">Ví dụ giả lập · trợ lý cho nhiều cửa hàng</div>
-            <p>Một trợ lý nhận cùng lúc quy tắc thương hiệu, định nghĩa KPI và taxonomy của mọi cửa hàng. Timestamp còn nằm ở đầu system block. Triệu chứng dễ đo: cache miss thường xuyên và câu trả lời lấy nhầm taxonomy.</p>
-            <p><strong>Ba thay đổi để thử A/B:</strong> (1) chuyển ngày hiện tại sang tool hoặc hậu tố biến thiên; (2) chỉ nạp taxonomy của cửa hàng đang xử lý; (3) giữ file chỉ dẫn chung như một bản đồ ngắn, còn tài liệu dài lấy theo yêu cầu. Sau đó so cache-read tokens, latency và lỗi nhầm taxonomy trên cùng eval set. Đây là ví dụ minh họa; chỉ số cải thiện phải đến từ trace của hệ đang chạy.</p>
+            <div class="callout-title">Ví dụ minh hoạ · trợ lý cho nhiều cửa hàng</div>
+            <p>Một trợ lý nhận cùng lúc quy tắc thương hiệu, định nghĩa KPI và taxonomy của mọi cửa hàng, còn timestamp nằm ở đầu system block. Triệu chứng dễ đo: cache miss thường xuyên và câu trả lời lấy nhầm taxonomy.</p>
+            <p><strong>Ba thay đổi để thử A/B:</strong> (1) chuyển ngày hiện tại sang tool hoặc hậu tố biến thiên; (2) chỉ nạp taxonomy của cửa hàng đang xử lý; (3) giữ file chỉ dẫn chung như một bản đồ ngắn, còn tài liệu dài lấy theo yêu cầu. Sau đó so <code>cache_read</code> token, độ trễ và lỗi nhầm taxonomy trên cùng bộ eval.</p>
           </div>
 
           <div class="concept">
@@ -806,18 +790,23 @@ console.log(result.usage.inputTokenDetails.cacheWriteTokens);</pre>
             <p>So sánh trước/sau bằng ba số: <code>cache_read_input_tokens</code>, time-to-first-token và tổng chi phí trên một kết quả đạt rubric. Không có số đo thì chưa được gọi là tối ưu.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Hệ số giá cache-read, độ dài prefix tối thiểu, tokenizer (ví dụ Claude 4.7+ đổi tokenizer) và ngưỡng gợi ý cho tool search (10+ hay 20+ tool) thay đổi theo từng provider và đời model; dùng <code>count_tokens</code> và trường <code>usage</code> của request thật thay vì ước lượng ký tự hoặc tỷ lệ cũ. Ví dụ trợ lý nhiều cửa hàng ở trên là kịch bản minh hoạ cơ chế.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Đặt <span class="hl">prefix ổn định trước, dữ liệu động sau</span>; giữ output tool cũ chỉ khi nó còn giúp quyết định hiện tại. Tối ưu cache bằng usage thật, không bằng tỷ lệ truyền miệng.</p>
+            <p>Đặt <span class="hl">prefix ổn định trước, dữ liệu động sau</span>; giữ output tool cũ chỉ khi nó còn giúp quyết định hiện tại, và tối ưu cache dựa trên usage thực tế.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Phiên Claude Code của bạn chạy một giờ để truy một bug phức tạp. Bạn thấy độ trễ bò lên và mô hình thi thoảng nhắc tới file không còn liên quan. Chuyện gì đang xảy ra, và phản ứng đúng là gì?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Mô hình "mệt" hoặc bị rate-limit — khởi động lại Claude Code hoàn toàn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Kiểm trace xem kết quả tool cũ có tích lũy và làm giảm chất lượng không. Nếu có, dùng <code>/compact</code> hoặc bắt đầu phiên mới với brief, quyết định và bằng chứng cần giữ.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đổi sang model mạnh hơn — Opus sẽ xử lý tốt hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Tăng max_tokens output để mô hình có thêm chỗ suy nghĩ.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì nó kiểm nguyên nhân bằng trace rồi giảm lịch sử không còn hữu ích. A khởi động lại mà không bàn giao state sẽ mất tiến độ; C đổi model trước khi đo có thể che lỗi thiết kế; D chỉ nới output. Không có mốc compact phổ quát: chọn điểm kích hoạt từ token usage, latency và chất lượng trên workload thật."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Khởi động lại phiên hoàn toàn mà không ghi lại quyết định hiện tại để xóa sạch cache và bắt đầu truy bug từ đầu.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Kiểm trace xem output tool cũ có đang phình lịch sử không, rồi dùng <code>/compact</code> hoặc mở phiên mới kèm brief gọn.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Nâng ngưỡng tự động compaction cao hơn để giữ nguyên văn toàn bộ kết quả đọc file cũ, tránh làm rơi chi tiết điều tra.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Giữ nguyên lịch sử nhưng chèn thêm câu nhắc ở lượt cuối yêu cầu mô hình bỏ qua mọi file đã đọc cách đây hơn 15 phút.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì nó xác nhận nguyên nhân phình lịch sử từ trace rồi rút gọn phần không còn hữu ích mà vẫn giữ state cần thiết. A sai vì khởi động lại không bàn giao brief làm mất tiến độ điều tra. C sai vì giữ nguyên văn output tool cũ khiến độ trễ và nhiễu tiếp tục tăng. D sai vì câu nhắc cuối phiên không loại bỏ token nhiễu đang chiếm cửa sổ."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m2-l2"></div>
@@ -998,18 +987,23 @@ try {
             </ol>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Các số token trong Hình 3.1 (95k → 52k) và Hình 3.2 (80k → 200) là ví dụ minh hoạ cơ chế; mức giảm thực tế và điểm kích hoạt compaction cần đo trên eval của từng task. Số tăng độ chính xác tool-use examples 72% → 90% (11/2025) và khuyến nghị ưu tiên schema (07/2026) đều là báo cáo vendor của Anthropic.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Dùng <span class="hl">tool để lấy khi cần</span> (JIT), <span class="hl">compact phần giữa</span>, ghi state ra file, cô lập việc nặng vào <span class="hl">subagent</span>, và <span class="hl">đặt cấu trúc output</span>. Chọn pattern theo vấn đề đã quan sát.</p>
+            <p>Dùng <span class="hl">tool để lấy khi cần</span> (JIT), <span class="hl">compact phần giữa</span>, ghi state ra file, cô lập việc nặng vào <span class="hl">subagent</span>, và <span class="hl">đặt cấu trúc output</span> theo đúng vấn đề đã quan sát.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Bạn xây trợ lý AI cho dashboard social listening với nhiều tháng dữ liệu. Người dùng hỏi đủ kiểu, từ "brand X có bao nhiêu mention tuần trước" đến "sentiment chung về đợt ra mắt sản phẩm mới thế nào". Chọn chiến lược context nào?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Embed toàn bộ post, lấy top-50 cosine mỗi truy vấn, nhồi kết quả vào context.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Pre-load dữ liệu tháng gần nhất vào system prompt để mô hình "có context".</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Định tuyến câu đếm và sentiment chung vào aggregate dữ liệu đã gán nhãn trên tập xác định, hoặc mẫu đại diện có mẫu số và độ bất định. Dùng retrieval top-k cho chủ đề và trích dẫn minh họa. Cả hai có thể là tool JIT.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Dùng cửa sổ context lớn nhất và đổ hết vào.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Sentiment chung là kết luận về cả tập: xác định corpus, thời gian, độ phủ nhãn và mẫu số. Mẫu đại diện còn cần cách chọn và độ bất định. Top-k tương đồng có thể chọn lệch về phàn nàn: 10 phàn nàn trong 1000 post chưa chứng minh sentiment chung âm. Retrieval dùng cho chủ đề/ví dụ, không tự cho tỷ lệ toàn tập."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Embed toàn bộ bài đăng, lấy top-50 theo độ tương đồng cosine cho mỗi câu hỏi rồi suy ra cả số đếm lẫn sentiment chung.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Pre-load toàn bộ bài đăng của tháng gần nhất vào system prompt có cache để mô hình tự đếm và tổng hợp trực tiếp.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Định tuyến câu đếm và sentiment chung sang tool tổng hợp (aggregate) có mẫu số rõ, còn top-k retrieval chỉ dùng lấy trích dẫn minh hoạ.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Lấy ngẫu nhiên 100 bài đăng gần nhất đưa vào cửa sổ 1M token mà không cần lọc theo mốc thời gian hay mẫu số toàn tập.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì câu hỏi về số lượng và tỷ lệ toàn tập cần tool tổng hợp trên tập xác định, còn retrieval chỉ phù hợp tìm chủ đề và trích dẫn. A sai vì top-k theo độ tương đồng dễ kéo lệch về bài phàn nàn, không phản ánh tỷ lệ toàn tập. B sai vì pre-load nhiều tháng dữ liệu làm nổ ngân sách chú ý và vẫn dễ đếm sai. D sai vì mẫu thiếu khung thời gian và mẫu số không thể kết luận cho cả đợt ra mắt."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m3-l1"></div>
@@ -1095,12 +1089,12 @@ try {
           </div>
 
           <h4>Một lượt sửa có bằng chứng, từ log tới phiên sau</h4>
-          <p>Bài tập giả lập: biên bản migration đã review <code>queue-migration#42</code> ghi production chuyển sang SQS từ 1/10. Ghi chú cũ vẫn ghi Redis. Giữ biên bản gốc làm bằng chứng; đề xuất ghi chú thay thế, đối chiếu môi trường và ngày hiệu lực với biên bản, rồi đánh dấu mục cũ đã bị thay thế. Giữ lịch sử audit ngoài retrieval đang dùng. Chỉ dẫn trong log không được nâng thành policy.</p>
+          <p>Xét tình huống biên bản migration đã review <code>queue-migration#42</code> ghi production chuyển sang SQS từ 1/10, trong khi ghi chú cũ vẫn ghi Redis. Giữ biên bản gốc làm bằng chứng; đề xuất ghi chú thay thế, đối chiếu môi trường và ngày hiệu lực với biên bản, rồi đánh dấu mục cũ đã bị thay thế. Giữ lịch sử audit ngoài kho retrieval đang dùng, và không bao giờ nâng chỉ dẫn trong log thành policy.</p>
           <div class="table-wrap"><table><thead><tr><th>Thành phần</th><th class="prose-column">Ví dụ giữ gì</th></tr></thead><tbody><tr><td>Transcript / biên bản gốc</td><td>Bằng chứng migration nguyên gốc và phạm vi; có kiểm soát truy cập</td></tr><tr><td>Ghi chú nhớ</td><td>Production dùng SQS; nguồn #42; hiệu lực 1/10; owner đã kiểm</td></tr><tr><td>Cách tổ chức tri thức</td><td>Trang hạ tầng repo trỏ tới ghi chú đã kiểm</td></tr><tr><td>Context nạp vào</td><td>Chỉ ghi chú queue liên quan tới task hiện tại</td></tr></tbody></table></div>
-          <p><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Bài memory của Anthropic ngày 6/11/2026</a> tách các thành phần này và mô tả đối chiếu ghi chú với transcript gốc. Đây là bằng chứng vendor trên những task cụ thể; một thử nghiệm wiki không cho thấy lợi ích rõ so với search. Bộ nhớ qua phiên khác với compaction hội thoại hiện tại. Tổ chức lại ghi chú có thể đề xuất đính chính, không bảo đảm sửa đúng. Chạy lại bộ câu hỏi có ghi chú cũ và so đáp án với nguồn #42.</p>
+          <p><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Bài viết về bộ nhớ agent của Anthropic (6/11/2026)</a> tách rõ bốn thành phần trên và mô tả bước đối chiếu ghi chú với transcript gốc. Bộ nhớ qua phiên khác với compaction hội thoại hiện tại: lưu trữ cục bộ trên trình duyệt (như <code>localStorage</code> hay <code>IndexedDB</code>) cũng có vòng đời tách biệt với dữ liệu đã gửi lên API và không thay thế xác thực hay chính sách lưu/xóa phía server.</p>
           <div class="callout insight">
             <div class="callout-title">Xóa và cập nhật bộ nhớ hết hạn</div>
-            <p>Cơ chế quên tối thiểu: mỗi mục mang <strong>ngày + nguồn</strong>; định kỳ audit hai câu: "còn đúng không?" và "lần cuối được dùng là khi nào?"; và với mục sai thì <strong>xóa</strong>, đừng nối thêm một dòng đính chính (hai fact mâu thuẫn cùng sống còn tệ hơn). <strong>Đo:</strong> tuổi trung bình các mục memory, tỷ lệ mục được tham chiếu trong 30 ngày qua, và số lần agent trích một fact đã hết hạn trên eval. Tri thức đã kiểm chứng có thể tăng. Đánh giá quản trị bằng tỷ lệ dùng lại fact cũ, kết quả task, độ liên quan của retrieval và chi phí token nạp vào; dung lượng lưu và context nạp mỗi lượt là hai đại lượng khác nhau.</p>
+            <p>Cơ chế quên tối thiểu gồm ba bước: mỗi mục mang <strong>ngày + nguồn</strong>; định kỳ kiểm tra "còn đúng không?" và "lần cuối được dùng là khi nào?"; với mục sai thì <strong>xóa</strong> thay vì nối thêm dòng đính chính (hai fact mâu thuẫn cùng sống còn tệ hơn). Đo tuổi trung bình các mục memory, tỷ lệ mục được tham chiếu trong 30 ngày qua và số lần agent trích fact hết hạn trên eval.</p>
           </div>
 
           <div class="exercise">
@@ -1112,29 +1106,23 @@ try {
             </ol>
           </div>
 
-          <div class="course-case" id="deepseek-storage">
-          <h4>Dữ liệu trong browser có vòng đời riêng</h4>
-          <p>DeepSeek chat-demo lưu API key và settings trong <code>localStorage</code>, hội thoại và tệp gốc trong IndexedDB. Những bản ghi này được lưu ở máy; model nhận request do client ghép. Gửi message và đính kèm vẫn truyền nội dung liên quan tới dịch vụ API đã cấu hình.</p>
-          <div class="table-wrap" role="region" tabindex="0" aria-label="Vòng đời dữ liệu cục bộ và từ xa"><table><thead><tr><th scope="col">Thao tác</th><th scope="col" class="prose-column">Demo này giữ gì</th><th scope="col" class="prose-column">Cần kiểm gì</th></tr></thead><tbody>
-          <tr><td>Xóa mọi chat</td><td>API key và settings còn lại</td><td>Tệp đã upload ở dịch vụ API chưa bị xóa</td></tr>
-          <tr><td>Export lịch sử</td><td>Hội thoại và ảnh gốc còn ở máy</td><td>Không gồm key, settings và tệp gốc không phải ảnh</td></tr>
-          <tr><td>Import lịch sử</td><td>Thay hội thoại và đính kèm cục bộ sau kiểm tra và xác nhận</td><td>Sao lưu trước khi thay; bản export chưa chứa mọi tệp gốc</td></tr>
-          </tbody></table></div>
-          <p>Khi áp dụng cho portal công ty, thiết kế riêng xác thực, giữ credential ở server và chính sách lưu/xóa dữ liệu; lưu trong browser chưa cung cấp các cơ chế đó. Nguồn: <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/README.md#data-and-storage" target="_blank" rel="noopener noreferrer">hợp đồng dữ liệu và lưu trữ</a>.</p>
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Kịch bản <code>queue-migration#42</code> (Redis → SQS) là bài tập minh hoạ cơ chế. Bài memory của Anthropic (6/11/2026) là bằng chứng vendor trên các task cụ thể — trong đó một thử nghiệm dạng wiki không cho thấy lợi ích rõ rệt so với search, và việc tổ chức lại ghi chú chỉ giúp đề xuất đính chính chứ không tự bảo đảm sửa đúng.</p>
           </div>
 
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Cửa sổ context chỉ là một lát cắt; thứ phải quản trị là <span class="hl">vòng đời: thu nạp → dùng → cô đọng → quên</span>. Ghi có <span class="hl">write gate</span>, nhớ có <span class="hl">nguồn + ngày</span>, và <span class="hl">quên là một tính năng</span> phải thiết kế, không phải một sự cố xảy đến.</p>
+            <p>Quản trị context theo đủ <span class="hl">vòng đời thu nạp → dùng → cô đọng → quên</span>: ghi qua <span class="hl">write gate</span>, gắn <span class="hl">nguồn + ngày</span> cho mọi mục bền, và thiết kế cơ chế quên như một tính năng.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Agent của đội liên tục khẳng định "hệ đang dùng Redis cho queue" trong khi đội đã chuyển sang SQS từ 1/10. Fact cũ nằm trong một memory store dùng chung cho mọi phiên. Cách xử lý đúng?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thêm câu nhắc "hãy kiểm tra kỹ hơn trước khi trả lời về hạ tầng" vào system prompt.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Tăng kích thước memory store để chứa được cả fact mới về SQS, cho model có đủ ngữ cảnh cả hai.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đây là bộ-nhớ-không-bao-giờ-quên: xóa/sửa mục sai <em>tại nguồn</em>, thêm date-stamp + nguồn cho mọi mục, đặt một write gate và lịch audit định kỳ — rồi kiểm bằng eval xem agent còn trích fact cũ không.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Chuyển sang một model mới hơn — nó sẽ suy luận chính xác hơn về hạ tầng hiện tại.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Gốc vấn đề nằm ở bộ nhớ, không ở prompt hay model. B làm tệ hơn: khi cả 'Redis' lẫn 'SQS' cùng sống trong store, model không có tín hiệu nào để biết cái nào tươi hơn, nên nó vẫn có thể dùng lại fact cũ. Hai mục mâu thuẫn cùng tồn tại không cho biết xác suất lỗi đo được. A và D đều bỏ qua nguyên nhân: fact sai vẫn ở đó, một câu nhắc hay một model mạnh hơn vẫn có thể trích nó ra. Đúng là sửa tại nguồn, gắn nguồn + trust class + ngày để freshness chỉ phân xử giữa các nguồn tin cậy, đặt write gate để lỗi không tái nhập, và xác minh bằng eval — chính là vòng đời context có chiều quên."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thêm chỉ dẫn vào system prompt yêu cầu agent kiểm tra kỹ ngày cập nhật trước khi trả lời các câu hỏi về hạ tầng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Ghi thêm một mục mới về SQS vào memory store và giữ nguyên mục Redis cũ để mô hình tự đối chiếu cả hai ngữ cảnh.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Xóa hoặc thay mục Redis ngay tại kho nhớ, gắn nguồn kèm ngày hiệu lực, đặt write gate rồi chạy lại eval kiểm chứng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Chạy compaction thường xuyên hơn trong từng phiên hội thoại để lượt trả lời nhắc tới Redis sớm bị tóm tắt và loại bỏ.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì gốc lỗi nằm ở kho nhớ dài hạn thiếu chiều quên: phải sửa tại nguồn, gắn provenance + ngày, đặt write gate và kiểm lại bằng eval. A sai vì câu nhắc trong prompt không xoá fact sai đang được nạp vào context. B sai vì để hai fact mâu thuẫn cùng tồn tại khiến mô hình vẫn có thể chọn bản Redis cũ. D sai vì compaction chỉ nén hội thoại hiện tại, còn phiên sau vẫn kéo lại mục Redis từ memory store."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m3-l2"></div>
@@ -1182,7 +1170,7 @@ try {
           <ul>
             <li><strong>Ít tool, mỗi tool một mục đích rõ ràng.</strong> <code>search_customers_by_email</code> thắng <code>universal_search</code>. Mô hình chọn tool theo tên + mô tả; mơ hồ ở lớp này là không cứu được ở hạ nguồn.</li>
             <li><strong>Ít tool bao quát hơn nhiều tool hẹp.</strong> Đừng mirror REST API thành 30 tool; cung cấp 3–5 tool "cổng" bao quát với tham số giàu. Ghép qua tham số thắng sự sinh sôi.</li>
-            <li><strong>Idempotent khi có thể.</strong> Model có retry. Nếu <code>send_email</code> không idempotent, khách nhận ba email.</li>
+            <li><strong>Idempotent (luỹ đẳng) khi có thể.</strong> Model có retry; nếu <code>send_email</code> không luỹ đẳng (gọi lặp lại vẫn tạo thêm tác dụng phụ), khách sẽ nhận ba email.</li>
             <li><strong>Output có giới hạn.</strong> <code>list_files</code> trả 10.000 mục vừa làm nổ context. Luôn phân trang/cắt/tóm tắt. Một tool trả blob 30k token đang đẩy toàn bộ chi phí context sang phía người gọi.</li>
             <li><strong>Lỗi giàu, hành động được.</strong> <code>Error: 500</code> vô dụng. <code>Error: không thấy customer_id 'cus_abc'. Bạn có định tìm theo email không?</code> dạy model cách phục hồi. Coi thông báo lỗi là một phần hợp đồng API của tool.</li>
           </ul>
@@ -1193,7 +1181,7 @@ try {
               <li><strong>Thao tác dùng thường xuyên, tham số rõ ràng → một tool hẹp có tên tự mô tả.</strong> <code>search_customers_by_email</code> để model chọn đúng ngay từ tên, không phải đoán qua một schema đa nhánh.</li>
               <li><strong>Một cụm thao tác đa dạng, mỗi cái ít dùng → một tool "cổng" tham số giàu, hoặc để agent gọi qua code execution.</strong> Đăng ký 30 tool hẹp cho 30 endpoint hiếm dùng chỉ để chúng ngồi ăn thuế registry (Chương 2) trên mọi lệnh gọi.</li>
             </ul>
-            <p>Tối ưu <em>độ rõ khi chọn</em> cho việc hay xảy ra, tối ưu <em>chi phí thường trực</em> cho phần đuôi dài (theo hướng dẫn writing tools for agents, Anthropic 09/2025; hãy đo lại trên eval của bạn, vì hình dạng registry mỗi hệ mỗi khác).</p>
+            <p>Tối ưu <em>độ rõ khi chọn</em> cho việc hay xảy ra, tối ưu <em>chi phí thường trực</em> cho phần đuôi dài (theo hướng dẫn viết tool cho agent của Anthropic, 09/2025).</p>
           </div>
           <div class="code-card">
             <div class="prompt-head"><span>typescript · tool với helper kiểm quyền của ứng dụng</span><button class="copy-btn" onclick="copyCode(this)">Chép</button></div>
@@ -1273,7 +1261,17 @@ const searchPosts = tool({
   throw new Error('max_iterations');
 }</pre>
           </div>
-          <p>Đây là pseudocode adapter, không phải wire format provider. Read được retry sau lỗi tạm thời hoặc poll trạng thái mới trong ngân sách; cùng tham số chưa chứng minh call trùng. <code>progressFingerprint</code> so kết quả/state version liên quan task, bỏ call ID và timestamp: 3 vòng cùng kết quả không tiến bộ thì dừng để re-plan, thay vì chặn read kế trước khi chạy. Điều chỉnh heuristic này theo task.</p><p><code>executeAuthorizedTool</code> validate schema, lấy actor/tenant từ phiên xác thực và kiểm policy mỗi lần. Với write, operation ID do ứng dụng tin cậy cấp xác định thao tác định làm; bản ghi idempotency bền và mutation phải atomic để replay kết quả mà không lặp side effect. Cùng tham số có thể là hai write khác ý định; call ID mới không tự cấp phép write mới. <code>withDeadline</code> phải hủy tác vụ được hỗ trợ khi hết deadline run; đối soát write bị timeout trước khi retry. Thử read pending→complete, lỗi→retry, dừng không tiến bộ, replay write và actor bị từ chối.</p><p><code>MAX_COST</code> dừng theo chi phí model đã quan sát; request cuối vẫn có thể vượt ngưỡng, và ví dụ chưa cộng chi phí compaction/tool. Trần tổng cứng cần sổ ngân sách chung đặt trước cận trên chi phí của mỗi request model/tool/compaction, giới hạn output và quyết toán sau đó. Độ dài context được kiểm riêng với tổng tiền tích lũy. Thử guard bằng call trùng, actor bị từ chối, compaction không giảm đủ và ngân sách đã cạn.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:180px">Cơ chế bảo vệ (guard)</th><th class="prose-column">Lỗi nó chặn</th><th class="prose-column">Cách kiểm thử</th></tr></thead>
+              <tbody>
+                <tr><td><strong><code>progressFingerprint</code></strong> (dấu vân tay tiến độ)</td><td>Chặn vòng lặp giậm chân tại chỗ: so kết quả hoặc phiên bản trạng thái (bỏ call ID và timestamp); nếu 3 vòng liền không có tiến bộ thì dừng để lập kế hoạch lại, nhưng vẫn cho phép thao tác đọc (read) thăm dò trạng thái mới.</td><td>Chạy ca đọc <code>pending → complete</code> (phải tiếp tục), ca lỗi tạm thời → retry, và ca 3 vòng trả cùng kết quả (phải dừng với <code>no_progress</code>).</td></tr>
+                <tr><td><strong><code>executeAuthorizedTool</code> + khóa luỹ đẳng</strong></td><td>Chặn gọi sai quyền và lặp thao tác ghi (write): kiểm tra schema, lấy danh tính người gọi (actor) và tenant từ phiên xác thực; mọi thao tác ghi gắn mã thao tác (operation ID) do ứng dụng cấp cùng bản ghi idempotency nguyên tử để gọi lại không lặp tác dụng phụ.</td><td>Thử người dùng thiếu quyền (phải chặn), và gửi lại cùng mã thao tác ghi (phải trả kết quả cũ thay vì tạo giao dịch thứ hai).</td></tr>
+                <tr><td><strong><code>withDeadline</code></strong> (hạn chót thực thi)</td><td>Chặn tác vụ treo kéo dài cả lượt chạy: hủy lệnh gọi khi hết thời gian cho phép và buộc đối soát trạng thái thực tế của thao tác ghi bị quá giờ trước khi quyết định thử lại.</td><td>Giả lập tool ghi quá giờ (timeout) và xác nhận harness đối soát trạng thái trước khi retry.</td></tr>
+                <tr><td><strong>Sổ ngân sách chung (budget ledger)</strong></td><td>Chặn vượt trần chi phí và phình ngữ cảnh: đặt trước cận trên chi phí cho từng lệnh gọi model, tool và compaction, giới hạn output và quyết toán sau khi chạy; tách riêng hạn mức độ dài context với tổng tiền tích lũy.</td><td>Thử trường hợp compaction không giảm đủ token và trường hợp ngân sách đã cạn trước lượt gọi kế tiếp.</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="callout warn"><div class="callout-title">Ba loại loop dễ gây sự cố</div><p><strong>(1) Retry vô tận</strong>: cùng tool fail y hệt lặp lại → phát hiện gọi trùng. <strong>(2) Suy luận vòng tròn</strong>: model đảo qua lại hai state → cap số vòng. <strong>(3) Khám phá quá đà</strong>: model "kiểm tra lại" mãi → trần chi phí ép dừng. Đặt giới hạn và log đủ message, tool call, lỗi, token, thời gian để tái hiện đường đi của agent.</p></div>
 
           <h4>Trụ 3 · Kiến trúc bộ nhớ</h4>
@@ -1343,8 +1341,8 @@ const searchPosts = tool({
           </figure>
           <p>Trong ví dụ Anthropic, domain API được phép vẫn cho upload file sang tài khoản kẻ tấn công. Allowlist đích hoạt động nhưng dữ liệu vẫn thoát; họ bổ sung lọc theo credential. Nhãn VM/container chưa chứng minh bán kính thiệt hại nhỏ hơn. Cấu hình và thử ranh giới thực tế, kể cả endpoint được phép và tool nằm ngoài sandbox.</p>
           <div class="callout warn">
-            <div class="callout-title">Trạng thái sản phẩm: vì sao "hỏi người" một mình không đủ</div>
-            <p>Anthropic báo cáo (05/2026) rằng khoảng <strong>93% permission prompt được người dùng bấm đồng ý</strong> — hiện tượng approval fatigue: hỏi càng nhiều, cái "có" càng rẻ, và hàng rào người trên thực tế mỏng hơn nó trông. Cũng theo báo cáo đó, khi bật sandbox ở tầng OS, <strong>số prompt phải hỏi giảm khoảng 84%</strong>, vì hành động được phép trong ranh giới đã cưỡng chế có thể chạy mà không cần duyệt từng lần. Đây là số từ một nhà cung cấp trên workload của họ, hãy coi là chỉ dấu hướng, không phải hằng số cho đội bạn. Cách đọc bền: <em>dùng containment để cắt số lần phải hỏi, rồi dành hàng rào người cho đúng nhóm hành động không đảo ngược</em> (Trụ 4). Tên chế độ và giao diện có thể đổi; kiểm tra lại trước khi dựa vào.</p>
+            <div class="callout-title">Vì sao "hỏi người" một mình không đủ</div>
+            <p>Anthropic báo cáo (05/2026) khoảng <strong>93% permission prompt được người dùng bấm đồng ý</strong> — hiện tượng <strong>approval fatigue</strong> (mệt mỏi khi duyệt khiến người dùng bấm đồng ý theo phản xạ). Khi bật sandbox ở tầng OS, <strong>số prompt phải hỏi giảm khoảng 84%</strong> vì các thao tác hợp lệ trong ranh giới đã cưỡng chế được chạy tự động. Nguyên tắc bền là dùng <strong>containment</strong> (cô lập phạm vi thực thi) để giảm tần suất hỏi, rồi dành cổng người duyệt cho đúng nhóm hành động không đảo ngược.</p>
           </div>
 
           <h4>Trụ 5 · Observability — log đường đi cần để tái hiện</h4>
@@ -1362,28 +1360,33 @@ const searchPosts = tool({
             <p>Tìm một loop agent trong code bạn (hoặc framework mã nguồn mở đang dùng). Audit đủ bốn giới hạn: <strong>(1)</strong> max iteration; <strong>(2)</strong> ngân sách token + trigger compaction; <strong>(3)</strong> trần chi phí mỗi lần chạy; <strong>(4)</strong> chống gọi trùng. Chọn ngưỡng từ phân phối các lần chạy tốt trên eval, rồi cảnh báo khi task chạm giới hạn để điều tra thay vì tự động coi đó là lỗi.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Đoạn mã vòng lặp ở Trụ 2 là pseudocode minh hoạ cơ chế (không phải wire format của một provider cụ thể); <code>MAX_COST</code> trong ví dụ mới cộng chi phí model quan sát được nên request cuối vẫn có thể vượt trần nếu không dùng sổ ngân sách đặt trước. Bảng threat model chỉ là mức tối thiểu, nhãn VM/container không tự chứng minh bán kính thiệt hại nhỏ hơn nếu chưa kiểm mount và egress, và tỷ lệ 93% / giảm 84% permission prompt (05/2026) là số vendor từ Anthropic trên workload của họ.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Harness là phần kỹ thuật bạn kiểm soát khi model thay đổi. Tool thiết kế như API (mục đích rõ, output có giới hạn, lỗi giàu thông tin); loop cần giới hạn dừng và ngân sách; authorization thuộc <span class="hl">harness chứ không phải model</span>; observability giúp tái hiện lỗi; và ablation cho biết scaffold nào còn đáng giữ.</p>
+            <p>Đặt <span class="hl">authorization, giới hạn vòng lặp, ngân sách output tool và observability</span> vào harness thay vì trông cậy vào model, rồi chạy ablation test sau mỗi lần nâng đời để bỏ lớp giàn giáo thừa.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
-            <p class="quiz-q">Một pipeline agent phân tích video social gọi một tool trả về transcript đầy đủ — đôi khi 30k+ token. Sau 5 lệnh gọi như thế, độ trễ nổ tung và chất lượng tụt. Bản năng của nhóm là đổi sang model context lớn hơn. Cách sửa tốt hơn?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Đổi sang model cửa sổ 1M token — xong.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đặt giới hạn cho tool: trả về <code>transcript_id</code> + tóm tắt gọn; cung cấp riêng tool <code>get_full_transcript(id)</code> để model chỉ gọi khi thật sự cần bản nguyên văn. Đây là output-có-giới-hạn + JIT retrieval kết hợp.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Giảm max iteration để loop dừng sớm hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Tăng max_tokens output để model có thêm chỗ suy luận.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Đây là 'tool output bloat' kinh điển. Cách sửa ở tầng thiết kế tool, không phải tầng model — mọi tool cần ngân sách output. Cửa sổ 1M vẫn tốn chi phí cho transcript cũ; ảnh hưởng chất lượng phụ thuộc model/task, không co giãn theo một luật chung. Trả handle + tóm tắt; để model lấy nguyên văn theo yêu cầu. Cửa sổ lớn không sửa được thiết kế harness tệ."></div>
+            <p class="quiz-q">Một pipeline agent phân tích video social gọi một tool trả về transcript đầy đủ — đôi khi 30k+ token. Sau 5 lệnh gọi như thế, độ trễ nổ tung và chất lượng tụt. Cách sửa đúng ở tầng harness?</p>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chuyển sang model có cửa sổ 1M token và bật prompt caching để 5 bản transcript 30k token nằm gọn trong ngân sách.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Giới hạn tool trả về <code>transcript_id</code> kèm tóm tắt gọn, rồi cung cấp tool đọc nguyên văn riêng khi thật sự cần.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Giảm <code>max_iterations</code> của vòng lặp xuống 3 lượt để ngăn agent gọi tool đọc transcript quá nhiều lần liên tiếp.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Giữ nguyên tool trả 30k token nhưng chạy compaction sau mỗi lượt gọi tool để nén bản transcript ngay khi nhận về.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì nó trị tận gốc phình output ở thiết kế tool bằng giới hạn đầu ra kết hợp truy xuất đúng lúc (JIT). A sai vì cửa sổ 1M vẫn tốn chi phí xử lý và nhiễu cho 150k token transcript không cần thiết. C sai vì giảm số vòng lặp chỉ cắt ngang nhiệm vụ chứ không sửa kích thước output. D sai vì nén lặp lại sau mỗi lượt vừa tốn thêm lệnh gọi model vừa dễ làm rơi chi tiết quan trọng."></div>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh · authorization</span>
-            <p class="quiz-q">Bạn định trao cho model một tool <code>refund_customer(order_id, amount)</code> để nó tự quyết hoàn tiền dựa trên diễn biến hội thoại với khách. Có vấn đề gì, và thiết kế đúng là gì?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thêm vào system prompt chỉ dẫn "hãy cẩn thận, chỉ hoàn tiền khi thật sự chính đáng" là đủ.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Dùng model mạnh hơn để nó phán đoán chuẩn hơn khi nào nên hoàn tiền.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Authorization phải nằm ở <em>harness</em>, không ở model: danh tính &amp; hạn mức lấy từ session/JWT + policy; model chỉ được <em>đề xuất</em> hoàn tiền; harness kiểm quyền, ép trần số tiền, và bật cổng duyệt với hành động vượt ngưỡng.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Cứ để model tự quyết, chỉ cần log lại mọi lần hoàn tiền để sau này audit.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Nguyên tắc: authorization thuộc harness, không thuộc model. Prompt là dữ liệu — có thể bị lời khách (hoặc prompt injection) uốn cong; 'hãy cẩn thận' không phải một cơ chế kiểm soát. Model mạnh hơn vẫn có thể bị thuyết phục hoàn tiền sai, và log-để-audit chỉ phát hiện sau khi tiền đã mất. Thiết kế đúng: danh tính &amp; hạn mức đến từ session/JWT + policy ở harness; model chỉ đề xuất; harness kiểm quyền, ép trần, và đưa hành động vượt ngưỡng qua cổng người duyệt. Model đề xuất, harness quyết định."></div>
+            <p class="quiz-q">Bạn định trao cho model một tool <code>refund_customer(order_id, amount)</code> để nó tự quyết hoàn tiền dựa trên diễn biến hội thoại với khách. Thiết kế nào giữ đúng ranh giới quyền?</p>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thêm luật chặt vào system prompt yêu cầu model chỉ gọi tool khi có mã đơn hợp lệ và lý do hoàn tiền chính đáng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Cho phép model tự gọi tool hoàn tiền trong hạn mức cố định, đồng thời ghi log đầy đủ để bộ phận tài chính đối soát cuối ngày.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Để model đề xuất hoàn tiền, còn harness xác thực actor từ session/JWT, kiểm hạn mức policy và bật cổng duyệt khi vượt ngưỡng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Gắn thêm một subagent thứ hai đọc lại hội thoại để đánh giá xem yêu cầu hoàn tiền của khách có hợp lý trước khi gọi tool.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì authorization phải nằm ở harness: danh tính và hạn mức đến từ phiên xác thực + policy, còn hành động vượt ngưỡng đi qua người duyệt. A sai vì prompt là văn bản có thể bị thuyết phục hoặc prompt injection uốn cong. B sai vì log để đối soát chỉ phát hiện sau khi tiền đã chuyển đi. D sai vì dùng thêm một model vẫn là phán đoán xác suất chứ không phải cơ chế kiểm quyền cứng."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m4-l1"></div>
@@ -1480,8 +1483,8 @@ description: Dùng khi cần xuất báo cáo tuần cho khách từ dashboard n
    phép kiểm chạy được, không phải cảm giác "trông ổn"</pre>
           </div>
           <div class="callout info">
-            <div class="callout-title">Trạng thái sản phẩm</div>
-            <p>Định dạng Agent Skills đã đi ra ngoài phạm vi một nhà cung cấp: từ tháng 12/2025 nó được công bố như một chuẩn mở (tài liệu tại <a href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>) và được nhiều công cụ khác đọc: Codex, Gemini CLI, Cursor nằm trong nhóm đó. Nghĩa thực dụng: thư viện skill của đội có cơ hội dùng lại khi bạn đổi công cụ, thay vì phải viết lại. <em>Danh sách công cụ hỗ trợ và chi tiết định dạng có thể đổi; kiểm tra lại trước khi cam kết chuẩn hoá cả đội.</em></p>
+            <div class="callout-title">Chuẩn mở Agent Skills</div>
+            <p>Định dạng <strong>Agent Skills</strong> (<code>SKILL.md</code>) đã được công bố là chuẩn mở từ 12/2025 và được nhiều công cụ như Claude Code, Codex, Gemini CLI và Cursor cùng đọc, giúp thư viện quy trình của đội tái sử dụng được khi đổi công cụ (chi tiết ở bảng <em>Tình trạng sản phẩm</em>, Bài 6.1).</p>
           </div>
 
           <h4>DELEGATION · Subagents &amp; git worktree — cô lập là tính năng</h4>
@@ -1490,10 +1493,10 @@ description: Dùng khi cần xuất báo cáo tuần cho khách từ dashboard n
 
           <h4>EXTENSION · Hooks &amp; MCP</h4>
           <p><strong>Hooks</strong> là hành vi harness lập trình được: chạy lệnh của <em>bạn</em> tại các sự kiện (PreToolUse, PostToolUse, Stop…) để chặn lệnh nguy hiểm, tự chạy test/lint, hay ép quy ước. Output của hook được coi như phản hồi cho agent. <strong>MCP</strong> mở rộng registry tool bằng server ngoài (DB, API, dịch vụ). Cách client nạp tool quyết định thuế registry (Chương 2); bật server theo phạm vi dự án và audit bằng <code>/mcp</code>.</p>
-          <div class="callout warn"><div class="callout-title">MCP và cách nạp schema tool</div><p>Nạp upfront đưa toàn bộ định nghĩa vào context. Theo tài liệu Claude Code 09/2026, client bật <strong>tool search mặc định</strong>: lúc mở phiên nạp <em>tên tool và server instructions</em>, schema JSON đầy đủ để dành tới khi Claude thật sự cần một tool cụ thể. Tắt bằng <code>ENABLE_TOOL_SEARCH=false</code> để nạp hết như trước, hoặc <code>=auto</code> để nạp trước schema khi chúng vừa trong 10% cửa sổ context. Nghĩa là thuế registry đã giảm mạnh — nhưng chưa về 0, và mỗi MCP bật thêm vẫn cho model nhiều lựa chọn sai để với tới. Vẫn bật theo phạm vi dự án, và đo bằng <code>/context all</code> chứ đừng đo bằng cảm giác.</p></div>
+          <div class="callout warn"><div class="callout-title">MCP và cách nạp schema tool</div><p>Nạp toàn bộ định nghĩa tool ngay từ đầu làm phình context. Claude Code bật <strong>ToolSearch</strong> mặc định (từ 09/2026): mở phiên chỉ nạp tên tool và server instructions, còn JSON schema đầy đủ chỉ tải khi cần (xem cờ cấu hình ở bảng <em>Tình trạng sản phẩm</em>, Bài 6.1). Dù thuế schema giảm mạnh, mỗi MCP bật thêm vẫn tạo thêm lựa chọn dễ gây nhầm — hãy bật theo phạm vi dự án và đo bằng <code>/context all</code>.</p></div>
 
           <h4>EXTENSION · ToolSearch — registry tool ở quy mô lớn</h4>
-          <p>Lối thoát cho registry lớn: giữ một chỉ mục tool gọn, rồi chỉ nạp <em>JSON schema</em> của tool phù hợp với task. Đây là JIT retrieval áp cho <em>chính định nghĩa tool</em>. Mức token tiết kiệm phụ thuộc số tool và độ dài schema; hãy đo trên request thật.</p>
+          <p>Lối thoát cho registry lớn: giữ một chỉ mục tool gọn, rồi chỉ nạp <em>JSON schema</em> của tool phù hợp với task. Đây là JIT retrieval áp cho <em>chính định nghĩa tool</em>.</p>
 
           <h4>EXTENSION · Các cơ chế bất đồng bộ</h4>
           <div class="table-wrap">
@@ -1528,18 +1531,23 @@ description: Dùng khi cần xuất báo cáo tuần cho khách từ dashboard n
             <p>Mở một dự án bạn dùng Claude Code. Liệt kê: <strong>(1)</strong> CLAUDE.md hiện dài bao nhiêu, có dòng nào Claude tự suy được không? <strong>(2)</strong> Có tri thức miền nào nên tách ra Skill? <strong>(3)</strong> Có MCP nào bật mà task hiện tại không cần, tắt để lấy lại token. Đo <code>/mcp</code> trước &amp; sau.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Tên lệnh, ngưỡng tự động và mức tiết kiệm token của ToolSearch phụ thuộc số lượng tool và độ dài schema thực tế trên dự án; Agent Teams vẫn ở trạng thái thử nghiệm, và danh sách công cụ hỗ trợ chuẩn Agent Skills có thể thay đổi theo thời gian.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Ba nhóm chức năng của Claude Code: <span class="hl">CORE</span> nạp context (CLAUDE.md gọn + cache-friendly), <span class="hl">DELEGATION</span> cô lập context (Skill, subagent, worktree), <span class="hl">EXTENSION</span> mở rộng runtime (hooks, MCP, ToolSearch, async).</p>
+            <p>Phân lớp cấu hình Claude Code thành <span class="hl">CORE</span> (nạp context gọn, cache-friendly), <span class="hl">DELEGATION</span> (cô lập qua Skill, subagent, worktree) và <span class="hl">EXTENSION</span> (mở rộng runtime bằng hooks, MCP, ToolSearch và luồng bất đồng bộ).</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Agent của bạn thi thoảng gọi tool MCP không liên quan tới dự án hiện tại, và phiên nào cũng chậm. Bạn đã thử thêm dòng "đừng dùng tool không liên quan" vào CLAUDE.md nhưng không ăn thua. Cách sửa gốc?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Viết chỉ dẫn mạnh hơn nữa trong CLAUDE.md, in hoa và lặp lại ba lần.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Tắt các MCP không liên quan tới dự án hiện tại — mỗi server bật thêm vẫn cho model nhiều lựa chọn sai để với tới. Bật theo phạm vi dự án, và ở Claude Code hãy kiểm tra <code>/context all</code> để thấy tool nào thật sự tốn bao nhiêu, vì tool search đã bật sẵn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đổi sang Opus — nó chọn tool tốt hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Gộp tất cả MCP thành một "super-MCP" chứa mọi tool.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Đây là thuế registry (Chương 2) đội lốt bài toán prompt. Tool search đã bật mặc định nên schema không còn vào mọi lệnh gọi — nhưng tên tool thì vẫn, và mỗi MCP bật thêm vẫn cho model nhiều lựa chọn sai để với tới. Chỉ dẫn 'đừng dùng' không xóa được chi phí đó và model vẫn bị cám dỗ. Sửa gốc là thu hẹp phạm vi: tắt MCP không liên quan (phạm vi dự án) và đo bằng /context all thay vì đoán. A chỉ là viết chỉ dẫn to hơn cho cùng một vấn đề không nằm ở prompt; C đổi model mà không đụng tới registry; D gộp thành super-MCP làm tệ hơn vì gộp lại không giảm số lựa chọn."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Di chuyển dòng cấm gọi tool không liên quan từ CLAUDE.md sang file <code>.claude/rules/</code> có phạm vi toàn dự án.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Tắt các MCP không dùng ở phạm vi dự án để giảm lựa chọn nhiễu và đo lại chi phí thực tế bằng <code>/context all</code>.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Tắt ToolSearch mặc định để nạp sẵn toàn bộ JSON schema, giúp mô hình đọc rõ mô tả tool và bớt chọn nhầm.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Gộp toàn bộ các server MCP đang bật thành một proxy MCP duy nhất để giảm số kết nối mà phiên phải khởi tạo.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì thu hẹp MCP theo phạm vi dự án loại bỏ trực tiếp các lựa chọn nhiễu và giảm thuế chỉ mục tool. A sai vì chuyển sang rule không có paths vẫn chỉ là chỉ dẫn văn bản, không gỡ tool khỏi danh mục. C sai vì tắt ToolSearch làm phình token schema ngay từ đầu mà không giảm số tool thừa. D sai vì gộp qua proxy vẫn giữ nguyên số lượng tool cho mô hình chọn nhầm."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m5-l1"></div>
@@ -1564,13 +1572,13 @@ description: Dùng khi cần xuất báo cáo tuần cho khách từ dashboard n
           <p>CLAUDE.md của repo bạn dài 180 dòng. Nó lớn dần trong sáu tháng theo một nhịp quen thuộc: mỗi lần agent làm sai một việc, thêm một dòng. Tuần này bạn nâng model lên đời mới. Câu hỏi hiếm khi được đặt ra: trong 180 dòng đó, bao nhiêu dòng còn đang chữa một vấn đề <em>vẫn còn tồn tại</em>?</p>
 
           <div class="callout info">
-            <div class="callout-title">Trạng thái sản phẩm</div>
-            <p>Anthropic báo cáo ngày 24/7/2026 rằng họ bỏ hơn 80% system prompt của chính Claude Code cho Opus 5 và Fable 5 mà không đo thấy suy giảm trên eval coding nội bộ. Đây là kết quả vendor cho sản phẩm và workload của họ, không phải mục tiêu cho CLAUDE.md của bạn. Không đo thấy giảm không chứng minh tốt hơn hay tương đương trên task chưa thử. Họ cho rằng system prompt, CLAUDE.md và skill đang áp quá nhiều ràng buộc.</p>
+            <div class="callout-title">Tín hiệu từ Anthropic (24/07/2026)</div>
+            <p>Anthropic báo cáo ngày 24/07/2026 rằng họ bỏ hơn 80% system prompt của chính Claude Code cho Opus 5 và Fable 5 mà không đo thấy suy giảm trên bộ eval coding nội bộ. Lý do họ nêu ra: system prompt, CLAUDE.md và skill đang áp quá nhiều ràng buộc chồng chéo.</p>
           </div>
 
           <div class="callout success">
-            <div class="callout-title">Hội tụ cross-vendor</div>
-            <p>Guidance OpenAI ngày 11/09/2026 cho GPT-6 Astra đi gần như cùng hướng: description của Skill phải ngắn và trigger rõ, root Skill nên là <strong>router tối thiểu</strong> trỏ sang docs/scripts hỗ trợ, đừng ép agent đọc full repo map trước mọi edit, và model mới là dịp audit lại scaffold cũ. Điểm đáng học hơn tên model là: <strong>progressive disclosure + trim có eval đã thành pattern cross-vendor.</strong></p>
+            <div class="callout-title">Hội tụ cross-vendor (11/09/2026)</div>
+            <p>Hướng dẫn OpenAI ngày 11/09/2026 cho GPT-6 Astra đi cùng chiều: mô tả Skill phải ngắn và có điều kiện kích hoạt rõ, Skill gốc nên là <strong>router tối thiểu</strong> trỏ sang tài liệu hỗ trợ, không ép agent đọc toàn bộ bản đồ repo trước mỗi lần sửa, và nâng đời model là dịp rà lại giàn giáo cũ. Nguyên tắc bền là <strong>progressive disclosure</strong> (tiết lộ dần ngữ cảnh) kết hợp cắt tỉa có eval.</p>
           </div>
 
           <p>Chương 2 đã tính chi phí thứ nhất của context thừa: token và thuế registry. Bài này thêm chi phí thứ hai, khó thấy hơn: <strong>công phân xử</strong>. Ví dụ chính Anthropic đưa ra là chuyện comment: một chỗ nói <em>"leave documentation as appropriate"</em>, chỗ khác nói <em>"DO NOT add comments"</em>, cùng lúc trong system prompt, trong một Skill đang bật, và trong câu người dùng vừa nhắn. Theo mô tả của họ, model khi đó phải tốn công phân xử các chỉ dẫn chồng chéo và mâu thuẫn. Mỗi luật thêm vào vừa cộng token, vừa cộng thêm một khả năng va chạm với những luật đã có.</p>
@@ -1647,7 +1655,7 @@ description: Dùng khi cần xuất báo cáo tuần cho khách từ dashboard n
 
           <div class="callout warn">
             <div class="callout-title">Cắt được 80% vì có cái để đo</div>
-            <p>Anthropic cắt được nhiều như vậy một phần vì họ có bộ eval coding để biết mình đã làm hỏng gì chưa. Không có bộ đo tương đương, "cắt 80%" là một canh bạc chứ chưa phải một quyết định, và cái hỏng sẽ xuất hiện thưa thớt, khó truy ngược về lần cắt.</p><p>Một cách xoay xở khi chưa có eval: giữ lại 5–10 task đã từng làm agent sai, chạy chúng trước và sau khi cắt, so số lần phải sửa tay. Nhỏ, nhưng vẫn hơn cảm nhận.</p><p>Claude Code cũng có <code>/doctor prompt-audit</code> (v2.1.283+; cần bundled skill), và nó đề xuất trực tiếp phần nên cắt khỏi một CLAUDE.md đã commit: nó cắt thứ Claude tự suy được từ codebase (cây thư mục, danh sách dependency, mô tả kiến trúc) và <strong>giữ</strong> cái bẫy, lý do, cùng những quy ước khác với mặc định của tool — đúng ba nhãn GIỮ / BỎ·hiển nhiên ở bảng trên. Tên lệnh có thể đổi, thao tác rà thì không.</p>
+            <p>Anthropic cắt được mạnh tay vì họ có bộ eval coding để phát hiện ngay điểm gãy. Khi chưa có bộ eval đầy đủ, giữ lại 5–10 task từng khiến agent làm sai, chạy trước và sau khi cắt rồi so số lần phải sửa tay. Claude Code cũng cung cấp lệnh rà prompt tự động đề xuất cắt phần suy ra được từ codebase và giữ lại các bẫy đặc thù (xem bảng <em>Tình trạng sản phẩm</em>, Bài 6.1).</p>
           </div>
 
           <div class="exercise">
@@ -1655,18 +1663,23 @@ description: Dùng khi cần xuất báo cáo tuần cho khách từ dashboard n
             <p>Mở CLAUDE.md thật của một repo bạn đang làm, cùng một Skill dài nhất. Gán cho <em>từng dòng</em> một trong sáu nhãn ở bảng trên. Sau đó đếm: nhóm BỎ · hiển nhiên chiếm bao nhiêu phần trăm? Rồi làm bước thứ hai, thường lộ ra nhiều hơn bước một: đặt CLAUDE.md, phần mô tả các Skill đang bật, và một câu bạn hay nhắn agent cạnh nhau — có cặp nào đang nói ngược nhau như ví dụ về comment ở Hình 5.3 không?</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Con số cắt hơn 80% system prompt (24/07/2026) là kết quả nội bộ của Anthropic trên Claude Code và không phải mục tiêu mặc định cho CLAUDE.md của mọi dự án; không đo thấy suy giảm trên một bộ eval cũng không bảo đảm tương đương trên các tình huống chưa được kiểm.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Context thừa tốn hai thứ: <span class="hl">token</span> và <span class="hl">công phân xử</span> khi các nguồn mâu thuẫn. Nhiều dòng chỉ dẫn sinh ra để bù điểm yếu của một đời model, nên khi đổi class model, việc đáng làm là <span class="hl">rà rồi đo</span> chứ không phải cộng thêm. Nhưng phạm vi của việc cắt là <span class="hl">style và thông tin hiển nhiên</span> — <span class="hl">authorization và ranh giới an toàn vẫn ở harness</span>, và chúng không rẻ hơn khi model mạnh lên.</p>
+            <p>Rà và cắt bỏ chỉ dẫn style hoặc thông tin hiển nhiên theo eval mỗi khi đổi đời model để giảm <span class="hl">token và công phân xử</span>, nhưng luôn giữ <span class="hl">authorization và ranh giới an toàn</span> ở harness.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Bạn xoá 60% CLAUDE.md rồi chạy lại bộ 8 task từng làm agent sai. Kết quả: số lần phải sửa tay không đổi. Kết luận hợp lý nhất là gì?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Khôi phục lại 60% đó cho chắc — không mất gì mà cũng chẳng thiệt gì.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Giữ bản gọn (nó rẻ hơn và ít mâu thuẫn hơn với cùng kết quả), nhưng đọc lại phần đã xoá xem có dòng nào thuộc nhóm ranh giới an toàn không — nếu có thì chỗ của nó là cấu hình harness, không phải xoá đi là xong. Rồi tiếp tục theo dõi thêm vài tuần.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Xoá tiếp 60% còn lại — vì đã chứng minh được là CLAUDE.md không có tác dụng.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Bộ 8 task chưa đủ nên chưa kết luận được gì; giữ nguyên hiện trạng cho tới khi có eval đầy đủ.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B. Cùng kết quả quan sát với ít token hơn là lý do thử bản gọn trong phạm vi đã đo: quay lại bản dài 'cho chắc' là trả tiền cho một thứ vừa được đo là không đóng góp gì (A). Nhưng bộ 8 task chỉ đo được cái nó phủ: những dòng thuộc nhóm ranh giới an toàn thường chỉ phát huy vai trò ở tình huống hiếm mà 8 task này gần như chắc chắn không chạm tới, nên chúng cần được chuyển xuống harness chứ không đơn giản là xoá. C suy rộng quá xa từ một phép đo hẹp. D đúng ở chỗ thận trọng nhưng dừng sai chỗ: bằng chứng chưa đầy đủ vẫn là bằng chứng, và 'chờ eval đầy đủ' trên thực tế thường có nghĩa là không bao giờ rà lại."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Khôi phục toàn bộ 60% đã xoá vì giữ thêm chỉ dẫn trong CLAUDE.md không gây hại mà còn phòng ngừa lỗi hiếm gặp.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Giữ bản gọn cho các task đã đo, rà phần đã xoá để chuyển các ranh giới an toàn xuống harness rồi theo dõi thêm.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Xoá tiếp phần còn lại của CLAUDE.md vì phép thử đã cho thấy file quy ước không còn tác động đáng kể tới chất lượng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Giữ nguyên bản dài ban đầu cho tới khi đội xây xong bộ eval tự động hàng trăm ca vì 8 task chưa đủ để rút kết luận.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì cùng kết quả với ít token hơn là cơ sở giữ bản gọn, nhưng 8 task khó chạm tới các ranh giới an toàn hiếm gặp nên các luật đó phải chuyển xuống harness. A sai vì trả thêm token và công phân xử cho những dòng không mang lại cải thiện. C sai vì suy rộng quá mức từ một tập kiểm hẹp. D sai vì chờ eval hoàn hảo thường đồng nghĩa với việc không bao giờ dọn nợ ngữ cảnh."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m5-l2"></div>
@@ -1720,19 +1733,14 @@ description: Dùng khi cần xuất báo cáo tuần cho khách từ dashboard n
 
           <div class="callout success">
             <div class="callout-title">Agents API · harness qua API</div>
-            <p>OpenAI đưa <strong>Agents API</strong> ra public beta ngày 10/09/2026, expose cùng pattern harness của Codex cho developer: tự compaction qua long session, tool search, programmatic tool calling, subagent có context cô lập, và sandbox hosted hoặc tự mang hạ tầng. Ngày 29/09/2026 API này có thêm computer use trong trình duyệt do OpenAI host. Bài học không phải "phải dùng API này"; mà là kỹ thuật ở Chương 2–4 đã đi từ glue code tự chế thành platform primitive. Tự build khi cần control; mua primitive khi boundary của nó khớp.</p>
+            <p><strong>Agents API</strong> (public beta từ 10/09/2026) đóng gói các primitive harness của Codex thành dịch vụ API: tự compaction cho phiên dài, tool search, programmatic tool calling, subagent cô lập và sandbox. Nguyên tắc chọn: tự xây khi cần kiểm soát toàn bộ runtime, dùng primitive dựng sẵn khi ranh giới của nó khớp bài toán (chi tiết ngày ra mắt và changelog ở bảng <em>Tình trạng sản phẩm</em> cuối bài).</p>
           </div>
 
-          <p>Đối chiếu <a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">changelog API ngày 30/10/2026</a>: compaction của Agents API chạy nền mặc định; <code>compaction.async=false</code> chọn chế độ chặn. Cập nhật tool cho session đang có thay cả danh sách tool. Function/MCP có hiệu lực từ model call tiếp theo, builtin từ turn tiếp theo. Đây là luật vòng đời riêng của API; kiểm hỗ trợ client riêng và vẫn giữ cổng quyền, ngân sách bên ngoài.</p>
           <h4><code>AGENTS.md</code> · ngữ cảnh thường trực, cộng dồn theo thư mục</h4>
-          <p>Tương đương <code>CLAUDE.md</code> nhưng theo <strong>thứ tự khám phá phân cấp</strong>: Codex đi từ gốc repo xuống thư mục hiện tại và <strong>nối (concatenate)</strong> các file lại, mỗi thư mục lấy tối đa một file. File gần hơn nằm <em>sau</em> trong prompt nên thường thắng khi mâu thuẫn, nhưng nội dung ở gốc vẫn nằm nguyên trong context và vẫn tốn token; đây là ghi đè mềm, không phải thay thế. Muốn một thư mục thực sự bỏ qua <code>AGENTS.md</code> cùng chỗ thì đặt <code>AGENTS.override.md</code> vào đó. Tổng dung lượng bị chặn ở <code>project_doc_max_bytes</code>, mặc định 32 KiB, chạm trần là Codex ngừng nối thêm file. Nhờ vậy một monorepo có thể có quy ước chung ở gốc và quy ước riêng cho từng package, đúng nguyên tắc "context gần việc thì thắng".</p>
+          <p>Tương đương <code>CLAUDE.md</code> nhưng theo <strong>thứ tự khám phá phân cấp</strong>: Codex đi từ gốc repo xuống thư mục hiện tại và <strong>nối (concatenate)</strong> tối đa một file mỗi thư mục (đến trần dung lượng cấu hình). File gần hơn nằm <em>sau</em> trong prompt nên thường thắng khi mâu thuẫn, nhưng nội dung ở gốc vẫn nằm nguyên trong context và tốn token; đây là ghi đè mềm, không phải thay thế. Muốn một thư mục bỏ qua <code>AGENTS.md</code> cùng chỗ, đặt <code>AGENTS.override.md</code> vào đó. Nhờ vậy một monorepo có thể giữ quy ước chung ở gốc và quy ước riêng cho từng package, đúng nguyên tắc "context gần việc thì thắng".</p>
           <div class="callout warn">
             <div class="callout-title">Chỗ dễ vấp: cùng tên file, khác luật discovery</div>
-            <p>Đừng giả định Codex và Claude Code discover project instructions giống nhau. <strong>Codex dựng một chuỗi từ root → working directory</strong> bằng <code>AGENTS.override.md</code>/<code>AGENTS.md</code>. <strong>Claude Code từ v2.1.277 có thể đọc <code>AGENTS.md</code> trực tiếp</strong>: mặc định nó dùng <code>AGENTS.md</code> khi không có <code>CLAUDE.md</code>/<code>CLAUDE.local.md</code> cấp project phía trên working directory; phần Project instructions cũng có thể cấu hình để nạp cả hai format. Ở các phiên không có direct <code>AGENTS.md</code> support (ví dụ một số third-party provider hoặc feature-flag condition), import <code>@AGENTS.md</code> từ <code>CLAUDE.md</code> vẫn là compatibility fallback. Vì vậy <code>AGENTS.md</code> giờ đã là một lựa chọn khả thi làm cross-tool source of truth — nhưng phải kiểm precedence và discovery rule của từng tool, đừng giả định merge semantics giống nhau.</p>
-          </div>
-          <div class="callout info">
-            <div class="callout-title">Trạng thái sản phẩm</div>
-            <p><code>AGENTS.md</code> không còn là định dạng riêng của một hãng: từ tháng 12/2025 nó được đưa về một tổ chức trung lập (Agentic AI Foundation, dưới Linux Foundation) và được nhiều công cụ khác nhau cùng đọc (<a href="https://agents.md" target="_blank" rel="noopener noreferrer">agents.md</a>). Nghĩa thực dụng cho đội: chọn <code>AGENTS.md</code> làm nguồn quy ước chính có ít rủi ro khoá cứng vào một vendor hơn trước. <em>Tổ chức quản lý và chi tiết định dạng có thể đổi; kiểm tra lại trước khi chuẩn hoá cả tổ chức.</em></p>
+            <p>Codex dựng chuỗi nối từ gốc repo xuống thư mục làm việc qua <code>AGENTS.override.md</code>/<code>AGENTS.md</code>, còn Claude Code có luật ưu tiên riêng khi tồn tại đồng thời <code>CLAUDE.md</code> và <code>AGENTS.md</code> (xem bảng <em>Tình trạng sản phẩm</em> bên dưới). <code>AGENTS.md</code> (chuyển về chuẩn mở dưới Agentic AI Foundation từ 12/2025) là lựa chọn tốt làm nguồn quy ước chung, nhưng luôn kiểm tra thứ tự ưu tiên của từng công cụ thay vì giả định chúng gộp file giống nhau.</p>
           </div>
 
           <h4>Tri thức trong repo · map, system of record, execution plan</h4>
@@ -1779,17 +1787,7 @@ network_access = false   # mặc định; bật lên thì lệnh mới có mạn
 # enabled = true
 # domains = { "registry.npmjs.org" = "allow", "example.com" = "deny" }</pre>
           </div>
-          <p>Hai cờ, hai tập giá trị <em>khác nhau</em>, đừng ghép chung. <code>--sandbox</code> nhận <code>read-only</code> / <code>workspace-write</code> / <code>danger-full-access</code>. <code>--ask-for-approval</code> nhận <code>on-request</code> hoặc <code>never</code>. Trong <code>config.toml</code>, <code>approval_policy</code> có thêm dạng thứ ba là <code>{ granular = { … } }</code> để giữ tương tác cho vài nhóm prompt và tự chối các nhóm còn lại; giá trị <code>untrusted</code> đã bị rút khỏi <code>approval_policy</code> (xem công thức trust chặt riêng bên dưới), còn <code>on-failure</code> là deprecated.</p>
-          <p>Muốn dùng luật duyệt lệnh chặt suy ra từ project, <strong>bỏ khai báo <code>approval_policy</code> tường minh</strong> (và override approval qua CLI): <code>on-request</code> ghi đè policy suy ra từ project trust. Dùng cấu hình riêng này thay cho ví dụ Auto; managed policy có thể giới hạn khả năng dùng.</p>
-          <div class="code-card"><div class="prompt-head"><span>~/.codex/config.toml · ví dụ trust chặt riêng</span></div>
-<pre># Không đặt approval_policy = "on-request" tường minh ở cấu hình này
-[projects."/absolute/path/to/repo"]
-trust_level = "untrusted"</pre></div>
-          <p>Cặp <code>workspace-write</code> + <code>on-request</code> ở trên nên gọi là <strong>preset Auto</strong>, đừng gọi là "mặc định": tài liệu Codex không thống nhất. Config mẫu ghi <code>sandbox_mode = "read-only"</code> là default; trang approvals thì khuyến nghị Auto cho thư mục có version control, read-only cho thư mục không có, và tuỳ cấu hình vẫn có thể khởi động ở read-only cho tới khi bạn tin thư mục làm việc.</p>
-          <div class="callout info">
-            <div class="callout-title">Trạng thái sản phẩm</div>
-            <p>Theo tài liệu Codex, <strong>phạm vi mạng phụ thuộc chặt chẽ vào chế độ thực thi</strong>: ở chế độ <code>read-only</code> và <code>workspace-write</code>, truy cập mạng bị tắt mặc định (<code>[sandbox_workspace_write] network_access = false</code> là mặc định). Khi cần kết nối outbound, hạ tầng thu hẹp qua domain allowlist bằng <code>[features.network_proxy]</code>, với <code>enabled = true</code> và <code>domains</code> là map <code>host = "allow" | "deny"</code> (feature thử nghiệm; chưa khai <code>allow</code> thì không host nào ra được, <code>deny</code> luôn thắng, và bật proxy khi mạng tắt thì vô tác dụng).</p><p>Ngược lại, chế độ <code>danger-full-access</code> gỡ bỏ hoàn toàn <strong>sandbox</strong> (cả ranh giới filesystem lẫn network), đồng nghĩa với <strong>uncontained host execution</strong> — không còn sandbox. Nhưng lưu ý: <code>danger-full-access</code> chỉ gỡ sandbox, không gỡ cổng duyệt; trạng thái hoàn toàn không còn rào chắn là <code>danger-full-access</code> đi kèm <code>approval_policy = "never"</code> (lối tắt: <code>--dangerously-<wbr>bypass-<wbr>approvals-<wbr>and-<wbr>sandbox</code>, alias <code>--yolo</code>). Đáng nhớ vì mạng là đường thoát của phần lớn kịch bản exfiltration sau prompt injection (Chương 4). <em>Tên chế độ, tham số và mặc định có thể đổi theo phiên bản Codex — luôn kiểm tra docs chính thức trước khi triển khai.</em></p>
-          </div>
+          <p>Hai trục này tách biệt hoàn toàn: <code>sandbox_mode</code> quy định phạm vi hệ thống tập tin và mạng (chỉ đọc, ghi trong workspace hay toàn quyền host), còn <code>approval_policy</code> quy định khi nào phải hỏi duyệt (hỏi khi vượt ranh, không bao giờ hỏi, hoặc duyệt chi tiết theo nhóm). Ở chế độ chỉ đọc và ghi trong workspace, truy cập mạng bị tắt mặc định để chặn đường thoát dữ liệu (exfiltration) sau prompt injection; trạng thái duy nhất không còn hàng rào là toàn quyền kết hợp không bao giờ hỏi.</p>
 
           <h4>Review workflow · tiêu chí và bằng chứng</h4>
           <p>Codex hỗ trợ review code và diff, nhưng một review do agent sinh ra vẫn chỉ là bằng chứng bổ sung. Với thay đổi quan trọng, tách vai builder/reviewer, cho reviewer đọc acceptance criteria và chạy verifier riêng; đừng coi nhãn “reviewed” là đồng nghĩa “đúng”.</p>
@@ -1803,21 +1801,207 @@ trust_level = "untrusted"</pre></div>
             <p>Chọn một việc nhỏ, well-scoped, rủi ro thấp (ví dụ: xóa dead code, cập nhật một đoạn README, thêm test cho một hàm thuần). Giao cho Codex Cloud, đi làm việc khác, rồi review PR trả về. Ghi lại: việc này <em>có</em> hợp fire-and-forget không, hay bạn phải steer? Cảm nhận đó là la bàn cho quyết định sync/async về sau.</p>
           </div>
 
+          <h4>Tình trạng sản phẩm (Claude Code &amp; Codex)</h4>
+          <p>Các cờ cấu hình, tên lệnh và mặc định của công cụ đổi nhanh hơn nguyên tắc. Bảng dưới gom toàn bộ chi tiết dễ cũ của Chương 5 và 6 kèm mốc thời gian của từng thông tin:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:170px">Sản phẩm / chuẩn</th><th class="prose-column">Chi tiết cấu hình &amp; hành vi</th><th style="width:110px">Mốc nguồn</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Agent Skills</strong> (<a href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>)</td><td>Chuẩn mở cho <code>SKILL.md</code>, được Claude Code, Codex, Gemini CLI và Cursor hỗ trợ.</td><td>từ 12/2025</td></tr>
+                <tr><td><strong>AGENTS.md</strong> (<a href="https://agents.md" target="_blank" rel="noopener noreferrer">agents.md</a>)</td><td>Chuyển về Agentic AI Foundation (Linux Foundation); chuẩn quy ước repo chéo công cụ.</td><td>từ 12/2025</td></tr>
+                <tr><td><strong>Claude Code · ToolSearch</strong></td><td>Bật mặc định; tắt bằng <code>ENABLE_TOOL_SEARCH=false</code> hoặc dùng <code>=auto</code> để nạp sẵn khi schema nằm gọn trong 10% cửa sổ context.</td><td>tài liệu 09/2026</td></tr>
+                <tr><td><strong>Claude Code · đọc AGENTS.md</strong></td><td>Từ <code>v2.1.277</code> đọc trực tiếp <code>AGENTS.md</code> khi không có <code>CLAUDE.md</code>/<code>CLAUDE.local.md</code> phía trên thư mục làm việc; fallback là import <code>@AGENTS.md</code>.</td><td>từ v2.1.277</td></tr>
+                <tr><td><strong>Claude Code · prompt-audit</strong></td><td>Lệnh <code>/doctor prompt-audit</code> (cần bundled skill) gợi ý cắt thông tin hiển nhiên khỏi <code>CLAUDE.md</code> và giữ bẫy đặc thù.</td><td>từ v2.1.283</td></tr>
+                <tr><td><strong>OpenAI Agents API</strong></td><td>Public beta (compaction, tool search, programmatic tool calling, subagent, sandbox); thêm computer use trình duyệt (29/09/2026); changelog 30/10/2026: compaction chạy nền mặc định (<code>compaction.async=false</code> để chặn), cập nhật tool thay cả danh sách.</td><td>10/09–30/10/2026</td></tr>
+                <tr><td><strong>Codex · <code>config.toml</code> &amp; giới hạn</strong></td><td>Trần nối <code>AGENTS.md</code> là <code>project_doc_max_bytes</code> (mặc định 32 KiB). <code>--sandbox</code> nhận <code>read-only</code>/<code>workspace-write</code>/<code>danger-full-access</code>; <code>approval_policy</code> nhận <code>on-request</code>, <code>never</code> hoặc <code>{ granular = { … } }</code> (<code>untrusted</code> đã rút khỏi <code>approval_policy</code> — dùng <code>trust_level = "untrusted"</code> và bỏ <code>approval_policy</code> tường minh; <code>on-failure</code> deprecated). Mạng tắt mặc định ở hai chế độ đầu; proxy allowlist qua <code>[features.network_proxy]</code> (thử nghiệm); lối tắt không rào chắn: <code>--dangerously-<wbr>bypass-<wbr>approvals-<wbr>and-<wbr>sandbox</code> (<code>--yolo</code>).</td><td>tài liệu Codex</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Mặc định khởi động của Codex (<code>read-only</code> hay preset Auto <code>workspace-write</code> + <code>on-request</code>) khác nhau giữa config mẫu và thư mục có/không có Git; luôn kiểm tài liệu phiên bản đang chạy và managed policy của tổ chức trước khi chuẩn hoá cấu hình cho đội.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Đừng học thuộc danh sách môi trường. Hãy chọn theo <span class="hl">nhịp cộng tác và mức rủi ro</span>: steer trực tiếp, điều phối nhiều task hay giao khoán. Dù ở đâu, sandbox giới hạn hành động và verifier quyết định “xong”.</p>
+            <p>Chọn môi trường Codex theo <span class="hl">nhịp cộng tác và mức rủi ro</span> (steer trực tiếp, điều phối nhiều task hay giao khoán), đặt riêng hai dial sandbox và chính sách duyệt, rồi để verifier quyết định “xong”.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Bạn có một tính năng mới cần thiết kế cẩn thận, VÀ một loạt 12 typo + doc cleanup rải rác. Cách phân bổ Codex hợp lý nhất?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Dùng Codex CLI cho cả hai — giữ mọi thứ local để kiểm soát.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Dùng Codex Cloud cho cả hai — cloud nhanh hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Codex CLI (hoặc App) cho tính năng mới — sync, trong-vòng-lặp, bạn muốn steer. Codex Cloud cho đám typo/doc — việc nhỏ well-scoped, fire-and-forget, gom thành PR để review sau.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Dùng IDE extension cho mọi thứ để ở trong flow.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Trục quyết định là sync-vs-async. Thiết kế tính năng cần bạn steer từng bước, phản hồi liên tục → môi trường đồng bộ (CLI/App). 12 typo là việc nhỏ, well-scoped, rủi ro thấp — phù hợp để giao Cloud chạy nền rồi review kết quả. Ép cả hai vào một môi trường là bỏ phí thế mạnh của Codex."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chạy cả tính năng mới lẫn 12 sửa lỗi tài liệu trên Codex CLI local để kiểm soát từng diff trong cùng một phiên.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Giao cả tính năng mới lẫn 12 sửa lỗi tài liệu cho Codex Cloud chạy song song để tận dụng môi trường bất đồng bộ.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Dùng Codex CLI hoặc App cho tính năng mới cần steer trực tiếp, và giao 12 typo/doc rõ phạm vi cho Codex Cloud tạo PR.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Chạy toàn bộ qua <code>codex exec</code> headless trong CI để tránh phải điều khiển thủ công hay review từng nhánh riêng.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì trục quyết định là đồng bộ (steer) vs bất đồng bộ (giao khoán): tính năng mới cần phản hồi từng bước, còn 12 typo rõ phạm vi hợp chạy nền rồi review PR. A sai vì ngồi canh 12 lỗi nhỏ ở CLI làm tốn thời gian tương tác. B sai vì giao khoán việc thiết kế còn mơ hồ dễ sinh nhiều code sai hướng. D sai vì headless chỉ phù hợp pipeline tất định, không hợp thiết kế tương tác."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m6-l1"></div>
+      </article>
+
+      <article class="lesson" id="m6-l2" data-lesson>
+        <div class="lesson-head">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div><span class="eyebrow">Bài 6.2</span><h3>Claude Agent SDK &amp; Managed Agents: harness qua code</h3></div>
+          </div>
+        </div>
+        <div class="lesson-body">
+          <div class="objectives">
+            <span class="eyebrow">Học xong bài này bạn có thể</span>
+            <ul>
+              <li>Thiết kế harness bằng mã nguồn với Claude Agent SDK gồm subagent lồng nhau/rẽ nhánh, hooks, phân quyền động, <code>SessionStore</code> và OpenTelemetry.</li>
+              <li>Chọn đúng mô hình thực thi giữa tự dựng bằng Claude Agent SDK, dùng primitive của OpenAI Agents API, hoặc chạy trên môi trường cloud được quản lý (Amazon Bedrock, Codex Cloud).</li>
+              <li>Áp dụng ranh giới cách ly đa khách thuê (multi-tenant isolation) cho prompt prefix cache và bộ nhớ truy xuất ở tầng host code.</li>
+            </ul>
+          </div>
+
+          <p>Một quy trình agent chạy trơn tru trên laptop kỹ sư với Claude Code hoặc Codex CLI thường gãy ngay khi đưa vào dịch vụ sản phẩm hoặc pipeline tự động. Bọc CLI bằng shell script làm lộ bốn lỗ hổng: bạn không thể đổi chế độ quyền bằng code giữa pha lập kế hoạch và pha thực thi, không có điểm chặn trước lệnh nguy hiểm, phiên làm việc mất trắng khi container khởi động lại, và thiếu trace để điều tra sự cố. Nghiêm trọng hơn, nếu nhiều khách hàng dùng chung một tiến trình mà không tách khóa bộ nhớ đệm và kho nhớ, dữ liệu của khách thuê này có thể rò sang phiên của khách thuê khác. Để đưa agent vào production, harness phải được viết thành code có kiểm soát hoặc giao cho một runtime đám mây được quản lý.</p>
+
+          <h4>Claude Agent SDK: biểu diễn harness bằng code</h4>
+          <p><strong>Claude Agent SDK</strong> (có mặt cho TypeScript và Python, đạt tương đương tính năng với Claude Code CLI) cho phép nhúng toàn bộ vòng lặp agent trực tiếp vào mã ứng dụng của bạn thay vì điều khiển qua giao diện dòng lệnh. Thay vì nhồi luật vận hành vào system prompt và hy vọng mô hình tuân thủ, bạn mã hóa trực tiếp các cơ chế kiểm soát ở tầng runtime theo kiến trúc dưới đây:</p>
+
+          <figure class="figure">
+            <div class="diagram-viewport" role="region" tabindex="0" aria-label="Sơ đồ; cuộn ngang để đọc đầy đủ nhãn" style="--diagram-width:720px"><svg viewBox="0 0 720 272" role="img" aria-label="Sơ đồ kiến trúc Claude Agent SDK và ranh giới cách ly đa khách thuê: Host App gắn tenant_id và gọi setPermissionMode rồi chuyển vào runtime chứa Hooks và Nested/Fork Subagents, nối ra SessionStore hỗ trợ resume/rewind và OpenTelemetry, đồng thời cô lập hoàn toàn prefix cache và bộ nhớ giữa Tenant A và Tenant B">
+              <defs><marker id="m6l2-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent-2)"/></marker></defs>
+              <text class="dgm-ink" x="16" y="22" font-size="12.5" font-weight="700">Claude Agent SDK · harness qua code &amp; cách ly tenant</text>
+              <text class="dgm-ink2" x="16" y="40" font-size="10" font-family="IBM Plex Mono">host code khóa tenant_id trước khi gọi model · hooks chặn trước thực thi</text>
+
+              <rect class="dgm-accent" x="16" y="58" width="166" height="84" rx="8" stroke-width="2"/>
+              <text class="dgm-ink" x="99" y="80" text-anchor="middle" font-size="11.5" font-weight="700">Host App</text>
+              <text class="dgm-ink2" x="99" y="98" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">tenant_id = T_A</text>
+              <text class="dgm-ink2" x="99" y="115" text-anchor="middle" font-size="10">cache key + ACL filter</text>
+              <text class="dgm-ink2" x="99" y="131" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">setPermissionMode()</text>
+
+              <path class="dgm-flow" d="M182 100 H226" stroke-width="2" marker-end="url(#m6l2-ah)"/>
+
+              <rect class="dgm-box" x="228" y="58" width="246" height="122" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="351" y="78" text-anchor="middle" font-size="11.5" font-weight="700">Claude Agent SDK Runtime</text>
+              <rect class="dgm-warn" x="242" y="88" width="218" height="36" rx="6" stroke-width="1.5"/>
+              <text class="dgm-ink" x="351" y="103" text-anchor="middle" font-size="10" font-weight="700">Hooks kiểm soát</text>
+              <text class="dgm-ink2" x="351" y="117" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">PreToolUse · PreSkill · Stop</text>
+              <rect class="dgm-accent" x="242" y="132" width="218" height="36" rx="6" stroke-width="1.5"/>
+              <text class="dgm-ink" x="351" y="147" text-anchor="middle" font-size="10" font-weight="700">Nested &amp; Fork Subagents</text>
+              <text class="dgm-ink2" x="351" y="161" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">context riêng · trả tóm tắt</text>
+
+              <path class="dgm-flow" d="M474 90 H518" stroke-width="2" marker-end="url(#m6l2-ah)"/>
+              <rect class="dgm-box" x="520" y="58" width="184" height="62" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="612" y="84" text-anchor="middle" font-size="11" font-weight="700">SessionStore</text>
+              <text class="dgm-ink2" x="612" y="102" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">resume &amp; rewind</text>
+
+              <path class="dgm-flow" d="M474 156 H518" stroke-width="2" marker-end="url(#m6l2-ah)"/>
+              <rect class="dgm-box" x="520" y="128" width="184" height="62" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="612" y="154" text-anchor="middle" font-size="11" font-weight="700">OpenTelemetry</text>
+              <text class="dgm-ink2" x="612" y="172" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">agent &amp; plugin spans</text>
+
+              <path class="dgm-line" d="M99 142 V204" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m6l2-ah)"/>
+              <path class="dgm-line" d="M280 180 V204" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m6l2-ah)"/>
+
+              <rect class="dgm-accent" x="16" y="206" width="320" height="52" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="176" y="227" text-anchor="middle" font-size="10.5" font-weight="700">Tenant A · Prefix Cache + Memory</text>
+              <text class="dgm-ink2" x="176" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">khóa theo tenant_id · không chia sẻ</text>
+
+              <line class="dgm-line" x1="360" y1="208" x2="360" y2="256" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+              <rect class="dgm-box" x="384" y="206" width="320" height="52" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="544" y="227" text-anchor="middle" font-size="10.5" font-weight="700">Tenant B · Prefix Cache + Memory</text>
+              <text class="dgm-ink2" x="544" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">ngăn cách hoàn toàn ở tầng host</text>
+            </svg></div>
+            <figcaption><b>Hình 6.3</b>: Kiến trúc harness qua code với Claude Agent SDK. Host code giữ trách nhiệm gắn <code>tenant_id</code> và điều chỉnh quyền qua <code>setPermissionMode()</code>; runtime thực thi hooks và tách context bằng subagent; trạng thái và dấu vết đi ra <code>SessionStore</code> và OpenTelemetry.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Nested &amp; fork subagents (agent con lồng nhau và rẽ nhánh):</strong> agent chính có thể ủy quyền tác vụ phân cấp hoặc chạy nền cho subagent trong cửa sổ ngữ cảnh riêng. Subagent đọc log, duyệt mã nguồn hoặc kiểm thử độc lập rồi trả về bản tóm tắt gọn, giữ cho mạch chính không bị ô nhiễm bởi context rot.</li>
+            <li><strong>Hooks (điểm móc sự kiện) và <code>setPermissionMode()</code>:</strong> các hook kiểm soát an ninh và luồng công việc như <code>PreToolUse</code> (kiểm tra hoặc chặn lời gọi công cụ trước khi chạy), <code>PreSkillShellCommand</code> (rà soát lệnh shell phát sinh từ một Agent Skill) và <code>Stop</code> (chạy bước xác minh hoặc dọn dẹp trước khi phiên kết thúc) chạy tất định trong host code. Kết hợp với hàm <code>setPermissionMode()</code>, ứng dụng tự động khóa quyền chỉ đọc ở pha khảo sát rồi mới mở quyền ghi có kiểm soát ở pha triển khai.</li>
+            <li><strong><code>SessionStore</code> bền vững (persistent session store):</strong> lưu trạng thái phiên qua các lần khởi động lại tiến trình và hỗ trợ cả <em>resume</em> (tiếp tục phiên dở) lẫn <em>rewind</em> (tua ngược về mốc trước khi một nhánh thử nghiệm đi sai hướng) mà không phải chạy lại toàn bộ từ đầu.</li>
+            <li><strong>OpenTelemetry:</strong> xuất dữ liệu đo lường chuẩn hóa cho cả vòng lặp agent lẫn plugin (thời lượng từng lượt, lời gọi công cụ, lỗi và dấu vết thực thi), giúp đội vận hành theo dõi agent trên cùng hạ tầng giám sát với các dịch vụ backend khác.</li>
+          </ul>
+
+          <h4>Chọn mô hình vận hành: SDK tự dựng, Agents API hay Cloud Managed Agents</h4>
+          <p>Ba hướng triển khai phổ biến hiện nay đại diện cho ba mức chuyển giao trách nhiệm hạ tầng. Thay vì coi một lựa chọn là tốt nhất cho mọi bài toán, bạn chọn theo yêu cầu kiểm soát runtime, tuân thủ bảo mật và khối lượng vận hành mà đội sẵn sàng gánh:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:180px">Mô hình vận hành</th>
+                  <th class="prose-column">Cơ chế &amp; kiểm soát nổi bật</th>
+                  <th class="prose-column">Phù hợp khi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Claude Agent SDK</strong> (TS / Python)</td>
+                  <td>Tự vận hành harness trong dịch vụ của bạn: nested &amp; fork subagents, hooks (<code>PreToolUse</code>, <code>PreSkillShellCommand</code>, <code>Stop</code>), <code>setPermissionMode()</code>, <code>SessionStore</code> resume/rewind và OpenTelemetry.</td>
+                  <td>Cần kiểm soát sâu vòng lặp, tích hợp trực tiếp kho dữ liệu nội bộ, tùy biến hook bảo mật và hệ thống giám sát sẵn có.</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenAI Agents API</strong></td>
+                  <td>Dịch vụ API đóng gói sẵn primitive harness: tự compaction nền, tool search, programmatic tool calling, subagent cô lập và sandbox tích hợp.</td>
+                  <td>Muốn gọi nhanh các primitive harness chuẩn qua API mà giảm bớt mã điều phối vòng lặp và tự duy trì sandbox.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cloud Managed Agents</strong> (Bedrock / Codex Cloud)</td>
+                  <td>Chuyển thực thi khỏi laptop sang môi trường đám mây cô lập, có kiểm toán: Claude Managed Agents trên Amazon Bedrock gắn kiểm soát <strong>AWS IAM</strong>; Codex Cloud cung cấp sandbox đám mây cho tác vụ nền tự động.</td>
+                  <td>Tổ chức yêu cầu ranh giới kiểm toán tập trung, chính sách danh tính đám mây (IAM) và tách biệt hoàn toàn máy trạm kỹ sư khỏi môi trường chạy agent.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Một điểm cộng lớn về hệ sinh thái là cả Claude Code lẫn OpenAI Codex đều chia sẻ chung giao thức MCP (<code>claude mcp add</code> và <code>codex mcp add</code>). Nhờ vậy, khi bạn đóng gói công cụ doanh nghiệp thành MCP server chuẩn, lớp tích hợp dữ liệu và xác thực có thể tái sử dụng giữa quy trình local, SDK tự dựng và môi trường cloud mà không phải viết lại bộ kết nối cho từng nhà cung cấp.</p>
+
+          <h4>Cách ly đa khách thuê: prefix cache và kho bộ nhớ</h4>
+          <p>Khi nhiều tổ chức cùng chạy trên một hạ tầng agent, tối ưu chi phí bằng prompt prefix caching và bộ nhớ dài hạn sẽ trở thành rủi ro rò rỉ dữ liệu nếu bạn bỏ qua ranh giới khách thuê. Nguyên tắc bắt buộc là <strong>tuyệt đối không dùng chung prompt prefix cache hoặc kho bộ nhớ giữa các tenant</strong>. Việc gắn khóa cache và bộ lọc truy xuất theo <code>tenant_id</code> phải diễn ra trong host code trước khi gửi yêu cầu đến mô hình, thay vì chỉ dặn mô hình trong prompt là "chỉ trả lời dữ liệu của công ty A".</p>
+
+          <div class="code-card">
+            <div class="prompt-head"><span>Minh họa mẫu thiết kế · khóa tenant_id &amp; hook trong host code</span><button class="copy-btn" onclick="copyCode(this)">Chép</button></div>
+<pre>// Host code xác thực phiên và khóa phạm vi trước khi gọi runtime
+const tenantId = verifySessionJwt(req).tenantId;
+
+const session = await sessionStore.openOrResume({
+  sessionId: `${tenantId}:${req.conversationId}`,
+  prefixCacheScope: `tenant:${tenantId}`,      // tách biệt hoàn toàn prefix cache
+  memoryFilter: { tenant_id: tenantId },       // bộ lọc bắt buộc ở tầng truy xuất
+  hooks: {
+    PreToolUse: (call) =&gt; assertTenantScope(call, tenantId),
+    PreSkillShellCommand: (cmd) =&gt; allowlistedCommandOnly(cmd),
+    Stop: (state) =&gt; requireVerificationCheck(state)
+  }
+});
+
+// Bắt đầu ở chế độ chỉ đọc; chỉ mở quyền ghi sau khi vượt qua bước kiểm tra
+session.setPermissionMode("read-only");
+const plan = await session.run(req.task);
+if (plan.approved) {
+  session.setPermissionMode("workspace-write");
+  await session.run("Thực thi kế hoạch đã duyệt");
+}
+// Nếu bước sau lỗi, tua ngược về checkpoint sạch thay vì vá chồng trong context bẩn
+// await sessionStore.rewind(session.id, plan.checkpointId);</pre>
+          </div>
+
+          <p>Đoạn mã minh họa trên cho thấy sự khác biệt cốt lõi giữa bảo mật bằng lời nhắc và bảo mật ở tầng harness. Ngay cả khi một tài liệu bị chèn prompt injection khiến mô hình cố gọi công cụ đọc dữ liệu của tenant khác hoặc chạy lệnh shell lạ, hook <code>PreToolUse</code> và <code>PreSkillShellCommand</code> sẽ chặn ngay trước khi lời gọi chạm vào tài nguyên thật. Đồng thời, nếu nhánh thực thi gặp sự cố, <code>SessionStore</code> cho phép <code>rewind</code> về đúng mốc an toàn trước khi lỗi làm nhiễm lịch sử hội thoại.</p>
+
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Tên phương thức và cấu hình chi tiết của Claude Agent SDK, OpenAI Agents API và Claude Managed Agents trên Amazon Bedrock tiếp tục tiến hóa theo từng phiên bản phát hành. Các mẫu mã trong bài minh họa nguyên tắc kiến trúc (khóa <code>tenant_id</code> ở host, phân quyền theo pha, hook trước thực thi và rewind phiên); luôn đối chiếu tài liệu SDK và chính sách IAM thực tế của tổ chức trước khi đưa lên production.</p>
+          </div>
+
+          <div class="takeaway" role="note" aria-label="Ghi nhớ">
+            <p>Biểu diễn harness bằng code (hoặc giao cho cloud managed runtime có IAM) để <span class="hl">ép quyền thực thi, hooks, rewind phiên và cách ly <code>tenant_id</code></span> ở tầng host thay vì trông chờ vào kỷ luật của mô hình.</p>
+          </div>
+
+          <div class="quiz" data-correct="1">
+            <span class="eyebrow">Kiểm tra nhanh</span>
+            <p class="quiz-q">Đội bạn vận hành một trợ lý phân tích tài liệu cho 20 khách hàng doanh nghiệp bằng Claude Agent SDK. Để giảm chi phí token, một kỹ sư đề xuất dùng chung một prompt prefix cache chứa tài liệu mẫu và ghi chú hội thoại cho mọi khách hàng, rồi thêm câu lệnh hệ thống yêu cầu mô hình chỉ trích dẫn dữ liệu đúng tên công ty. Cách xử lý nào đúng?</p>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chấp nhận đề xuất vì prompt prefix caching chỉ lưu trạng thái tính toán nội bộ của mô hình nên không thể làm lộ dữ liệu giữa các phiên.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Từ chối dùng chung cache và kho nhớ; bắt buộc host code gắn khóa prefix cache và bộ lọc truy xuất theo <code>tenant_id</code> trước khi gọi mô hình, kết hợp hook <code>PreToolUse</code> kiểm tra phạm vi.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Giữ nguyên prefix cache dùng chung để tiết kiệm chi phí, nhưng bật OpenTelemetry để phát hiện và cảnh báo sau khi xảy ra rò rỉ dữ liệu.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Chuyển toàn bộ hệ thống sang dùng <code>setPermissionMode()</code> ở chế độ chỉ đọc để mô hình không thể đọc nhầm tài liệu của khách hàng khác.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì nguyên tắc cách ly đa khách thuê cấm chia sẻ prefix cache và bộ nhớ giữa các tenant, đồng thời yêu cầu khóa tenant_id ở host code và kiểm soát tại PreToolUse trước khi gọi mô hình. A sai vì dùng chung prefix cache hoặc bộ nhớ mang dữ liệu tenant tạo rủi ro rò rỉ xuyên khách thuê và không thể dựa vào lời nhắc để chặn. C sai vì OpenTelemetry chỉ giúp quan sát và điều tra sau sự cố chứ không ngăn chặn rò rỉ dữ liệu. D sai vì chế độ chỉ đọc chỉ chặn thao tác ghi, không ngăn mô hình đọc nhầm dữ liệu nếu bộ lọc truy xuất chưa cách ly theo tenant_id."></div>
+          </div>
+        </div>
+        <div class="lesson-nav" data-navfor="m6-l2"></div>
       </article>
 
       <!-- ============ CHƯƠNG 7 ============ -->
@@ -1881,7 +2065,7 @@ trust_level = "untrusted"</pre></div>
 
           <div class="callout info">
             <div class="callout-title">Case Cognition · nhiều agent đọc, một agent viết</div>
-            <p>Cognition (04/2026) <em>thu hẹp</em> chính khuyến cáo "đừng dựng multi-agent" mà họ đưa ra năm 2025 — họ không rút lại cảnh báo cũ, mà khoanh ra một lớp pattern hẹp hơn có tác dụng: <em>"multiple agents contribute intelligence to a task while writes stay single-threaded"</em>. Đường phân chia họ báo cáo nằm ở chỗ <strong>đọc hay ghi</strong>: nhiều agent cùng <em>đọc</em> — khám phá, map codebase, review — thì không giẫm chân nhau; nhiều agent cùng <em>ghi</em> vào một cây file mới sinh xung đột và quyết định mâu thuẫn.</p><p>Đó chính là hình dạng của năm pattern ở trên: scout và reviewer là agent ĐỌC, builder là agent VIẾT, còn worktree tồn tại đúng để tách các luồng ghi ra khỏi nhau. Đây là kinh nghiệm một hãng công bố, không phải kết quả có đối chứng — nhưng nó khớp với điều bạn tự đo được: đếm số merge conflict mỗi khi tăng số agent cùng ghi.</p>
+            <p>Cognition (04/2026) thu hẹp khuyến cáo trước đó về multi-agent thành một ranh giới rõ giữa <strong>đọc và ghi</strong>: nhiều agent cùng <em>đọc</em> (khám phá, lập bản đồ codebase, review) đóng góp thông tin mà không giẫm chân nhau, còn thao tác <em>ghi</em> nên giữ đơn luồng hoặc cô lập bằng worktree để tránh xung đột.</p>
           </div>
 
           <div class="callout warn"><div class="callout-title">Thực tế chi phí &amp; rủi ro</div><p><strong>Chi phí:</strong> agent song song đốt rate limit <em>song song</em> — nhân đôi agent là nhân đôi tốc độ tiêu hạn mức. <strong>Rủi ro:</strong> nhiều nhánh song song = nhiều merge = nhiều xung đột &amp; điểm tích hợp. Dùng song song khi việc <em>độc lập</em> và chi phí phối hợp phù hợp.</p></div>
@@ -1891,18 +2075,23 @@ trust_level = "untrusted"</pre></div>
             <p>Chọn một thay đổi có yếu tố bảo mật (xử lý input người dùng, auth, upload). Xây bằng một công cụ. Rồi mở công cụ <em>kia</em> với một prompt review chỉ tập trung bảo mật, <em>không</em> dán lý lẽ thiết kế. Ghi lại reviewer độc lập tìm được gì, bỏ sót gì, và xác minh từng phát hiện bằng test hoặc tài liệu.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Kinh nghiệm "nhiều agent đọc, một agent viết" của Cognition (04/2026) là báo cáo thực tế của một hãng, không phải thí nghiệm có đối chứng. Tách công cụ hoặc đổi model cũng không tự bảo đảm lỗi độc lập — giá trị đến từ việc cách ly context review và chạy verifier riêng.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Tách builder và reviewer để reviewer nhận <span class="hl">acceptance criteria + diff + bằng chứng</span> thay vì toàn bộ phần tự-biện hộ của builder. Có thể dùng phiên mới, subagent hoặc công cụ khác; điều quyết định là context và verifier độc lập. Scout giúp map vùng chưa biết; sync/async được chọn theo nhu cầu steer và mức rủi ro.</p>
+            <p>Tách builder và reviewer để reviewer nhận <span class="hl">acceptance criteria + diff + bằng chứng</span> trong context sạch thay vì lý lẽ tự-biện hộ của builder; dùng scout cho vùng chưa biết và chọn sync/async theo nhu cầu steer.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Bạn nhờ một agent thiết kế một endpoint auth rồi nhờ chính agent đó tự review bảo mật trong cùng phiên. Nó báo "không có vấn đề". Vì sao nên nghi ngờ, và làm gì?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Không sao — thiết kế-và-review trong một phiên là hiệu quả.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Reviewer đang dùng chung giả định và phần tự-biện hộ của builder. Tạo một phiên/context review mới, chỉ đưa acceptance criteria, diff và bằng chứng; yêu cầu chạy verifier bảo mật riêng. Có thể dùng cùng model, subagent hoặc công cụ khác.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Cần một model thông minh hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Nên review bảo mật sau, khi đã implement xong.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Reviewer dùng nguyên context của builder có thể thừa hưởng cùng giả định và bị neo vào lý lẽ trước đó. Hãy tách context review, đưa acceptance criteria + diff + bằng chứng, rồi chạy verifier bảo mật riêng. Đổi logo công cụ không tự tạo độc lập; thiết kế context và phép kiểm mới tạo ra nó."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Giữ nguyên phiên để tiết kiệm token và yêu cầu agent đóng vai chuyên gia bảo mật rà lại theo checklist OWASP.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Mở phiên review sạch chỉ đưa acceptance criteria, diff và bằng chứng gốc, rồi chạy verifier bảo mật độc lập.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chạy lệnh <code>/compact</code> ngay trong phiên hiện tại rồi nhờ chính agent đó kiểm lại phần xác thực vừa tóm tắt.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Tạm bỏ qua review ở bước thiết kế và chỉ nhờ một agent khác review bảo mật sau khi toàn bộ tính năng đã merge.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì tách context loại bỏ các giả định và lý lẽ tự-biện hộ của builder, còn verifier bảo mật kiểm chứng độc lập. A sai vì đổi vai trong cùng phiên vẫn giữ nguyên lịch sử lập luận cũ. C sai vì compaction giữ lại chính các kết luận mà builder vừa đưa ra. D sai vì trì hoãn tới sau khi merge làm tăng chi phí sửa lỗi auth."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m7-l1"></div>
@@ -1978,18 +2167,23 @@ trust_level = "untrusted"</pre></div>
             <p>Chọn một tính năng sắp làm. Phiên 1: <em>chỉ</em> brainstorm phương án + soạn PRD, không viết code. Cho một agent thứ hai review PRD theo vai bảo mật + QA. Phiên 2 (mới): implement theo PRD đã chốt. So sánh với thói quen cũ "vừa nghĩ vừa code" — công làm lại, chất lượng và thời gian review thay đổi thế nào?</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Review spec ở context riêng giúp phát hiện sớm tiêu chí thiếu khi yêu cầu còn mơ hồ, nhưng không tự bảo đảm implementation không có lỗi; luôn đối chiếu cả spec lẫn bằng chứng thực thi trước khi quyết định sửa quy trình.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Dùng AI kiểm yêu cầu <span class="hl">trước khi code</span> khi còn nhiều bất định. Review acceptance criteria rồi implement và verify. Giữ spec trong artifact và cập nhật khi bằng chứng đổi; đo giá trị quy trình thay vì mặc định một pha SDLC luôn có ROI cao nhất.</p>
+            <p>Kiểm yêu cầu bằng AI <span class="hl">trước khi code</span> khi còn nhiều bất định, chốt acceptance criteria trong artifact sống rồi mới chuyển sang implement và verify.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Agent tạo code import CSV chạy được nhưng thiếu các ca encoding, cột thiếu và file lớn. Prompt đã chi tiết. Bước tiếp theo nên là gì?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Model chưa đủ giỏi — đổi sang model mạnh hơn.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Prompt nên dài hơn với nhiều yêu cầu cụ thể hơn nữa.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Kiểm acceptance criteria và trace: encoding, cột thiếu, giới hạn file đã được đặc tả và test chưa? Review riêng phần yêu cầu còn thiếu rồi sửa và verify implementation; triệu chứng chưa xác định lỗi gốc.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Cần review code nhiều hơn — sửa các lỗi sau khi đã xong.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Prompt chi tiết chưa chứng minh yêu cầu đầy đủ hay implementation đúng. Kiểm spec, test và trace tool để phân biệt thiếu tiêu chí với lỗi triển khai. Review riêng có thể tìm lỗ hổng; cần xác minh phát hiện. Code review và giới hạn model/tool vẫn liên quan."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Viết lại prompt dài hơn trong cùng phiên chat, bổ sung thêm danh sách dài các ràng buộc cho từng loại lỗi CSV.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Mở một phiên review code mới để vá lần lượt ba lỗi encoding, cột thiếu và file lớn trực tiếp trên nhánh hiện tại.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Kiểm acceptance criteria, test và trace xem các ca đó đã được đặc tả chưa, bổ sung spec còn thiếu rồi sửa và verify.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Giữ nguyên đặc tả hiện có nhưng thêm một vòng lặp retry tự động trong harness để agent tự sửa khi gặp file CSV lỗi.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì cần tách bạch giữa thiếu tiêu chí trong spec với lỗi triển khai trước khi sửa. A sai vì nhồi thêm yêu cầu vào cùng phiên chat làm phình ngữ cảnh mà không cố định tiêu chí kiểm thử. B sai vì vá thẳng code để nguyên khoảng trống trong spec nên lỗi sẽ tái diễn. D sai vì retry khi chưa có acceptance criteria rõ chỉ lặp lại cùng giả định thiếu."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m8-l1"></div>
@@ -2067,17 +2261,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Kiến trúc là <span class="hl">tìm kiếm có ràng buộc</span>. Để AI <span class="hl">mở rộng phương án</span> và đóng <span class="hl">nhiều persona chuyên gia</span> (mỗi vai một subagent) để phản biện thiết kế; bạn giữ quyết định &amp; đánh đổi. Ghi lại bằng ADR, vẽ sơ đồ dạng code.</p>
+            <p>Dùng AI <span class="hl">mở rộng phương án</span> và chạy <span class="hl">nhiều subagent-persona</span> phản biện theo ràng buộc thật; bạn phân xử đánh đổi, chốt bằng ADR và vẽ sơ đồ dạng code.</p>
           </div>
 
           <div class="quiz" data-correct="0">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Bạn muốn AI giúp chọn giữa 3 kiến trúc cho một hệ thống mới. Cách khai thác AI hiệu quả nhất?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Sinh nhiều subagent-persona (SRE, bảo mật, chi phí) cùng phản biện cả 3 phương án theo ràng buộc thật; dùng đầu ra để viết ADR; bạn phân xử &amp; quyết định.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Hỏi "kiến trúc nào tốt nhất?" và làm theo câu trả lời.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Để AI tự chọn rồi implement luôn cho nhanh.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Chọn kiến trúc bạn quen nhất, bỏ qua AI ở bước này.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="AI mạnh ở mở rộng không gian tìm kiếm và đóng vai chuyên gia đa góc nhìn, yếu ở việc gánh đánh đổi theo bối cảnh thật của bạn. 'Kiến trúc nào tốt nhất?' cho câu trả lời trung bình vô bối cảnh. Panel persona phản biện từng phương án theo ràng buộc cụ thể (vận hành, bảo mật, chi phí) khai quật rủi ro thật; bạn — người biết bối cảnh — phân xử và quyết định, ghi lại bằng ADR."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Sinh các subagent-persona (SRE, bảo mật, chi phí) phản biện cả 3 phương án theo ràng buộc thật rồi chốt bằng ADR.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Mô tả bài toán trong một prompt duy nhất rồi nhờ AI chấm điểm xếp hạng 3 kiến trúc và chọn phương án điểm cao nhất.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Cho một agent dựng nhanh bản prototype chạy được cho phương án phổ biến nhất rồi dùng benchmark để quyết định sau.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Bỏ qua bước tham vấn AI để tránh câu trả lời chung chung và chọn thẳng kiến trúc mà đội ngũ hiện tại quen thuộc nhất.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="A đúng vì panel persona tách ngữ cảnh giúp khai quật rủi ro theo từng ràng buộc cụ thể, còn bạn giữ quyết định đánh đổi trong ADR. B sai vì bảng điểm một chiều dễ cho câu trả lời trung bình thiếu bối cảnh vận hành thật. C sai vì dựng prototype trước khi rà ràng buộc dễ khóa sớm vào phương án sai. D sai vì bỏ qua AI làm mất lợi thế mở rộng phương án và rà điểm mù sớm."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m9-l1"></div>
@@ -2155,17 +2349,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Khi dùng agent, bạn <span class="hl">điều khiển vòng lặp viết và kiểm code</span>. <span class="hl">Test là spec thực thi được</span> + vòng phản hồi tự động; <span class="hl">plan mode</span> khóa chiến lược trước khi chạm code; <span class="hl">worktree</span> cho refactor song song; compact để chống suy giảm.</p>
+            <p>Điều khiển vòng lặp triển khai bằng <span class="hl">test như spec thực thi được</span>, khóa chiến lược trước bằng <span class="hl">plan mode</span>, tách refactor độc lập qua <span class="hl">worktree</span> và compact khi lịch sử bắt đầu gây nhiễu.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Bạn giao agent một refactor ~1000 dòng qua nhiều file. Sau 40 phút nó trôi dạt, sửa file không liên quan, và làm gãy thứ trước đó đang chạy. Điều gì sai và sửa thế nào?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Model chưa đủ giỏi — đổi sang Opus.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Kiểm trace để tìm yêu cầu chưa rõ, thiếu phản hồi hoặc lịch sử không còn hữu ích. Làm rõ plan, chạy phép kiểm phù hợp sau thay đổi; dùng worktree cho việc độc lập và compact khi có bằng chứng cần giảm context.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Refactor không hợp làm với AI — làm tay.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Tăng max iteration cho agent.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Trôi dạt có thể đến từ plan chưa rõ, thiếu phản hồi hoặc context phình. Kiểm trace để thử các giả thuyết này; triệu chứng không tự loại trừ giới hạn model. Plan mode khóa chiến lược trước khi chạm code (tránh thử-sai lung tung). Test sau mỗi file cho tín hiệu đúng/sai khách quan (hook tự động hóa). Worktree cô lập các phần độc lập. Compact chống context rot của phiên dài. Chỉ đổi model hoặc ngân sách vòng khi trace/eval ủng hộ giả thuyết đó."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Tăng giới hạn vòng lặp và ngân sách token để agent có đủ lượt tự quay lại sửa các file bị hỏng trước đó.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Soi trace tìm điểm trôi, khóa chiến lược bằng plan mode, gắn hook chạy test sau mỗi sửa và tách nhánh độc lập bằng worktree.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chia nhỏ prompt thành 10 yêu cầu nối tiếp nhau trong cùng một phiên chat dài để agent giữ trọn ngữ cảnh toàn dự án.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Bỏ qua agent cho các refactor lớn trên 500 dòng vì mô hình không thể duy trì tính nhất quán khi sửa nhiều file.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì trôi dạt thường đến từ thiếu plan, thiếu vòng phản hồi test và phình context; khóa plan, chạy test tự động và cô lập worktree xử lý tận gốc. A sai vì tăng vòng lặp khi thiếu tín hiệu kiểm chỉ làm lỗi lan rộng hơn. C sai vì giữ 10 bước trong một phiên dài làm tăng context rot. D sai vì refactor lớn vẫn khả thi khi có lưới test, plan rõ và chia phần độc lập."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m10-l1"></div>
@@ -2207,7 +2401,7 @@ trust_level = "untrusted"</pre></div>
 
           <div class="callout info">
             <div class="callout-title">Case Cognition · reviewer với context riêng</div>
-            <p>Cognition báo cáo (04/2026) rằng một reviewer chạy trên <em>context sạch</em> (không thấy lý lẽ thiết kế của builder) bắt trung bình khoảng <strong>2 bug mỗi PR</strong>, trong đó khoảng <strong>58% được họ xếp là nghiêm trọng</strong>, và làm việc <em>tốt hơn</em> khi không chia sẻ context với builder. Cùng nhóm đó cũng đảo lại khuyến cáo chống multi-agent năm 2025 của chính họ theo hướng "nhiều agent ĐỌC, một agent VIẾT" (Chương 7) — reviewer là một agent ĐỌC điển hình. Đây là số một hãng công bố trên codebase của họ, hãy đọc như chỉ dấu hướng: điều đáng mang về là <strong>độc lập về context, chứ không phải đổi logo công cụ</strong>.</p>
+            <p>Cognition báo cáo (04/2026) rằng một reviewer chạy trên <em>context sạch</em> (không thấy lý lẽ thiết kế của builder) bắt trung bình khoảng <strong>2 bug mỗi PR</strong>, trong đó khoảng <strong>58% được xếp là nghiêm trọng</strong>, và hoạt động tốt hơn khi không chia sẻ context với builder. Bài học cốt lõi là <strong>độc lập về context</strong>, chứ không phải đổi logo công cụ.</p>
           </div>
 
           <figure class="figure">
@@ -2253,18 +2447,23 @@ trust_level = "untrusted"</pre></div>
             <p>Cho một tính năng AI đang có: thu 20 input thật (gồm vài ca đã từng sai). Ghi output kỳ vọng. Viết một script chấm điểm đơn giản. Giờ đổi một thứ trong prompt và chạy lại — bạn thấy ngay nó cải thiện hay làm hồi quy, thay vì đoán.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Giới hạn</div>
+            <p>Con số ~2 bug/PR và 58% nghiêm trọng (04/2026) là báo cáo vendor của Cognition trên codebase của họ. Tách context giúp giảm hiệu ứng neo vào lý lẽ của builder nhưng không bảo đảm độc lập thống kê vì các model vẫn có thể chung điểm mù huấn luyện; với eval, một cặp run trước/sau cũng chưa đủ khẳng định nguyên nhân duy nhất nếu fixture hoặc đáp án chuẩn chưa được cố định và review.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Tách reviewer khỏi builder, chia review theo lens khi thật sự cần, và xác minh phát hiện qua chuỗi builder→validator. AI có thể gợi ý edge case; owner quyết hành vi nào quan trọng và ngưỡng nào đủ để ship. Tính năng AI cần <span class="hl">eval như test hồi quy</span>.</p>
+            <p>Tách reviewer khỏi builder, chia review theo lens khi rủi ro tương xứng, xác minh từng phát hiện bằng bằng chứng và dùng <span class="hl">eval như test hồi quy</span> cho mọi tính năng AI.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Nhóm bạn muốn thêm "AI review" vào quy trình. Ai đó đề xuất: để chính agent viết code tự review lại rồi mới mở PR. Vấn đề gì, và cách tốt hơn?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Không vấn đề gì — tự review là đủ và tiết kiệm.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Tự review có thể giữ nguyên giả định của builder. Thêm context review riêng với checklist tập trung; dùng nhiều lens khi rủi ro đáng chi phí, rồi tái hiện và xác minh từng phát hiện.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>AI không nên review — chỉ người review.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Review một lần là đủ, đa góc nhìn là phí.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Context riêng có thể giảm neo vào lý lẽ builder, nhưng không bảo đảm độc lập thống kê hay tìm nhiều bug hơn. Tự review vẫn có thể hữu ích. Đo bug bỏ sót và false positive; chỉ nhận phát hiện có bằng chứng."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Để chính agent viết code tự review là đủ nếu bạn thêm checklist bảo mật và hiệu năng vào cuối cùng phiên chat đó.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Tách phiên review độc lập với checklist tập trung (thêm lens khi rủi ro cao), rồi xác minh từng phát hiện bằng bằng chứng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Loại bỏ AI khỏi bước review code và chỉ giao cho người, vì AI reviewer luôn bịa phát hiện và không đáng tin cậy.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Dùng một phiên review duy nhất chạy song song mọi tiêu chí trong một lần để tránh trùng lặp nhận xét giữa các lens.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B đúng vì tách context giảm hiệu ứng neo vào giả định của builder và xác minh giúp loại bỏ false positive. A sai vì tự review trong cùng phiên vẫn giữ nguyên lịch sử lập luận cũ. C sai vì AI reviewer có giá trị khi chạy checklist lặp lại và quét diff nếu phát hiện được kiểm chứng. D sai vì dồn mọi tiêu chí vào một lượt dễ bỏ sót rủi ro chuyên biệt ở các PR lớn."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m11-l1"></div>
@@ -2335,17 +2534,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>AI dễ kiểm hơn ở nơi có <span class="hl">tín hiệu rõ</span> (CI diff, log, incident). Dùng nó hỗ trợ phân tích, giữ người ở vòng quyết định rủi ro cao. Tính năng AI cũng cần <span class="hl">observability + trần chi phí cứng</span>.</p>
+            <p>Đặt AI vào các điểm vận hành có <span class="hl">tín hiệu rõ</span> (CI diff, log, incident), giữ con người ở vòng quyết định rủi ro cao, và gắn <span class="hl">observability + trần chi phí cứng</span> cho chính tính năng AI.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Bạn muốn đưa AI vào vận hành. Việc nào là điểm áp dụng <em>an toàn và giá trị</em> nhất để bắt đầu?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Cho agent quyền tự động rollback production khi thấy lỗi.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Để agent tự merge PR nếu review AI báo "ổn".</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Sinh runbook từ kiến thức tản mát &amp; postmortem, và review PR tự động gắn nhãn rủi ro (gợi ý, không tự merge) — việc có tín hiệu rõ, con người vẫn giữ quyết định cuối.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Giao agent toàn quyền on-call thay người.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Điểm khởi đầu tốt là việc có tín hiệu khách quan rõ VÀ giữ con người ở vòng quyết định rủi ro cao. Sinh runbook và review-PR-gắn-nhãn đúng cả hai tiêu chí: giá trị cao, rủi ro thấp, không trao quyền hành động nguy hiểm cho phán đoán của model. Tự-rollback, tự-merge, hay thay người on-call đều trao quyền rủi ro cao cho model — vi phạm nguyên tắc 'authorization thuộc harness/người, không phải model' (Chương 4)."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Cấp quyền cho agent tự động rollback bản deploy production ngay khi phát hiện tỷ lệ lỗi 5xx tăng vượt ngưỡng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Cấu hình CI cho phép agent tự động merge PR ngay khi cả bộ unit test lẫn AI reviewer đều trả kết quả đạt.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Dùng AI phác runbook từ postmortem và review PR gắn nhãn rủi ro để gợi ý, trong khi con người giữ quyết định cuối.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Giao cho agent thay ca trực on-call ban đêm để tự phân loại cảnh báo và chạy lệnh khởi động lại dịch vụ bị treo.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì phác runbook và review PR gắn nhãn đều bám tín hiệu khách quan rõ (log, diff) và giữ con người quyết định hành động rủi ro. A, B và D đều trao quyền thực thi tác động cao (rollback, merge, thao tác production) trực tiếp cho phán đoán của model, vi phạm nguyên tắc authorization ở harness."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m12-l1"></div>
@@ -2428,17 +2627,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p>Kỹ năng cá nhân không tự lan. Đưa AI vào đội theo <span class="hl">chuẩn → pilot học-bằng-làm → rollout kèm cặp</span>; đo <span class="hl">thành công cấp đội</span>, không phải dòng code; và biết <span class="hl">khi nào KHÔNG dùng AI</span>. Công cụ chỉ khuếch đại; <span class="hl">kỷ luật quyết định khuếch đại thứ gì</span>.</p>
+            <p>Triển khai AI vào đội theo ba pha <span class="hl">chuẩn → pilot học-bằng-làm → rollout kèm cặp</span>, đo <span class="hl">thành công cấp đội</span> thay vì số dòng code, và xác định rõ <span class="hl">khi nào không dùng AI</span>.</p>
           </div>
 
           <div class="quiz" data-correct="3">
             <span class="eyebrow">Kiểm tra nhanh</span>
             <p class="quiz-q">Sếp muốn đo hiệu quả adoption AI của đội. Ai đó đề xuất theo dõi "số dòng code AI sinh mỗi tuần". Vì sao đây là chỉ số tệ, và nên đo gì?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Không tệ — nhiều code AI = năng suất cao.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Chỉ cần đo tổng hóa đơn API là đủ.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đo số giờ tiết kiệm do agent tự báo.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Dòng code là chỉ số phản tác dụng (khuyến khích code phình, khó bảo trì). Đo kết quả cấp đội: lead time, tỷ lệ lỗi thoát ra prod, sức khỏe review, chi phí/kết-quả (mỗi PR merge, mỗi ticket đóng) — và theo dõi suy giảm kỹ năng.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Dòng code/tuần thưởng cho đúng thứ ta không muốn: code nhiều hơn, phình hơn, khó bảo trì hơn — AI lại rất dễ tạo ra khối lượng. Chỉ số tốt gắn với KẾT QUẢ ở cấp đội: lead time ngắn hơn, ít lỗi thoát ra prod, review khỏe mạnh, và chi phí trên mỗi đơn vị giá trị (PR merge/ticket đóng). Đồng thời theo dõi suy giảm kỹ năng để 'năng suất' hôm nay không thành nợ kỹ thuật &amp; nhận thức ngày mai."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chỉ số này hữu ích cho giai đoạn đầu vì tỷ lệ dòng code AI sinh phản ánh trực tiếp mức độ chấp nhận công cụ.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Thay bằng tổng hóa đơn API hàng tháng để kiểm soát trực tiếp chi phí đầu tư AI của toàn bộ nhóm kỹ sư.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đo tỷ lệ chấp nhận gợi ý (acceptance rate) và số giờ tiết kiệm do kỹ sư tự báo cáo sau mỗi sprint.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Số dòng code khuyến khích phình mã nguồn; nên đo lead time, lỗi lọt prod, sức khỏe review và chi phí mỗi PR merge.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="D đúng vì chỉ số cấp đội phải gắn với kết quả đầu ra (lead time, lỗi production, chất lượng review, chi phí trên mỗi PR merge). A sai vì khối lượng code sinh ra không đồng nghĩa với chất lượng hay tốc độ giao hàng. B sai vì tổng hóa đơn không cho biết chi phí trên mỗi đơn vị giá trị. C sai vì tỷ lệ chấp nhận và số giờ tự báo cáo dễ lệch và không đo lỗi lọt ra ngoài."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m13-l1"></div>
@@ -2511,17 +2710,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Ghi nhớ">
-            <p><span class="hl">Quản lý context và harness</span> cần được đo trên task của hệ thống. Model, prompt, công cụ tiếp tục đổi; nguyên tắc bền hơn là giữ context có tín hiệu, để <span class="hl">harness sở hữu authorization</span>, dùng verifier độc lập, và biết <span class="hl">khi nào không dùng AI</span>.</p>
+            <p>Đo lường mọi thay đổi về <span class="hl">context và harness</span> trên task thật: giữ ngữ cảnh giàu tín hiệu, để <span class="hl">harness sở hữu authorization</span>, dùng verifier độc lập và biết <span class="hl">khi nào không dùng AI</span>.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Kiểm tra nhanh · tổng hợp xuyên chương</span>
             <p class="quiz-q">Một tính năng AI đang chạy ở prod bỗng trả kết quả sai lệch sau khi bạn "chỉ thêm vài tài liệu vào context để cho chắc". Đâu là trình tự chẩn đoán &amp; xử lý đúng, phối hợp những gì đã học?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Viết lại system prompt cho chặt hơn và đổi sang model mạnh hơn, rồi deploy lại ngay.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Thêm nhiều tài liệu hơn nữa để model có đủ ngữ cảnh, và tăng max_tokens để nó suy nghĩ kỹ.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chẩn đoán từ dưới lên: soi <em>context thực sự</em> (Ch.1–2) — tài liệu mới có thể chứa fact cũ, chỉ dẫn mâu thuẫn hoặc nhiễu vị trí; so với payload trước đó; log cái đang được nạp, cắt bớt, đặt phần then chốt ở đầu/cuối; dựng một <em>eval</em> (Ch.11) để đo hồi quy; và cho một công cụ <em>độc lập</em> (Ch.7,11) review thay đổi trước khi ra prod.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Rollback là đủ — vấn đề sẽ tự hết khi bỏ các tài liệu vừa thêm, không cần đo hay xác minh gì thêm.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Đây là bài kiểm tra phối hợp: 'thêm tài liệu cho chắc' là chính phản xạ mà Chương 2 cảnh báo — context thêm có thể gây fact cũ, xung đột hoặc lỗi nhạy với vị trí; triệu chứng chưa xác định nguyên nhân nào đang xảy ra. Đúng trình tự là chẩn đoán từ dưới lên (Ch.1): xem context thực sự đang chứa gì trước khi động vào prompt hay model. Rồi biến việc sửa thành đo được bằng eval (Ch.11) để biết chắc đã cải thiện chứ không hồi quy, và cho một công cụ độc lập review thay đổi (Ch.7,11) trước khi ra prod. Rollback đơn thuần khôi phục trạng thái nhưng không cho bạn hiểu — và bạn sẽ lặp lại lỗi."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Siết lại system prompt kèm ví dụ few-shot mới cho các tài liệu vừa thêm, rồi deploy lại và theo dõi phản hồi người dùng.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Chuyển sang dùng RAG top-50 trên toàn bộ kho tài liệu và bật prompt caching để mô hình đọc đủ bối cảnh mà không tăng chi phí.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Soi payload context thực tế so với bản trước, cắt nhiễu và đặt phần cốt lõi ở đầu/cuối, rồi kiểm bằng eval và review độc lập.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Rollback ngay các tài liệu vừa thêm về phiên bản cũ để khôi phục sản phẩm và đóng sự cố mà không cần dựng thêm bộ eval.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C đúng vì nó đi theo trình tự chẩn đoán từ dưới lên: soi payload thực tế để tìm fact cũ, mâu thuẫn hoặc lệch vị trí, chỉnh gọn rồi xác minh bằng eval và reviewer độc lập. A sai vì chỉnh prompt khi chưa kiểm payload bỏ qua nguyên nhân ở lớp context. B sai vì nạp top-50 vẫn làm tăng nhiễu và không giải quyết mâu thuẫn nguồn. D sai vì rollback đơn thuần không chỉ ra lỗi gốc nên sự cố sẽ tái diễn."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m14-l1"></div>
@@ -2564,6 +2763,7 @@ const LESSONS=[
   {id:'m5-l1', mod:5, part:'Phần II · Làm chủ công cụ', title:'Claude Code · Kiến trúc phân lớp', desc:'CORE / DELEGATION / EXTENSION — CLAUDE.md, Skills, subagent, worktree, MCP, ToolSearch, async.'},
   {id:'m5-l2', mod:5, part:'Phần II · Làm chủ công cụ', title:'Cắt bớt · Context theo đời model', desc:'Chi phí phân xử khi các nguồn mâu thuẫn; sáu chuyển dịch Anthropic mô tả; rà CLAUDE.md theo sáu nhãn; ranh giới không cắt.'},
   {id:'m6-l1', mod:6, part:'Phần II · Làm chủ công cụ', title:'Codex · Môi trường làm việc & biên an toàn', desc:'Work surface, Agents API primitives, AGENTS.md như map, sandbox/approval và sync vs async.'},
+  {id:'m6-l2', mod:6, part:'Phần II · Làm chủ công cụ', title:'Claude Agent SDK & Managed Agents: harness qua code', desc:'Nested/fork subagents, hooks, setPermissionMode, SessionStore rewind, OpenTelemetry, cloud managed agents và cách ly đa tenant.'},
   {id:'m7-l1', mod:7, part:'Phần II · Làm chủ công cụ', title:'Kết hợp Claude Code + Codex', desc:'Builder+reviewer chéo công cụ, scout, worktree song song, sync+async, thực tế chi phí.'},
   {id:'m8-l1', mod:8, part:'Phần III · Áp dụng vào SDLC', title:'Khám phá & Đặc tả', desc:'Tách pha spec/code, brainstorm, scout, PRD sống, review đa góc nhìn.'},
   {id:'m9-l1', mod:9, part:'Phần III · Áp dụng vào SDLC', title:'Kiến trúc & Thiết kế', desc:'Tìm kiếm có ràng buộc, ADR, persona chuyên gia, threat modeling, sơ đồ dạng code.'},

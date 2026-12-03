@@ -505,7 +505,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
   <aside class="sidebar" id="sidebar" aria-label="Điều hướng khoá học">
     <div class="sidebar-brand">
       <div class="sidebar-brand-title">Agent <em>Reliability &amp; Eval</em></div>
-      <div class="sidebar-brand-sub">19 bài</div>
+      <div class="sidebar-brand-sub">20 bài</div>
     </div>
     <div class="progress-wrap">
       <div class="progress-meta"><span>Tiến độ</span><span><b id="pg-done">0</b>/<span id="pg-total">0</span> · <span id="pg-pct">0</span>%</span></div>
@@ -549,24 +549,34 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
         <div class="table-wrap"><table>
           <thead><tr><th style="width:220px">Thuật ngữ</th><th class="detail-column">Nghĩa (như dùng trong khoá)</th></tr></thead>
           <tbody>
-            <tr><td><b>Reliability vs accuracy</b></td><td>Accuracy thường là tỷ lệ đúng trên tập quan sát. Reliability còn gồm nhất quán, policy, recovery và budget; luôn sai có thể rất nhất quán.</td></tr>
-            <tr><td><b>Trajectory</b></td><td>Bản ghi tương tác quan sát được: output, tool call, kết quả trung gian. Có thể thiếu reasoning nội bộ hoặc span bị sampling/mất log.</td></tr>
-            <tr><td><b>Outcome</b></td><td>Trạng thái/kết quả liên quan mục tiêu, đối soát độc lập với lời tự báo. Cần thêm policy, quyền và tác dụng phụ cấm.</td></tr>
-            <tr><td><b>Eval</b></td><td>Một bài kiểm cho AI: cho input, áp logic chấm lên output để đo thành công. Agent eval chấm cả một run, thay vì một câu trả lời.</td></tr>
-            <tr><td><b>Golden set / eval dataset</b></td><td>Tập task có oracle, owner và version: lỗi thực, case bình thường và fixture rủi ro; giữ phần holdout độc lập.</td></tr>
-            <tr><td><b>LLM-as-judge</b></td><td>Dùng một LLM chấm output theo rubric — bắt được nuance mà code không bắt, nhưng non-deterministic và có bias.</td></tr>
-            <tr><td><b>Position / verbosity / self-preference bias</b></td><td>Các rủi ro verdict bị ảnh hưởng bởi vị trí, độ dài hoặc nguồn sinh. Đo trên domain; swap hay đổi họ model không tự xóa bias.</td></tr>
-            <tr><td><b>pass@k vs pass^k</b></td><td>pass@k: ít nhất một trong k trial đạt. pass^k: cả k trial đạt; p/pass@1: một trial. pᵏ cần cùng p và độc lập; trung bình theo task không bằng lũy thừa mean p. Fixed-k gate cần mục tiêu và uncertainty.</td></tr>
-            <tr><td><b>TPR / TNR</b></td><td>True Positive Rate = tỷ lệ ca fail thật mà judge bắt đúng; True Negative Rate = tỷ lệ ca pass thật mà judge để yên đúng. Hai số này đo <em>judge</em> trên tập nhãn người, không đo agent.</td></tr>
-            <tr><td><b>Likert</b></td><td>Thang nhiều mức, ví dụ 1–5. Dùng khi construct cần và rubric được hiệu chuẩn; pass/fail phù hợp quyết định nhị phân.</td></tr>
-            <tr><td><b>Groundedness</b></td><td>Mức supported-by-source theo rubric, có thể đo ở claim hoặc answer. Phải nêu đơn vị/mẫu số; nguồn có thể sai, nên supported không tự bằng factual correctness.</td></tr>
-            <tr><td><b>SLI / SLO</b></td><td>SLI (Service Level Indicator) = một chỉ số đo được của dịch vụ (p95 latency, tỷ lệ task thành công…); SLO = ngưỡng bạn cam kết cho SLI đó. p95 = ngưỡng mà 95% request nằm dưới.</td></tr>
-            <tr><td><b>Trace / span</b></td><td>Span biểu diễn operation; trace nối span theo quan hệ/ID. Một run có thể là một trace hoặc liên kết nhiều trace. Không cộng thời gian chồng lấn hay token trùng tầng.</td></tr>
-            <tr><td><b>gen_ai.* (OpenTelemetry GenAI)</b></td><td>Convention GenAI có trạng thái Development; pin artifact đã kiểm. Cả metadata và content cần policy, redaction/retention, kiểm export thực tế.</td></tr>
-            <tr><td><b>Drift (hai loại)</b></td><td>Behavior và input/task distribution đều có thể đổi; replay và online bổ sung nhau. Shape input giữ nguyên không chứng minh phân phối giữ nguyên.</td></tr>
-            <tr><td><b>Guardrail / tripwire</b></td><td>Runtime check ở input/tool/output có scope. Stop/reject không tự rollback tác dụng đã xảy ra; blocking preflight cần xong trước dispatch.</td></tr>
-            <tr><td><b>Eval-driven development</b></td><td>Biến mỗi lỗi prod thành một eval case rồi gác CI — như TDD nhưng chấm bằng eval.</td></tr>
-            <tr><td><b>Shadow / canary / rainbow deployment</b></td><td>Shadow giữ output khỏi user và phải cô lập tác dụng ghi; canary giới hạn exposure. Stateful rollout cần session affinity/drain và schema compatibility; tỷ lệ pilot theo rủi ro.</td></tr>
+            <tr><td><b>Reliability vs accuracy</b></td><td><b>Accuracy</b> là tỷ lệ ca trả lời đúng trên một tập dữ liệu quan sát. <b>Reliability</b> là độ tin cậy tổng thể của hệ thống, gồm cả tính nhất quán qua nhiều lần chạy, tuân thủ policy, khả năng phục hồi và ngân sách. Ví dụ: một agent trả lời đúng 90% lần thử đơn nhưng thỉnh thoảng gọi nhầm tool xoá dữ liệu có accuracy cao nhưng reliability thấp.</td></tr>
+            <tr><td><b>Trajectory</b></td><td><b>Trajectory</b> là bản ghi theo trình tự thời gian của một lần chạy agent, gồm input, các bước gọi tool, kết quả trung gian và output cuối. Ví dụ: chuỗi <code>search_flights</code> → <code>book_flight</code> → câu trả lời cho người dùng là một trajectory.</td></tr>
+            <tr><td><b>Outcome</b></td><td><b>Outcome</b> là trạng thái thực tế cuối cùng của hệ thống sau khi agent chạy xong, được đối soát độc lập với lời tự báo của agent. Ví dụ: bản ghi đặt chỗ thực sự tồn tại trong bảng <code>reservations</code> của cơ sở dữ liệu với đúng mã khách và chuyến bay.</td></tr>
+            <tr><td><b>Eval</b></td><td><b>Eval</b> là một phép kiểm thử tự động hoặc bán tự động cho hệ AI: đưa input đầu vào, chạy agent rồi áp logic chấm lên output hoặc outcome để đo mức đạt yêu cầu. Ví dụ: chạy 50 tình huống hỗ trợ khách hàng và kiểm tra trạng thái đơn hàng sau mỗi lượt.</td></tr>
+            <tr><td><b>Oracle</b></td><td><b>Oracle</b> là bộ kiểm hoặc tiêu chuẩn đối chiếu độc lập dùng để phân định một lần chạy là đạt hay không đạt. Ví dụ: câu truy vấn kiểm tra số dư tài khoản trong DB sau khi agent gọi <code>issue_refund</code>, hoặc bộ nhãn chuẩn do chuyên gia thẩm định.</td></tr>
+            <tr><td><b>Fixture</b></td><td><b>Fixture</b> là bộ dữ liệu đầu vào, trạng thái môi trường ban đầu và kết quả mong đợi được cố định sẵn để tái lập phép kiểm thử. Ví dụ: một cơ sở dữ liệu mẫu có sẵn đơn hàng <code>A123</code> trị giá 12 USD dùng để chạy lặp lại ca kiểm thử hoàn tiền.</td></tr>
+            <tr><td><b>Holdout</b></td><td><b>Holdout</b> là tập ca kiểm thử được giữ riêng, không dùng trong quá trình sửa prompt hay tinh chỉnh grader, để đánh giá khả năng tổng quát hoá. Ví dụ: giữ riêng 40 ticket thật chưa từng mở khi chỉnh prompt và chỉ chạy trước ngày release.</td></tr>
+            <tr><td><b>Golden set / eval dataset</b></td><td><b>Golden set</b> là tập task chuẩn có oracle, người sở hữu (owner) và phiên bản rõ ràng, bao gồm lỗi thực tế, ca bình thường và fixture rủi ro. Ví dụ: kho 50 ca kiểm thử lưu trong Git cùng mã nguồn để chạy hồi quy mỗi lần đổi prompt.</td></tr>
+            <tr><td><b>Construct</b></td><td><b>Construct</b> là khái niệm hoặc năng lực thực sự mà phép đo muốn đánh giá. Ví dụ: "gọi đúng tool hoàn tiền cho đúng đơn hàng" là một construct nghiệp vụ, khác với "văn bản trả lời giống câu mẫu".</td></tr>
+            <tr><td><b>Provenance</b></td><td><b>Provenance</b> là thông tin truy vết nguồn gốc và lịch sử tạo lập của một ca kiểm thử hoặc bản ghi dữ liệu. Ví dụ: ghi rõ ca eval lấy từ ticket lỗi nào, ngày nào, đã qua bước ẩn danh dữ liệu nào và ai phê duyệt.</td></tr>
+            <tr><td><b>LLM-as-judge</b></td><td><b>LLM-as-judge</b> là kỹ thuật dùng một mô hình ngôn ngữ chấm output của agent dựa trên rubric có sẵn cho các tiêu chí ngữ nghĩa khó viết bằng mã cứng. Ví dụ: dùng LLM chấm xem câu trả lời tư vấn có đủ ý và đúng giọng điệu hay không.</td></tr>
+            <tr><td><b>Position / verbosity / self-preference bias</b></td><td><b>Thiên lệch của judge</b> là xu hướng mô hình chấm bị ảnh hưởng bởi vị trí trình bày (position), độ dài câu trả lời (verbosity) hoặc nguồn sinh cùng họ model (self-preference). Ví dụ: judge chọn đáp án A khi đặt A trước B, nhưng đổi sang B khi đảo thứ tự hai đáp án.</td></tr>
+            <tr><td><b>Abstain / Unknown</b></td><td><b>Abstain (Unknown)</b> là quyền từ chối đưa ra phán quyết pass/fail của grader hoặc người chấm khi thiếu thông tin hay bằng chứng mâu thuẫn. Ví dụ: judge trả về <code>Unknown</code> khi câu hỏi cần đối chiếu chính sách nội bộ nhưng trace không chứa tài liệu gốc.</td></tr>
+            <tr><td><b>Cohen's κ</b></td><td><b>Cohen's κ (kappa)</b> là chỉ số đo mức độ đồng thuận giữa hai người chấm (hoặc giữa judge và người) cho nhãn phân loại, đã trừ đi phần trùng khớp do ngẫu nhiên. Ví dụ: hai chuyên gia cùng chấm 100 ca pass/fail; κ cao cho thấy rubric đủ rõ để áp dụng nhất quán.</td></tr>
+            <tr><td><b>TPR / TNR</b></td><td><b>TPR (True Positive Rate)</b> là tỷ lệ ca lỗi thật mà judge bắt đúng; <b>TNR (True Negative Rate)</b> là tỷ lệ ca đạt thật mà judge cho qua đúng. Ví dụ: trong 40 ca fail thật, judge bắt đúng 34 ca thì TPR = 34/40 = 85%.</td></tr>
+            <tr><td><b>Likert</b></td><td><b>Thang Likert</b> là thang chấm nhiều mức (như 1–5) dùng khi tiêu chí đánh giá có nhiều cấp độ liên tục. Ví dụ: chấm mức độ mạch lạc của bài tổng hợp từ 1 (rời rạc) đến 5 (rõ ràng, súc tích).</td></tr>
+            <tr><td><b>pass@k vs pass^k</b></td><td><b>pass@k</b> là xác suất agent thành công ít nhất 1 lần trong k lần thử độc lập; <b>pass^k</b> là xác suất agent thành công cả k lần liên tiếp; còn <b>p (pass@1)</b> là tỷ lệ thành công ở một lượt chạy. Ví dụ: với p = 0,75 trên một task, pass@3 = 98,4375% trong khi pass^3 chỉ còn 42,1875%.</td></tr>
+            <tr><td><b>Cluster-aware</b></td><td><b>Cluster-aware</b> là cách ước lượng độ bất định có tính đến việc nhiều ca kiểm thử chia sẻ cùng một nguồn dữ liệu hoặc khách hàng nên không độc lập với nhau. Ví dụ: 3 câu hỏi cùng đọc từ tài liệu A được gom thành một cụm khi tính khoảng tin cậy thay vì đếm như 3 quan sát độc lập.</td></tr>
+            <tr><td><b>Groundedness</b></td><td><b>Groundedness</b> là mức độ các khẳng định trong câu trả lời được hậu thuẫn bởi nguồn tài liệu đầu vào theo rubric định sẵn. Ví dụ: kiểm tra xem 4/4 số liệu trong báo cáo tóm tắt có xuất hiện trong tài liệu truy xuất hay không.</td></tr>
+            <tr><td><b>SLI / SLO</b></td><td><b>SLI (Service Level Indicator)</b> là chỉ số đo được phản ánh chất lượng dịch vụ; <b>SLO (Service Level Objective)</b> là ngưỡng mục tiêu cam kết cho chỉ số đó. Ví dụ: SLI là p95 latency (mức thời gian mà 95% request hoàn tất nhanh hơn) và SLO là dưới 10 giây.</td></tr>
+            <tr><td><b>Trace / span</b></td><td><b>Span</b> là bản ghi một đơn vị thao tác có thời điểm bắt đầu, kết thúc và thuộc tính; <b>trace</b> là tập hợp các span nối với nhau theo ID để biểu diễn một luồng xử lý. Ví dụ: một trace <code>invoke_agent</code> chứa các span con cho từng lần gọi LLM và từng tool call.</td></tr>
+            <tr><td><b>Critical path</b></td><td><b>Critical path</b> là chuỗi các thao tác nối tiếp dài nhất trong một trace, quyết định tổng thời gian chờ thực tế (wall-clock) của yêu cầu. Ví dụ: nếu hai tool chạy song song mất 2 giây và 8 giây, critical path đi qua nhánh 8 giây chứ không phải tổng 10 giây.</td></tr>
+            <tr><td><b>gen_ai.* (OpenTelemetry GenAI)</b></td><td><b>gen_ai.*</b> là bộ quy ước đặt tên span và thuộc tính của OpenTelemetry dành cho ứng dụng AI tạo sinh (model, token, thông điệp, tool). Ví dụ: thuộc tính <code>gen_ai.usage.input_tokens</code> ghi số token đầu vào của một lần gọi mô hình.</td></tr>
+            <tr><td><b>Drift (hai loại)</b></td><td><b>Behavior drift</b> là sự thay đổi hành vi của hệ thống trên cùng đầu vào (do model, prompt, tool hoặc dữ liệu thay đổi); <b>distribution drift</b> là sự dịch chuyển phân phối yêu cầu thực tế từ người dùng. Ví dụ: khách hàng bắt đầu gửi nhiều câu hỏi về chính sách mới chưa có trong bộ eval cũ là distribution drift.</td></tr>
+            <tr><td><b>Idempotency</b></td><td><b>Idempotency</b> là tính chất bảo đảm một yêu cầu gửi lặp lại nhiều lần với cùng khoá định danh (idempotency key) và cùng payload chỉ thực thi tác dụng phụ đúng một lần. Ví dụ: retry lệnh hoàn tiền <code>refund-7</code> sau lỗi timeout sẽ trả về kết quả cũ thay vì hoàn tiền hai lần.</td></tr>
+            <tr><td><b>Guardrail / tripwire</b></td><td><b>Guardrail</b> là lớp kiểm tra tại runtime ở đầu vào, trước khi gọi tool hoặc trước khi trả đầu ra; <b>tripwire</b> là tín hiệu kích hoạt dừng hoặc từ chối ngay khi vi phạm điều kiện an toàn. Ví dụ: tool guardrail chặn lệnh <code>delete_records</code> khi thiếu mã phê duyệt hợp lệ.</td></tr>
+            <tr><td><b>Eval-driven development</b></td><td><b>Eval-driven development</b> là quy trình biến mỗi lỗi thực tế thành một ca kiểm thử hồi quy vĩnh viễn trước khi sửa mã hoặc prompt, tương tự TDD nhưng chấm bằng eval. Ví dụ: tạo ca eval tái hiện lỗi đặt vé sai ngày, xác nhận fail, rồi mới sửa prompt cho đến khi gate xanh.</td></tr>
+            <tr><td><b>Shadow / canary / rainbow deployment</b></td><td><b>Shadow</b> chạy song song bản mới trên bản sao traffic nhưng không trả kết quả cho user; <b>canary</b> mở bản mới cho một tỷ lệ nhỏ traffic thật (như 1–5%); <b>rainbow deployment</b> duy trì đồng thời nhiều phiên bản để phiên đang chạy hoàn tất trên bản cũ mà không bị ngắt giữa chừng. Ví dụ: giữ session đang mở ở v1 trong khi định tuyến phiên mới sang v2.</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -603,10 +613,10 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Non-determinism (phi tất định)</h4>
-      <p><strong>Phi tất định</strong> nghĩa là cùng yêu cầu có thể tạo ra đường gọi model/tool khác nhau do sampling, state, tool hoặc môi trường. Phần mềm phân tán cũng có concurrency, thời gian và dependency biến động; một test input/output duy nhất chưa bao giờ đủ chứng minh toàn hệ đúng. Với agent, cần kiểm outcome, các bất biến và nhiều lần thử trong môi trường reset được; một lần pass là một quan sát, chưa phải bảo đảm cho lần sau.</p>
+      <p><strong>Phi tất định (non-determinism)</strong> nghĩa là cùng một yêu cầu có thể sinh ra đường gọi model và tool khác nhau do cơ chế lấy mẫu (sampling), trạng thái hệ thống hoặc môi trường chạy thay đổi. Vì vậy, kiểm thử agent phải kiểm tra kết quả cuối (outcome), các bất biến an toàn và chạy lặp nhiều lần trong môi trường có thể đặt lại trạng thái.</p>
     </div>
 
-    <p><strong>Trajectory</strong> là các output, tool call và kết quả trung gian mà hệ thống ghi được; reasoning nội bộ có thể không được cung cấp, và trace có thể thiếu do sampling hoặc mất log. <strong>Harness</strong> là bộ khung quanh model: orchestration, quyền tool, state, retry, validation và observability. Model, prompt, dữ liệu và harness cùng ảnh hưởng độ tin cậy.</p>
+    <p><strong>Trajectory (quỹ đạo chạy)</strong> là chuỗi output, lệnh gọi tool và kết quả trung gian mà hệ thống ghi lại được trong một phiên. <strong>Harness (bộ khung vận hành)</strong> là lớp phần mềm bọc quanh mô hình, chịu trách nhiệm điều phối vòng lặp, phân quyền tool, quản lý trạng thái, thử lại (retry), kiểm tra hợp lệ và quan sát (observability). Cả model, prompt, dữ liệu lẫn harness đều quyết định độ tin cậy.</p>
 
     <figure class="figure">
       <div class="diagram-viewport" role="region" tabindex="0" aria-label="Sơ đồ; cuộn ngang để đọc đầy đủ nhãn" style="--diagram-width:680px"><svg viewBox="0 0 680 240" role="img" aria-label="So sánh hai cách nhìn cùng một lần chạy agent mất 45 giây: Chỉ đo request tổng chỉ thấy một thanh mờ, observability cho agent tách thành các span con">
@@ -631,48 +641,50 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
         <text class="dgm-ink2" x="548" y="170" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">1s</text>
         <text class="dgm-ink2" x="20" y="212" font-size="11" font-family="IBM Plex Mono">Cùng 45s — nhưng chỉ bên dưới mới trả lời được "chậm ở đâu"</text>
       </svg></div>
-      <figcaption>Hình 1.1: hai mức instrument cùng fixture tổng hợp 12 + 30 + 2 + 1 = 45 giây. Chỉ đo request tổng chưa biết bước chậm; span con cho thấy tool chiếm 30 giây. APM có distributed tracing cũng biểu diễn được nếu được instrument; đây không phải benchmark giữa loại sản phẩm.</figcaption>
+      <figcaption><b>Hình 1.1:</b> Cùng một lần chạy minh hoạ mất 12 + 30 + 2 + 1 = 45 giây. Chỉ đo request tổng sẽ không biết bước nào chậm; tách thành các span con cho thấy ngay tool call chiếm 30 giây.</figcaption>
     </figure>
 
     <div class="callout insight">
       <div class="callout-title">Mô hình tư duy</div>
-      <p>Một bài có thể có nhiều đường giải hợp lệ. Check kết quả không buộc agent theo đúng một chuỗi tool mẫu; các bước trung gian chỉ bị fail khi vi phạm chính sách, gây tác dụng cấm hoặc tiêu vượt budget đã định.</p>
+      <p>Một bài toán có thể có nhiều đường giải hợp lệ. Thay vì ép agent đi đúng một chuỗi tool cố định, hãy kiểm tra kết quả cuối và chỉ đánh hỏng bước trung gian khi vi phạm chính sách, gây tác dụng phụ cấm hoặc vượt ngân sách.</p>
     </div>
 
-    <p>Anthropic mô tả ba failure mode trong hệ nghiên cứu của họ; đây là case của hệ đó, không phải tần suất chung cho mọi agent. Một HTTP 200 chỉ nói request ở một lớp thành công, chưa chứng minh task đã đạt:</p>
+    <p>Một mã HTTP 200 chỉ xác nhận tầng giao tiếp không lỗi, không nói task đã thành công. Năm kiểu lỗi (failure mode) đặc thù hay gặp ở agent mà log phẳng dễ bỏ sót:</p>
     <ul>
-      <li><strong>Excessive sub-agent spawning</strong>: có lúc tạo quá nhiều worker cho task đơn giản.</li>
-      <li><strong>Endless search</strong>: tìm lặp lại một nguồn không tồn tại.</li>
-      <li><strong>Nhiễu lẫn nhau</strong>: trao đổi cập nhật gây nhiễu context.</li>
-    </ul>
-    <p>Hai failure mode nữa hay gặp trong thực tế, không nằm trong bài viết trên:</p>
-    <ul>
-      <li><strong>Over-ambition / cạn context</strong>: agent cố one-shot một task lớn rồi hết context giữa chừng.</li>
-      <li><strong>Premature completion</strong>: một instance sau thấy tiến độ dở dang, tuyên bố "xong" mà chưa kiểm.</li>
+      <li><strong>Excessive sub-agent spawning</strong> (sinh quá nhiều agent phụ): tách hàng loạt worker cho một việc đơn giản.</li>
+      <li><strong>Endless search</strong> (tìm kiếm vô tận): lặp đi lặp lại truy vấn vào nguồn không có kết quả.</li>
+      <li><strong>Nhiễu lẫn nhau</strong>: các nhánh cập nhật chồng chéo làm loãng context chung.</li>
+      <li><strong>Over-ambition / cạn context</strong> (ôm đồm quá mức): cố làm trọn bài toán lớn trong một phiên rồi hết cửa sổ ngữ cảnh giữa chừng.</li>
+      <li><strong>Premature completion</strong> (chốt sớm): phiên sau nhìn thấy phần việc dở dang và vội tuyên bố hoàn thành mà chưa kiểm tra.</li>
     </ul>
 
     <div>
       <span class="eyebrow" style="display:block;margin-bottom:10px">Áp dụng</span>
       <details class="accordion"><summary><span class="chev">▶</span><span class="accordion-tag">Backend</span><span>API agent gọi payment</span></summary>
-        <div class="accordion-body">Một agent hoàn tiền chạy hai lần cho cùng ticket có thể gọi <code>refund()</code> một lần, hoặc gọi <code>lookup()</code> → <code>refund()</code> → <code>notify()</code>. Cùng ý định, khác trajectory, nên "đã test happy path" không đảm bảo nhánh dài không gọi refund hai lần.</div>
+        <div class="accordion-body">Một agent hoàn tiền chạy hai lần cho cùng ticket có thể gọi <code>refund()</code> ngay, hoặc đi qua <code>lookup()</code> → <code>refund()</code> → <code>notify()</code>. Cùng mục tiêu nhưng khác trajectory, nên kiểm thử happy path đơn lẻ không đảm bảo nhánh dài tránh được lỗi gọi hoàn tiền hai lần.</div>
       </details>
       <details class="accordion"><summary><span class="chev">▶</span><span class="accordion-tag">Data</span><span>Agent viết SQL</span></summary>
-        <div class="accordion-body">Agent text-to-SQL có thể sinh câu query đúng ở lần 1, hoặc thử 3 lần rồi mới ra. Nếu không có trần retry, một câu hỏi mơ hồ khiến nó lặp vô hạn, một failure mode mà assert "kết quả đúng" trên happy path không bao giờ chạm tới.</div>
+        <div class="accordion-body">Agent text-to-SQL có thể sinh câu truy vấn đúng ngay lần đầu, hoặc sửa 3 lần mới chạy được. Nếu thiếu trần retry, một câu hỏi mơ hồ sẽ đẩy nó vào vòng lặp vô hạn — kiểu lỗi mà assertion trên happy path không bao giờ chạm tới.</div>
       </details>
     </div>
 
-    <p class="muted"><b>Nguồn case nghiên cứu:</b> <a href="https://www.anthropic.com/research/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic: Multi-agent research system, Prompt engineering</a>.</p>
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Phần mềm phân tán thông thường cũng có biến động về concurrency và phụ thuộc ngoài; một lần pass chỉ là một quan sát, không phải bảo đảm cho lần sau. Trace chỉ ghi lại những bước đã được instrument và được phép lưu (có thể thiếu reasoning nội bộ hoặc bị mất do sampling). Hình 1.1 dùng fixture (bộ dữ liệu kiểm thử cố định) tổng hợp để minh hoạ mức đo, không phải so sánh sản phẩm APM. Ba kiểu lỗi đầu lấy từ hệ nghiên cứu của Anthropic và hai kiểu sau từ kinh nghiệm harness chạy dài, không phải thống kê tần suất chung cho mọi agent.</p>
+    </div>
+
+    <p class="muted"><b>Nguồn case nghiên cứu:</b> <a href="https://www.anthropic.com/research/multi-agent-research-system" target="_blank" rel="noopener noreferrer">Anthropic: Multi-agent research system</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Anthropic: Effective harnesses for long-running agents</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Một lần pass là quan sát;</span> kiểm outcome, bất biến và nhiều lần thử. Phần mềm thường cũng có nhiễu; trace chỉ chứa những gì instrument và được phép ghi.</p>
+      <p><span class="hl">Kiểm tra outcome, bất biến và</span> chạy lặp nhiều lần thay vì tin vào một lần pass duy nhất.</p>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Agent của bạn pass 100% unit test trong CI, nhưng user vẫn báo lỗi không tái hiện được. Kết luận đúng nhất là gì?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Unit test bị hỏng: cần viết lại toàn bộ cho đúng.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đây là lỗi hạ tầng ngẫu nhiên, không liên quan tới agent.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Test có thể thiếu coverage hoặc khác điều kiện vận hành; dùng outcome evidence và trace nhiều lần để kiểm các giả thuyết.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C đúng: xanh CI không bao phủ mọi input/state/dependency. Chưa đủ bằng chứng quy lỗi cho model hay hạ tầng; cần trace và outcome check để phân biệt. A và B đều kết luận nguyên nhân quá sớm."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Bộ unit test viết sai logic khẳng định, nên cần viết lại toàn bộ bộ test từ đầu.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Model đang gặp lỗi phi tất định ngẫu nhiên ở tầng API, không liên quan đến bộ test CI.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Test thiếu coverage hoặc khác điều kiện chạy; cần trace nhiều lượt và kiểm outcome.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: CI xanh chỉ phản ánh phạm vi test đã viết, nên cần thêm trace nhiều lượt và bằng chứng outcome để xác định lỗi nằm ở model, tool hay trạng thái. A sai vì unit test vẫn đúng trong phạm vi cũ nhưng thiếu coverage. B sai vì vội quy lỗi cho model khi chưa có trace phân biệt nguyên nhân."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m1-l1"></div>
@@ -702,8 +714,8 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Outcome vs trajectory</h4>
-      <p>Anthropic tách hai thứ (<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noreferrer">«Demystifying evals for AI agents», 09/01/2026</a>), và đây là phân biệt trung tâm của đánh giá agent:</p>
-      <p><strong>Trajectory</strong> ghi các tương tác quan sát được; <strong>outcome</strong> là trạng thái cuối liên quan mục tiêu, ví dụ reservation đúng khách và chuyến trong DB. Lời tự báo thành công không chứng minh giao dịch đã commit. Ngược lại, row tồn tại cũng chưa chứng minh đủ quyền hay đã có xác nhận: kiểm thêm policy và các tác dụng phụ cấm.</p>
+      <p>Anthropic tách hai khái niệm cốt lõi khi đánh giá agent (<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noreferrer">«Demystifying evals for AI agents», 09/01/2026</a>):</p>
+      <p><strong>Trajectory</strong> ghi lại các bước tương tác quan sát được; <strong>outcome (kết quả thực tế)</strong> là trạng thái cuối của hệ thống gắn với mục tiêu, chẳng hạn bản ghi đặt chỗ đúng khách và đúng chuyến trong DB. Luôn đối soát outcome trực tiếp từ hệ thống đích thay vì tin vào lời agent tường thuật, đồng thời kiểm tra policy và các tác dụng phụ bị cấm.</p>
     </div>
 
     <figure class="figure">
@@ -745,21 +757,26 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout warn">
       <div class="callout-title">Reliability ≠ accuracy</div>
-      <p><strong>Accuracy</strong> thường là tỷ lệ đúng trên một tập quan sát, không chỉ verdict của một lần. Trong khoá này, p/pass@1 đo thành công một lần trên tập task và trọng số đã nêu; pass^k đo việc cả k lần đạt. Đây là các chiều của reliability, cùng với quyền, recovery, latency và chi phí. Agent luôn sai vẫn có thể rất nhất quán; nhất quán không đồng nghĩa đúng.</p>
+      <p><strong>Accuracy (độ chính xác)</strong> đo tỷ lệ đúng trên một tập quan sát. Trong khoá này, <code>p</code> (hay <code>pass@1</code>) đo tỷ lệ thành công ở một lượt chạy trên tập task đã định, còn <code>pass^k</code> đo xác suất cả k lượt đều đạt. <strong>Reliability (độ tin cậy)</strong> rộng hơn: bao gồm cả độ nhất quán, tuân thủ quyền hạn, khả năng phục hồi, độ trễ và chi phí.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Bản ghi tồn tại trong DB vẫn chưa đủ chứng minh hành động có đúng quyền hay đã được xác nhận; cần kiểm tra thêm policy và tác dụng phụ cấm. Ngoài ra, một agent luôn trả lời sai vẫn có thể rất nhất quán, nên nhất quán không đồng nghĩa với đúng.</p>
     </div>
 
     <p class="muted"><b>Nguồn gốc:</b> <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic: Demystifying evals for AI agents</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Đối soát outcome độc lập cùng</span> policy và tác dụng phụ; lời tự báo không chứng minh commit. Nhất quán không đồng nghĩa đúng.</p>
+      <p><span class="hl">Đối soát outcome độc lập với</span> lời agent tự báo, kiểm kèm policy và tác dụng phụ cấm.</p>
     </div>
 
     <div class="quiz" data-correct="0">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Eval CI của bạn kiểm agent hoàn tiền bằng cách grep transcript tìm "đã hoàn tiền thành công". Rủi ro lớn nhất là gì?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Agent có thể tường thuật thành công dù không có giao dịch hoàn tiền nào trong hệ thanh toán: build xanh giả. Cần thêm outcome check query trạng thái thật.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Grep quá chậm, nên thay bằng regex biên dịch sẵn để tăng tốc CI.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Không có rủi ro: nếu transcript nói thành công thì giao dịch chắc chắn đã xảy ra.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="A đúng: đây chính là bẫy transcript-nói-dối — outcome (trạng thái hệ thanh toán) mới là bằng chứng. B lạc đề (tốc độ không phải vấn đề). C là chính niềm tin sai mà bài này cảnh báo."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Agent có thể báo thành công dù không có giao dịch thật trong hệ thanh toán, tạo build xanh giả.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Agent đổi cách diễn đạt câu trả lời giữa các lần chạy khiến luật grep bỏ sót ca đã hoàn tiền thật.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Grep chỉ đọc câu cuối nên bỏ qua việc kiểm xem agent có gọi bước tra cứu đơn hàng trước đó không.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="A đúng: đây là bẫy transcript tự báo — phải query trạng thái thật của hệ thanh toán để xác minh outcome. B sai vì false fail do đổi wording ít nguy hiểm hơn việc lọt giao dịch không tồn tại (build xanh giả). C sai vì thứ tự tool trung gian không thay thế được việc xác nhận giao dịch đã commit."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m1-l2"></div>
@@ -789,7 +806,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Eval, trace và quyết định triển khai</h4>
-      <p><strong>Eval</strong> kiểm hành vi theo tiêu chí và oracle đã định. Observability thu tín hiệu vận hành theo policy/sampling để chẩn đoán; gate quyết định có tiếp tục hay dừng theo bằng chứng. Đây là bản đồ thực hành, không phải bảo đảm không còn regression. Bug report, expert review và adversarial fixture cũng bổ sung eval; trace không nhất thiết chứa mọi tương tác.</p>
+      <p>Eval kiểm hành vi agent dựa trên tiêu chí và <strong>oracle (bộ kiểm có đáp án độc lập)</strong>. Observability thu tín hiệu vận hành theo chính sách lấy mẫu để chẩn đoán lỗi thực tế. Gate (cổng kiểm duyệt) quyết định cho phép tiếp tục hay dừng triển khai dựa trên bằng chứng đo được.</p>
     </div>
 
     <figure class="figure">
@@ -831,21 +848,21 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
     </div>
 
     <div class="callout info">
-      <div class="callout-title">Phần này đứng độc lập</div>
-      <p>Nội dung tập trung vào cách <strong>định nghĩa và đo độ tin cậy</strong>, không dạy lại cách build một loại sản phẩm cụ thể. Dùng sớm phần eval/outcome để chốt success criteria; quay lại phần observability/gate khi đã có hệ chạy thật.</p>
+      <div class="callout-title">Giới hạn</div>
+      <p>Bản đồ ba trụ là khung thực hành, không bảo đảm loại bỏ hoàn toàn regression. Trace vận hành không phải nguồn duy nhất và cũng không ghi mọi tương tác: báo cáo lỗi (bug report), đánh giá chuyên gia và fixture tấn công (adversarial) đều cần bổ sung vào bộ eval. Khoá học tập trung vào định nghĩa và đo độ tin cậy: hãy dùng sớm phần eval/outcome để chốt tiêu chí, rồi quay lại observability/gate khi hệ đã chạy thật.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Eval, observability và gate bổ sung</span> nhau; trace có chọn lọc và provenance giúp biến lỗi thành regression kiểm được.</p>
+      <p><span class="hl">Nối eval, observability và gate</span> thành một vòng khép kín để biến mọi lỗi sản phẩm thành ca kiểm thử hồi quy có provenance (nguồn gốc truy vết).</p>
     </div>
 
     <div class="quiz" data-correct="1">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Một nhóm viết bộ eval rất kỹ lúc launch rồi không đụng tới nữa, cũng không trace production. Vài tháng sau eval vẫn 95% pass nhưng user than phiền tăng. Mắt xích nào của flywheel bị đứt?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Gate: họ cần thêm nhiều blocking gate hơn nữa.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Thiếu vòng feedback vận hành: trace theo policy, bug report và review giúp kiểm coverage rồi bổ sung case eval phù hợp.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Eval: bộ eval ban đầu chắc chắn viết sai từ đầu.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="B đúng: cần kiểm feedback vận hành và coverage. Thiếu trace không có nghĩa lỗi không thể được báo bằng kênh khác; không đủ dữ liệu kết luận nguyên nhân cụ thể. A chỉ tăng gate; C quy bộ eval sai từ đầu khi chưa có bằng chứng."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Trụ Gate: nhóm chưa đặt ngưỡng chặn CI đủ cao nên các bản cập nhật yếu vẫn lọt qua.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Vòng phản hồi vận hành: thiếu trace và review để cập nhật bộ eval theo lỗi mới.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Trụ Eval: các ca kiểm thử ban đầu viết sai oracle nên con số 95% hoàn toàn vô nghĩa.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="B đúng: khi không đưa tín hiệu vận hành (trace, bug report, review) quay lại bộ eval, coverage sẽ lạc hậu so với traffic thực tế. A sai vì siết ngưỡng trên bộ eval cũ không phát hiện được lớp lỗi mới. C sai vì bộ eval ban đầu vẫn có thể đúng với phạm vi lúc launch nhưng thiếu ca mới."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m1-l3"></div>
@@ -883,12 +900,12 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout danger">
       <div class="callout-title">Metric chung chung tạo tự tin giả</div>
-      <p>ROUGE hoặc cosine trả lời câu hỏi về độ giống văn bản/embedding, không tự kiểm quyền, tool arguments hay giao dịch cuối. Chúng có thể hữu ích khi construct đó khớp mục tiêu và đã được đối chiếu nhãn người; đừng dùng chúng thay outcome check cho một hành động nghiệp vụ.</p>
+      <p>ROUGE hay cosine similarity chỉ đo độ giống nhau về câu chữ hoặc vector nhúng (embedding), không kiểm tra được quyền hạn, tham số tool hay giao dịch cuối cùng. Đừng dùng chúng để thay cho outcome check trên các hành động nghiệp vụ.</p>
     </div>
 
     <div class="concept">
-      <h4>Error analysis: derive eval từ lỗi quan sát được</h4>
-      <p>Bắt đầu bằng trace đã được phép dùng: <strong>open coding</strong> là ghi tự do lỗi quan sát; <strong>axial coding</strong> là gom lỗi thành nhóm có tiêu chí rõ. Theo dõi tỷ lệ xuất hiện nhóm mới và coverage theo segment. Không có số trace đảm bảo saturation; “chưa thấy lỗi mới” chỉ nói về mẫu đã đọc. Trước production, dùng fixture tổng hợp có oracle độc lập, cả happy path, từ chối đúng, lỗi tool và hành động bị cấm.</p>
+      <h4>Error analysis: dựng bộ eval từ lỗi quan sát được</h4>
+      <p>Bắt đầu từ các trace được phép sử dụng: <strong>open coding (mã hoá mở)</strong> là ghi chú tự do từng lỗi quan sát thấy, còn <strong>axial coding (mã hoá trục)</strong> là gom các ghi chú đó thành nhóm lỗi có tiêu chí rành mạch. Khi xây dựng bộ kiểm thử trước lúc lên production, hãy dùng fixture tổng hợp có oracle độc lập cho cả luồng chuẩn (happy path), ca từ chối đúng, lỗi tool và hành động bị cấm.</p>
     </div>
 
     <figure class="figure">
@@ -927,25 +944,30 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
     <div>
       <span class="eyebrow" style="display:block;margin-bottom:10px">Áp dụng</span>
       <details class="accordion"><summary><span class="chev">▶</span><span class="accordion-tag">Nguồn task</span><span>Lấy 20–50 case đầu tiên ở đâu</span></summary>
-        <div class="accordion-body">Bài tập khởi đầu dùng 20–50 case có owner và expected outcome: lỗi support đã khử định danh, case bình thường lấy ngẫu nhiên và fixture cho rủi ro chưa từng xảy ra. Đây là cỡ làm việc ban đầu, không đủ tự chứng nhận tỷ lệ lỗi hiếm. Hamel cũng mô tả việc tạo case tổng hợp trước khi có production data.</div>
+        <div class="accordion-body">Khởi đầu với 20–50 ca có người sở hữu (owner) và kết quả mong đợi rõ ràng: gồm lỗi support đã ẩn danh, ca bình thường lấy ngẫu nhiên và fixture cho rủi ro chưa từng xảy ra. Khi chưa có dữ liệu production, hãy tạo ca tổng hợp mô phỏng theo tài liệu của Hamel Husain.</div>
       </details>
       <details class="accordion"><summary><span class="chev">▶</span><span class="accordion-tag">Nhịp duy trì</span><span>Giữ thói quen đọc trace</span></summary>
-        <div class="accordion-body">Đặt nhịp đọc trace phù hợp tải và rủi ro. Bài tập: đọc 20 trace đã khử dữ liệu nhạy cảm, ghi nhóm lỗi cùng một ca phản ví dụ cho mỗi nhóm; 20 là cỡ bài tập, không phải tiêu chuẩn thống kê. Lấy cả mẫu ngẫu nhiên và case bị báo lỗi để tránh chỉ học từ ticket nổi bật.</div>
+        <div class="accordion-body">Đặt nhịp đọc trace định kỳ theo tải hệ thống, ví dụ đọc 20 trace đã ẩn danh mỗi tuần, ghi nhóm lỗi cùng một ca phản ví dụ cho mỗi nhóm. Trộn cả mẫu ngẫu nhiên lẫn ca bị báo lỗi để tránh chỉ học từ các ticket nổi bật.</div>
       </details>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Không có ngưỡng cố định nào bảo đảm đã đạt saturation (bão hoà nhóm lỗi): việc chưa thấy lỗi mới chỉ phản ánh tập mẫu đã đọc. Cỡ khởi đầu 20–50 ca hay bài tập đọc 20 trace là quy mô làm việc ban đầu, chưa đủ để ước lượng thống kê tỷ lệ lỗi hiếm. Các metric tương đồng văn bản như ROUGE/cosine vẫn có ích nếu <strong>construct (khái niệm thực sự cần đo)</strong> khớp mục tiêu và đã được đối chiếu với nhãn người.</p>
     </div>
 
     <p class="muted"><b>Nguồn gốc:</b> <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener noreferrer">Hamel Husain: Your AI Product Needs Evals</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Dùng lỗi quan sát lẫn fixture</span> rủi ro và case bình thường; coverage quan trọng hơn một số trace “đủ saturation”.</p>
+      <p><span class="hl">Bắt đầu bộ eval từ 20–50 ca</span> gồm lỗi quan sát, ca bình thường và fixture rủi ro, ưu tiên độ phủ (coverage) theo từng nhóm.</p>
     </div>
 
     <div class="quiz" data-correct="1">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Bạn sắp dựng bộ eval đầu tiên cho một agent đã chạy production 2 tháng. Bước khởi đầu tốt nhất là gì?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chờ tới khi thu thập được vài trăm task để có ý nghĩa thống kê, rồi mới bắt đầu.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Khởi đầu tập nhỏ gồm lỗi support đã khử dữ liệu nhạy cảm, case bình thường và fixture rủi ro; gom nhóm lỗi, xác định coverage và oracle.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Bật sẵn BERTScore + ROUGE + cosine similarity trên toàn bộ output cho nhanh.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="B đúng: bắt đầu bằng evidence và coverage, bổ sung cả hành vi nên/không nên xảy ra. A trì hoãn việc tái hiện lỗi; C dùng độ giống văn bản thay thành công nghiệp vụ. Cỡ pilot không tự đủ ước lượng rủi ro hiếm."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thu thập tối thiểu vài trăm ticket để đủ cỡ mẫu thống kê rồi mới viết bộ kiểm thử đầu tiên.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Gom 20–50 ca gồm lỗi support đã ẩn danh, ca bình thường và fixture rủi ro, kèm oracle rõ ràng.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đo BERTScore và cosine similarity trên toàn bộ log 2 tháng để lập đường nền chất lượng ngay lập tức.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="B đúng: khởi đầu nhỏ bằng lỗi thật, ca bình thường và fixture rủi ro giúp định hình coverage và oracle sớm. A sai vì chờ đủ lớn sẽ trì hoãn việc bắt lỗi đang xảy ra hằng ngày. C sai vì các metric tương đồng câu chữ không đo đúng kết quả nghiệp vụ của agent."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m2-l1"></div>
@@ -975,7 +997,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Hai tầng: end-to-end + step-level</h4>
-      <p>Khoá chia hai tầng chẩn đoán: end-to-end đo mục tiêu có đạt và policy có bị vi phạm; step-level kiểm tool choice, arguments, error handling, context và budget. Một bước khác chuỗi mẫu có thể vẫn hợp lệ. Kết quả theo bước gợi ý nơi điều tra, không tự chứng minh nguyên nhân gốc.</p>
+      <p>Chia đánh giá thành hai tầng chẩn đoán: <strong>end-to-end (đầu-cuối)</strong> kiểm xem mục tiêu có đạt và chính sách có được tuân thủ không; <strong>step-level (từng bước)</strong> soi lựa chọn tool, tham số, cách xử lý lỗi, ngữ cảnh và ngân sách ở mỗi bước để định vị điểm hỏng.</p>
     </div>
 
     <figure class="figure">
@@ -1012,25 +1034,30 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout warn">
       <div class="callout-title">Triage lỗi đầu tiên</div>
-      <p>Khi triage, đánh dấu lỗi quan sát đầu tiên để tránh đếm hậu quả dây chuyền nhiều lần. Sau đó vẫn rà các vi phạm độc lập, nhất là quyền và tác dụng phụ: lỗi đầu tiên không nhất thiết là nguyên nhân gốc, và một trace có thể chứa nhiều lỗi độc lập.</p>
+      <p>Khi phân loại lỗi (triage), hãy đánh dấu lỗi quan sát đầu tiên trên mỗi trace để tránh đếm chồng các hậu quả dây chuyền về sau. Sau đó, tiếp tục rà các vi phạm độc lập khác, đặc biệt là lỗi phân quyền và tác dụng phụ cấm.</p>
     </div>
 
     <div class="callout insight">
       <div class="callout-title">Hotspot cần mẫu số</div>
-      <p>Ví dụ tổng hợp: 6 trace cùng bắt đầu plan→search→write; 3 trace fail đầu ở write, 1 ở search, 2 đạt. Trong 4 trace fail, write chiếm 3/4 = 75%, nhưng trên toàn mẫu là 3/6 = 50%. Hai mẫu số trả lời hai câu khác nhau. Đây là hotspot quan sát, chưa chứng minh nguyên nhân: kiểm payload, quyền và tool response trước khi sửa.</p>
+      <p>Xét 6 trace cùng đi qua chuỗi <code>plan → search → write</code>: 3 trace lỗi đầu ở <code>write</code>, 1 trace lỗi ở <code>search</code> và 2 trace đạt. Tính trên 4 trace lỗi, <code>write</code> chiếm 3/4 = 75%; nhưng tính trên toàn mẫu 6 trace, tỷ lệ là 3/6 = 50%. Luôn nêu rõ mẫu số khi báo cáo điểm nóng (hotspot).</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Một bước đi khác chuỗi mẫu vẫn có thể hoàn toàn hợp lệ nếu đạt mục tiêu và đúng policy. Lỗi quan sát đầu tiên không mặc định là nguyên nhân gốc, và một trace có thể chứa nhiều lỗi độc lập cùng lúc. Con số 6 trace trên là ví dụ tổng hợp: hotspot chỉ gợi ý nơi điều tra (payload, quyền, phản hồi tool), chưa tự chứng minh nguyên nhân.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Triage lỗi quan sát đầu tiên</span> rồi rà lỗi độc lập; hotspot cần mẫu số và kiểm nguyên nhân, không chỉ đếm triệu chứng.</p>
+      <p><span class="hl">Đánh dấu lỗi đầu tiên để</span> định vị điểm nóng kèm mẫu số rõ ràng, sau đó rà thêm các vi phạm độc lập.</p>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Eval báo agent research 65% pass end-to-end. Bạn muốn biết nên sửa gì trước. Việc hữu ích nhất là gì?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Nâng tỷ lệ pass mục tiêu lên 90% rồi chạy lại toàn bộ.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đổi model sang bản mạnh hơn: điểm thấp chắc do năng lực model.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chấm step-level và dựng transition matrix để tìm bước nào là hotspot lỗi, annotate lỗi đầu tiên mỗi trace.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C đúng: step-level + transition matrix định vị chỗ hỏng — điều con số tổng không cho. A chỉ đổi ngưỡng, không định vị. B là kết luận vội khi chưa biết hỏng ở đâu (có thể chỉ là một tool description tệ)."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Tăng số lượt chạy mỗi task để thu hẹp sai số trước khi xem lại prompt và danh sách tool.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Thử chuyển sang mô hình nền tảng mạnh hơn trên cùng bộ eval để xem tỷ lệ pass có tăng không.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chấm step-level, đánh dấu lỗi đầu tiên từng trace và lập transition matrix để tìm bước hotspot.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: chấm theo bước và lập transition matrix giúp khoanh vùng chính xác bước nào đang gây hỏng nhiều nhất. A sai vì chạy nhiều hơn chỉ đo kỹ con số tổng chứ không chỉ ra chỗ cần sửa. B sai vì đổi model trước khi định vị lỗi dễ tốn chi phí mà không sửa được lỗi tool hay prompt."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m2-l2"></div>
@@ -1060,7 +1087,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Ba họ grader (Anthropic + OpenAI)</h4>
-      <p><strong>Code-based</strong>: assertion, schema, static analysis, query trạng thái hoặc tool-call check; chi phí và tính tất định phụ thuộc code/dependency. <strong>Model-based</strong>: rubric hoặc pairwise cho tiêu chí ngữ nghĩa, có thể nhiễu và bị bias. <strong>Human</strong>: chuyên gia phân xử/hiệu chuẩn, cũng có thể bất đồng; cần hướng dẫn, nhiều người chấm các case khó và đường abstain.</p>
+      <p>Code-based (chấm bằng mã) dùng assertion, schema, phân tích tĩnh hoặc truy vấn trạng thái cho các tiêu chí có quy tắc rõ ràng. Model-based (LLM-as-judge) dùng rubric hoặc so sánh cặp cho các tiêu chí ngữ nghĩa khó viết bằng mã. Human (chuyên gia) phân xử các ca khó và tạo bộ nhãn chuẩn để hiệu chuẩn hai họ trên, đi kèm quyền <strong>abstain (từ chối phán quyết khi thiếu bằng chứng)</strong>.</p>
     </div>
 
     <figure class="figure">
@@ -1086,13 +1113,12 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout warn">
       <div class="callout-title">Code grader có bias riêng</div>
-      <p>Code grader có thể chạy tất định trên input cố định mà vẫn có oracle sai. Ví dụ tổng hợp: expected amount 96.124991 được hợp đồng làm tròn 2 chữ số thành 96.12; grader so chuỗi tuyệt đối sẽ fail oan. Ngược lại, so cosine giữa order_id “A123” và “A124” có thể pass nhầm. Kiểm grader bằng cả case đúng khác dạng, case sai gần giống và expected result độc lập.</p>
-      <p>Nên code grader cũng phải được kiểm lại. Tối thiểu: đọc transcript những ca nó đánh fail, xem có ca nào bị oan. Tốt hơn: đối chiếu một lát cắt với nhãn người, đúng cái kỷ luật calibrate mà bạn áp cho judge.</p>
+      <p>Code grader chạy tất định trên đầu vào cố định nhưng vẫn sai nếu oracle viết sai. Ví dụ: số tiền mong đợi 96.124991 được hợp đồng làm tròn 2 chữ số thành 96.12, nên grader so chuỗi tuyệt đối sẽ đánh fail oan; ngược lại, so cosine giữa <code>order_id</code> "A123" và "A124" lại dễ cho pass nhầm. Hãy kiểm chứng chính code grader bằng cả ca đúng khác định dạng lẫn ca sai gần giống, rồi đối chiếu mẫu fail với nhãn người.</p>
     </div>
 
     <div class="callout info">
       <div class="callout-title">Tool-call: dùng đúng loại grader</div>
-      <p>Với tool arguments có cấu trúc, parse JSON rồi so theo <strong>schema và ý nghĩa từng trường</strong>. Tên tool, order_id, tenant, quyền và amount phải khớp chính xác hoặc theo tolerance nghiệp vụ được định trước; thứ tự key JSON không có ý nghĩa. Text similarity chỉ là tín hiệu phụ cho trường văn bản tự do đã hiệu chuẩn, không cấp quyền hay chấp nhận ID “gần giống”.</p>
+      <p>Với tham số tool có cấu trúc, hãy parse JSON rồi đối chiếu theo <strong>schema và ý nghĩa từng trường</strong>. Tên tool, <code>order_id</code>, tenant, quyền và số tiền phải khớp chính xác hoặc nằm trong sai số nghiệp vụ đã định; thứ tự key trong JSON không ảnh hưởng kết quả. Độ giống văn bản chỉ dùng cho trường văn bản tự do đã hiệu chuẩn, tuyệt đối không dùng để cấp quyền hay chấp nhận mã định danh gần đúng.</p>
     </div>
 
     <div>
@@ -1104,20 +1130,25 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout info">
       <div class="callout-title">Nhắc lại bài 1.2</div>
-      <p>Outcome verification (query DB xem row có tồn tại) chính là một <strong>code-based grader</strong>. Cái outcome check bạn gặp ở bài 1.2 thuộc về họ grader cứng này: kiểm được khi snapshot/transaction boundary và oracle đúng; thêm check policy và tác dụng phụ cấm.</p>
+      <p>Outcome verification (truy vấn DB xem bản ghi đã tồn tại hay chưa) chính là một <strong>code-based grader</strong>. Kết hợp truy vấn trạng thái với kiểm tra policy và tác dụng phụ cấm để khép kín vòng xác minh.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Chi phí và tính tất định của code grader vẫn phụ thuộc vào mã nguồn và các dịch vụ ngoài nó gọi; chuyên gia con người cũng có thể bất đồng nên cần hướng dẫn rõ và nhiều người chấm cho ca sát ngưỡng. Các ví dụ số tiền và bảng tham số trên là fixture tổng hợp; mọi họ grader đều phải đo tỷ lệ false pass, false fail và tỷ lệ abstain trên cùng tập kiểm thử.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Code grader cần oracle đúng; parse</span> JSON và so ID/quyền/amount theo hợp đồng, không dùng độ giống text để cấp quyền.</p>
+      <p><span class="hl">Ưu tiên code grader có oracle</span> đã kiểm chứng: parse JSON và so chính xác ID, quyền, số tiền thay vì dùng độ giống văn bản.</p>
     </div>
 
     <div class="quiz" data-correct="1">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Bạn cần kiểm agent gọi đúng tool <code>issue_refund</code> với đúng <code>order_id</code>. Cách chấm hợp lý nhất?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Một LLM judge đọc cả transcript và tự quyết định đúng/sai, không cần viết grader riêng.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Khớp tên tool; parse/schema JSON, so đúng order_id và amount, rồi đối soát outcome cùng policy.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span><code>string_check</code> khớp tuyệt đối cả arguments để chắc chắn không sai một ký tự.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="B đúng: JSON key order có thể đổi, nhưng ID nghiệp vụ phải đúng chính xác và amount theo hợp đồng. A không cần thiết cho check cấu trúc; C so chuỗi cả JSON sẽ fail oan khi chỉ đổi thứ tự key. Outcome cũng phải khớp giao dịch và policy."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Dùng LLM-judge đọc toàn bộ transcript và chấm pass/fail để xử lý linh hoạt mọi cách gọi tool.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Khớp tên tool, parse JSON so đúng <code>order_id</code> và <code>amount</code>, rồi đối soát outcome cùng policy.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Dùng <code>string_check</code> so khớp nguyên chuỗi JSON tham số để bảo đảm không sai lệch ký tự nào.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="B đúng: parse JSON tránh lỗi oan do đảo thứ tự key trong khi vẫn kiểm chính xác mã đơn, số tiền, outcome và policy. A sai vì dùng LLM cho kiểm tra cấu trúc vừa đắt vừa phi tất định. C sai vì so chuỗi nguyên khối sẽ đánh fail oan khi thứ tự key JSON thay đổi."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m2-l3"></div>
@@ -1151,11 +1182,11 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
       </ul>
     </div>
 
-    <p>Với tiêu chí như “đủ thông tin cần thiết cho khách”, một assertion đơn giản có thể chưa đủ. Nhưng prompt chấm gộp “đúng + mạch lạc + đủ ý, 1–10” khó chẩn đoán. Bắt đầu bằng rubric có ví dụ pass/fail cho từng chiều; có thể tách lời gọi judge hoặc yêu cầu verdict tách chiều trong một lời gọi rồi đo độ hiệu quả và chi phí.</p>
+    <p>Với tiêu chí ngữ nghĩa như "đủ thông tin cần thiết cho khách", một assertion đơn giản không đủ sức phân xử. Tuy nhiên, nếu dồn cả "đúng + mạch lạc + đủ ý" vào một điểm 1–10 duy nhất, bạn sẽ không biết phải sửa chiều nào khi điểm tụt. Hãy bắt đầu bằng rubric có ví dụ pass/fail cho từng chiều riêng biệt.</p>
 
     <div class="concept">
       <h4>LLM-as-judge và cách làm nó đáng tin</h4>
-      <p><strong>LLM-as-judge</strong> chấm theo rubric. Pointwise đánh giá một output theo tiêu chí; pairwise so hai output, có thể hòa hoặc không đủ bằng chứng. Tách chiều giúp biết cần sửa gì; judge riêng mỗi chiều là một lựa chọn triển khai, không phải bảo đảm tin cậy. Hiệu chuẩn bằng tập chuyên gia giữ riêng, ghi evidence ngắn và cho phép Unknown khi thiếu thông tin.</p>
+      <p><strong>LLM-as-judge</strong> chấm đầu ra dựa trên rubric. Chấm pointwise (độc lập từng mẫu) đánh giá một câu trả lời theo tiêu chí; chấm pairwise (so sánh cặp) so hai câu trả lời với nhau. Tách rõ từng chiều giúp bạn biết chính xác lỗi ở đâu, kèm yêu cầu trích dẫn bằng chứng ngắn và cho phép trả về <code>Unknown</code> khi thiếu thông tin.</p>
     </div>
 
     <figure class="figure">
@@ -1182,25 +1213,30 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout insight">
       <div class="callout-title">Mô hình tư duy</div>
-      <p>Cho hai người chấm độc lập cùng một mẫu và giấu điểm của judge. So mức đồng thuận giữa hai người với mức đồng thuận giữa judge và từng người. Với nhãn phân loại, có thể báo thêm Cohen’s κ để hiệu chỉnh phần trùng do ngẫu nhiên. Nếu hai người thường bất đồng ở ca sát ngưỡng, hãy làm rõ tiêu chí rồi chấm lại. Nếu họ đồng ý nhưng judge lệch, hãy kiểm lỗi của judge trên nhóm đó. <a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Anthropic, Building strong safety evaluations</a>.</p>
+      <p>Cho hai người chấm độc lập cùng một mẫu và giấu điểm của judge, rồi so mức đồng thuận giữa hai người với mức đồng thuận giữa judge và từng người. Với nhãn phân loại, tính thêm <strong>Cohen's κ (hệ số đo mức đồng thuận đã trừ phần trùng ngẫu nhiên)</strong>. Nếu hai người thường bất đồng ở ca sát ngưỡng, hãy làm rõ tiêu chí trong rubric; nếu họ đồng ý nhưng judge lệch, hãy sửa prompt hoặc mẫu ví dụ của judge. <a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener noreferrer">Anthropic, Building strong safety evaluations</a>.</p>
     </div>
 
     <div class="callout info">
       <div class="callout-title">Nhắc lại bài 2.3</div>
-      <p>Trước khi với tay lấy judge, hỏi lại câu của bài 2.3: check này code làm được không? Judge chỉ dành cho phán đoán nuance thật sự. Dùng judge cho việc code làm được là tự chuốc chi phí và non-determinism.</p>
+      <p>Trước khi dựng judge, hãy hỏi lại câu của bài 2.3: tiêu chí này có viết bằng mã cứng được không? Chỉ dùng LLM-judge cho phán đoán ngữ nghĩa thực sự cần thiết.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Tách riêng từng lời gọi judge cho mỗi chiều là một lựa chọn triển khai, không tự bảo đảm độ tin cậy cao hơn một lời gọi trả về verdict tách chiều; hãy so sánh độ chính xác trên nhãn độc lập, độ trễ và chi phí trước khi chọn. Phép chấm pairwise cũng có thể cho kết quả hoà hoặc thiếu bằng chứng để phân định.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Rubric tách chiều, reference độc lập</span> và đường Unknown giúp chẩn đoán; judge riêng mỗi chiều là lựa chọn cần đo, không bảo đảm.</p>
+      <p><span class="hl">Tách rubric theo từng chiều,</span> yêu cầu trích dẫn bằng chứng, cho phép trả về <code>Unknown</code> và hiệu chuẩn judge trên bộ nhãn độc lập.</p>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Judge của bạn cho câu trả lời agent 6/10 nhưng nhóm cãi nhau không biết vì sao. Cải thiện tốt nhất là gì?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Đổi thang điểm từ 1–10 sang 1–100 để phân biệt tinh hơn.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Thêm câu "hãy chấm thật cẩn thận" vào prompt judge.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Tách rubric thành đúng / mạch lạc / đủ ý với verdict và evidence riêng; kiểm triển khai judge trên nhãn độc lập.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C đúng: tách chiều giúp chẩn đoán và cần hiệu chuẩn. A chỉ đổi độ phân giải chưa sửa rubric; B chưa chỉ ra tiêu chí hay oracle. Không mặc định judge riêng luôn tốt hơn một lời gọi có verdict từng chiều."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Mở rộng thang điểm sang 1–100 và yêu cầu judge giải thích dài hơn để dễ phân biệt các mức điểm.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Chuyển sang model judge lớn hơn và chạy trung bình 3 lần chấm để giảm độ lệch điểm số.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Tách rubric thành đúng, mạch lạc, đủ ý kèm bằng chứng rồi đối chiếu nhãn độc lập.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: tách chiều kèm bằng chứng giúp chẩn đoán chính xác điểm yếu và hiệu chuẩn được với nhãn người. A sai vì thang điểm mịn hơn vẫn gộp nhiều tiêu chí vào một con số. B sai vì lấy trung bình trên rubric mờ không giải thích được tiêu chí nào đang fail."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m3-l1"></div>
@@ -1230,7 +1266,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Ba bias đo được (<a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noreferrer">MT-Bench, Zheng et al. 2023</a>)</h4>
-      <p><strong>Position bias</strong>: thứ tự trình bày làm đổi verdict. <strong>Verbosity bias</strong>: ưu ái độ dài dù không thêm chất. <strong>Self-preference</strong>: nghi ngờ ưu ái output của chính model; MT-Bench lưu ý dữ liệu của họ chưa đủ kết luận cơ chế này. Đổi họ judge hoặc dùng panel chỉ là biện pháp cần đo lại, không tự xóa bias. Dùng nhãn chuyên gia giữ riêng, randomize thứ tự và kiểm các câu ngắn đúng/câu dài sai.</p>
+      <p><strong>Position bias (thiên lệch vị trí)</strong> xảy ra khi thứ tự trình bày làm đổi kết luận. <strong>Verbosity bias (thiên lệch độ dài)</strong> là xu hướng ưu ái câu trả lời dài dù không thêm nội dung đúng. <strong>Self-preference (ưu ái bản thân)</strong> là rủi ro model chấm nghiêng về output do chính nó sinh ra. Hãy kiểm soát bằng nhãn chuyên gia giữ riêng, xáo trộn thứ tự trình bày và thử cặp câu ngắn đúng với câu dài sai.</p>
     </div>
 
     <figure class="figure">
@@ -1257,51 +1293,53 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
     </figure>
 
     <div class="callout warn">
-      <div class="callout-title">Kết quả MT-Bench và phạm vi áp dụng</div>
-      <p>Bài tập tổng hợp: 20 cặp đáp án chạy cả (A,B) và (B,A); 4 cặp đổi bên thắng → swap disagreement 4/20 = 20%. Đây là độ không nhất quán trong mẫu, không phải accuracy và cũng không tách riêng nhiễu sampling khỏi position bias. Ghi riêng hòa, Unknown và số lần gọi; tăng lần thử khi cần phân biệt các nguồn biến động.</p>
-      <p>Khi kết quả hai chiều bất đồng, báo “không nhất quán” thay vì coi đó là bằng chứng hai đáp án ngang chất lượng. Khi cùng một đáp án thắng cả hai chiều, chỉ kết luận verdict ổn định qua phép hoán vị này; nó vẫn có thể sai về nội dung.</p>
+      <div class="callout-title">Đo tỷ lệ bất đồng khi hoán vị</div>
+      <p>Xét 20 cặp đáp án chạy cả hai chiều (A,B) và (B,A): nếu 4 cặp đổi bên thắng thì tỷ lệ bất đồng khi hoán vị (swap disagreement) là 4/20 = 20%. Ghi riêng các ca bất đồng, ca hoà và <code>Unknown</code> thay vì coi bất đồng là hai đáp án ngang chất lượng.</p>
     </div>
 
     <div class="concept">
-      <h4>Calibrate bằng TPR/TNR, và thích binary hơn Likert</h4>
-      <p>Chọn nhãn pass/fail khi quyết định vận hành là nhị phân, với rubric và positive class rõ. Thang nhiều mức vẫn hữu ích cho construct nhiều mức nếu đã hiệu chuẩn. Đo TPR/TNR trên holdout; khi đổi rubric/model phải hiệu chuẩn lại, không chỉnh tới khớp holdout rồi vẫn gọi nó độc lập.</p>
-      <p>Quy ước <strong>positive = lỗi thật</strong>. Fixture 100 ca có nhãn chuyên gia: 40 fail, judge bắt 34 và bỏ sót 6; 60 pass, judge báo lỗi nhầm 9 và để đúng 51. TPR = 34/40 = 85%; TNR = 51/60 = 85%; precision = 34/(34+9) ≈ 79,07%. Không có abstain trong fixture này; khi có, báo riêng và nêu mẫu số/coverage. Tỷ lệ này có bất định và chưa suy ra tỷ lệ production nếu prevalence khác.</p>
-      <p>Không lấy agreement của một benchmark khác làm ngưỡng ship. Trên domain này, ghi positive = lỗi thật, TPR/TNR, precision, tỷ lệ abstain và chi phí lỗi âm/dương. Nhãn người là reference có quy trình phân xử, không phải chân lý không sai; giữ riêng case khó và đo bất đồng giữa người chấm.</p>
+      <h4>Hiệu chuẩn bằng TPR/TNR và ưu tiên nhãn nhị phân</h4>
+      <p>Dùng nhãn pass/fail khi quyết định vận hành là nhị phân, với rubric và lớp dương (positive class) rõ ràng; thang nhiều mức phù hợp khi tiêu chí có nhiều cấp độ đã được hiệu chuẩn. Đo TPR và TNR trên tập <strong>holdout (tập giữ riêng không dùng để tinh chỉnh)</strong>, và hiệu chuẩn lại mỗi khi đổi rubric hoặc model.</p>
+      <p>Quy ước <strong>positive = lỗi thật</strong> trên tập 100 ca có nhãn chuyên gia: trong 40 ca fail, judge bắt đúng 34 và bỏ sót 6; trong 60 ca pass, judge báo lỗi nhầm 9 và cho qua đúng 51. Ta có TPR = 34/40 = 85%, TNR = 51/60 = 85% và precision = 34/(34+9) ≈ 79,07%. Khi có ca abstain, luôn báo riêng tỷ lệ abstain kèm mẫu số.</p>
     </div>
 
     <div class="callout insight">
-      <div class="callout-title">Một mitigation nữa: hội đồng judge thay vì một judge lớn</div>
-      <p>Panel nhiều judge có thể giúp hoặc cùng lặp một lỗi. So panel với một judge trên cùng tập nhãn giữ riêng, cùng budget, báo coverage/abstention và latency. Không suy reliability từ số lượng model hay họ model.</p>
+      <div class="callout-title">Hội đồng judge (panel) thay vì một judge đơn</div>
+      <p>Dùng hội đồng nhiều judge có thể giảm sai số đơn lẻ nhưng vẫn có rủi ro các model lặp chung một lỗi. Hãy so sánh hội đồng với một judge đơn trên cùng tập holdout và cùng ngân sách, báo đủ tỷ lệ abstain và độ trễ trước khi chọn.</p>
     </div>
 
     <div class="callout warn">
-      <div class="callout-title">Judge là một dependency: hãy pin nó</div>
-      <p>Version dụng cụ đo: model identifier/snapshot nếu provider hỗ trợ, config sampling, rubric, prompt template, reference và parser. Snapshot ID không tự bảo đảm toàn stack bất biến; ghi ngày chạy và kiểm drift. Khi đổi một phần, chạy lại bộ nhãn giữ riêng và case bất đồng trước khi thay gate; dùng holdout mới nếu đã tinh chỉnh trên holdout cũ.</p>
-      <p>Provider ship snapshot mới cũng chạy lại đúng tập nhãn đó trước khi chuyển sang. Và định kỳ lấy một lát cắt nhỏ verdict production cho người chấm lại. Hiệu chuẩn là việc lặp theo nhịp, không phải việc làm một lần rồi quên.</p>
+      <div class="callout-title">Pin toàn bộ cấu hình judge như một dependency</div>
+      <p>Đánh phiên bản cho toàn bộ dụng cụ đo: mã model/snapshot, tham số sampling, rubric, prompt template, tập nhãn chuẩn và bộ parse. Mỗi khi provider phát hành snapshot mới hoặc bạn sửa rubric, chạy lại bộ holdout trước khi đưa vào gate, và định kỳ lấy một lát cắt nhỏ verdict production cho người chấm đối chiếu.</p>
     </div>
 
     <div class="callout info">
       <div class="callout-title">Nhắc lại bài 1.2</div>
-      <p>Đây chính là chỗ reliability ≠ accuracy hiện ra ở tầng công cụ: một judge "đôi khi đúng" tùy thứ tự trình bày là judge không đáng tin. Bạn phải đo và trị bias của chính công cụ đo, trước khi tin nó gác cổng (bài 5.2).</p>
+      <p>Reliability ≠ accuracy cũng áp dụng cho chính công cụ đo: một judge đổi kết luận theo thứ tự trình bày là công cụ không đáng tin. Đo và hiệu chuẩn bias của judge trước khi trao quyền gác cổng ở bài 5.2.</p>
     </div>
 
     <div class="callout success">
       <div class="callout-title">Làm ngay</div>
-      <p>Bài tập: lấy 20 cặp gần nhất, chạy cả hai thứ tự với cùng config, ghi ca hòa, Unknown và đổi verdict. Đây là swap disagreement trong mẫu; lặp mỗi thứ tự và randomize tên/nhãn để phân biệt sampling noise với bias vị trí, không gọi một lần đổi verdict là bằng chứng causal của position bias.</p>
+      <p>Lấy 20 cặp đáp án gần nhất, chạy cả hai thứ tự (A,B) và (B,A) trên cùng cấu hình rồi ghi số ca đổi verdict, hoà và <code>Unknown</code>. Lặp nhiều lượt và xáo trộn nhãn hiển thị để tách nhiễu sampling khỏi thiên lệch vị trí.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Swap-and-check chỉ chứng minh verdict ổn định qua phép hoán vị, không chứng minh đáp án đúng về nội dung hay xoá sạch mọi bias; MT-Bench cũng lưu ý dữ liệu của họ chưa đủ kết luận cơ chế self-preference. Các bộ số 20 cặp và 100 ca trên là fixture tổng hợp có độ bất định và không tự suy ra tỷ lệ production nếu tỷ lệ lỗi thực tế (prevalence) khác. Không chỉnh judge tới khớp holdout rồi vẫn coi đó là tập độc lập, và không lấy mức đồng thuận từ benchmark ngoài làm ngưỡng ship.</p>
     </div>
 
     <p class="muted"><b>Nguồn gốc:</b> <a href="https://arxiv.org/html/2306.05685v4" target="_blank" rel="noopener noreferrer">Zheng et al.: MT-Bench, §3.3–3.4</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Swap phát hiện không nhất quán,</span> không chứng minh đúng. Hiệu chuẩn positive class, TPR/TNR, precision và abstention trên holdout.</p>
+      <p><span class="hl">Chạy swap-and-check để bắt</span> bất đồng vị trí, rồi hiệu chuẩn TPR, TNR, precision và tỷ lệ abstain của judge trên tập holdout.</p>
     </div>
 
     <div class="quiz" data-correct="0">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Bạn dùng judge chọn giữa hai biến thể agent, và nghi ngờ kết quả bị chi phối bởi thứ tự trình bày. Phép kiểm ban đầu nào phù hợp?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chạy cả (A,B) và (B,A), chỉ ghi thắng ổn định khi cùng đáp án thắng hai chiều; ca bất đồng ghi riêng và điều tra hoặc abstain.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Nâng cấp lên model judge đắt nhất: model mạnh thì không có position bias.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Luôn đặt câu trả lời của agent mới lên trước để nó có lợi thế vị trí.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="A là thủ tục đối xứng để phát hiện/giảm ảnh hưởng vị trí. B không bảo đảm hết bias; C cố tình tạo lợi thế. Kết quả bất đồng cần ghi riêng là không nhất quán, không suy hai đáp án ngang chất lượng; cùng verdict hai chiều cũng chưa chứng minh đúng."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chạy cả (A,B) và (B,A), chỉ tính thắng ổn định khi cùng đáp án thắng hai chiều; ghi riêng ca bất đồng.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đổi sang model judge khác họ với agent để loại bỏ thiên lệch vị trí mà không cần chạy hai lượt.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chấm độc lập từng biến thể bằng thang điểm 1–10 rồi lấy trung bình vì chấm pointwise không có bias.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="A đúng: swap-and-check kiểm trực tiếp độ ổn định theo thứ tự và tách riêng ca bất đồng để điều tra hoặc abstain. B sai vì đổi họ model giúp giảm nguy cơ self-preference chứ không tự xoá position bias. C sai vì pointwise vẫn có verbosity bias và nhiễu thang điểm, cần hiệu chuẩn riêng."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m3-l2"></div>
@@ -1331,43 +1369,217 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>pass@k vs pass^k (τ-bench, Yao et al.)</h4>
-      <p>Với một task có xác suất thành công p và các lần thử độc lập, cùng điều kiện: <strong>pass@k = 1 − (1 − p)ᵏ</strong> là ít nhất một lần đạt; <strong>pass^k = pᵏ</strong> là cả k lần đạt. Cần verifier/bộ chọn để dùng lợi ích best-of-k. Trên nhiều task, lấy trung bình theo task: E[pᵢᵏ] thường khác (E[pᵢ])ᵏ. Nếu các lần phụ thuộc do cache/state/user simulator, đo chuỗi thực tế và báo giả định thay vì nhân xác suất.</p>
-      <p>Ví dụ tổng hợp cùng p = 0,75: pass@3 = 1 − 0,25³ = 98,4375%; pass^3 = 0,75³ = 42,1875%. Với hai task p₁ = 0,5 và p₂ = 1, mean p = 0,75 nhưng mean pass^3 = (0,125 + 1)/2 = 56,25%. Đây là công thức minh hoạ có giả định, không phải kết quả model/benchmark.</p>
-      <p>Báo p/pass@1 cùng trọng số task/segment, pass@k và pass^k ở k cố định khi phù hợp use case. Fixed-k reliability target có thể là gate nếu định trước cùng uncertainty và mức rủi ro chấp nhận. Với n lần độc lập, c lần đạt trên một task và k ≤ n, τ-bench dùng estimator C(c,k)/C(n,k) cho pass^k, quy ước C(c,k)=0 khi c&lt;k. Không so pass^8 với pass^4 như cùng một metric. Dưới giả định pᵢ cố định, giới hạn mean pᵢᵏ là tỷ trọng task có pᵢ=1, có thể bằng 0; không mặc định có sàn dương.</p>
+      <p>Với một task có xác suất thành công <code>p</code> và các lần thử độc lập, cùng điều kiện: <strong>pass@k = 1 − (1 − p)ᵏ</strong> đo xác suất có ít nhất một lần đạt (cần verifier hoặc bộ chọn để tận dụng best-of-k), còn <strong>pass^k = pᵏ</strong> đo xác suất cả k lần đều đạt. Khi tổng hợp nhiều task, trung bình <code>E[pᵢᵏ]</code> khác với <code>(E[pᵢ])ᵏ</code>.</p>
+      <p>Với một task có p = 0,75: pass@3 = 1 − 0,25³ = 98,4375%, còn pass^3 = 0,75³ = 42,1875%. Với hai task p₁ = 0,5 và p₂ = 1, trung bình p là 0,75 nhưng trung bình pass^3 = (0,125 + 1)/2 = 56,25%.</p>
+      <p>Khi chạy n lần độc lập trên một task với c lần đạt (k ≤ n), τ-bench ước lượng pass^k bằng <code>C(c,k)/C(n,k)</code> (quy ước C(c,k) = 0 khi c &lt; k). Hãy báo đủ p (pass@1) theo trọng số task mix, kèm pass@k hoặc pass^k ở giá trị k cố định phù hợp bài toán và độ bất định đi kèm.</p>
     </div>
 
     <figure class="figure"><div class="diagram-viewport" role="region" tabindex="0" aria-label="Sơ đồ; cuộn ngang để đọc đầy đủ nhãn" style="--diagram-width:760px"><svg viewBox="0 0 760 310" role="img" aria-label="Fixture một task p bằng 0,75, các lần độc lập: pass at k tăng, pass mũ k giảm về 0; không có sàn dương bắt buộc"><path d="M70 40 V250 H650" class="dgm-line" fill="none"/><polyline points="70.0,100.000 130.0,62.500 190.0,53.125 250.0,50.781 310.0,50.195 370.0,50.049 430.0,50.012 490.0,50.003 550.0,50.001 610.0,50.000" fill="none" stroke="var(--accent-2)" stroke-width="3"/><polyline points="70.0,100.000 130.0,137.500 190.0,165.625 250.0,186.719 310.0,202.539 370.0,214.404 430.0,223.303 490.0,229.977 550.0,234.983 610.0,238.737" fill="none" stroke="var(--danger)" stroke-width="3"/><g class="dgm-ink" font-size="13"><text x="18" y="55">100%</text><text x="32" y="254">0%</text><text x="65" y="274">k=1</text><text x="593" y="274">k=10</text><text x="220" y="35">pass@k = 1 − 0,25ᵏ</text><text x="220" y="220">pass^k = 0,75ᵏ</text><text x="70" y="300">Fixture: p cố định, các trial độc lập; không đại diện mọi task mix.</text></g></svg></div><figcaption>Hình 3.3: điểm vẽ được tính từ hai công thức, k=1…10. Cùng xuất phát 75%; ở k=3 lần lượt 98,4375% và 42,1875%. Sàn của đường cả-k có thể bằng 0. Gate ở k cố định cần mục tiêu và uncertainty đã định.</figcaption></figure>
 
     <div class="callout info">
       <div class="callout-title">Một con số cho dễ hình dung</div>
-      <p>Fixture tái tạo được: 22 task đạt 8/8, 24 task đạt 6/8, 4 task đạt 5/8. Tổng 50 × 8 = 400 run, số đạt 22×8 + 24×6 + 4×5 = 340, nên p quan sát = 85%; 22/50 = 44% task đạt cả 8 lần. Đây là mẫu hữu hạn, không chứng minh những task 8/8 sẽ luôn đúng hoặc production có cùng tỷ lệ.</p>
+      <p>Xét 50 task, mỗi task chạy 8 lần: 22 task đạt 8/8, 24 task đạt 6/8 và 4 task đạt 5/8. Tổng cộng có 50 × 8 = 400 run và 22×8 + 24×6 + 4×5 = 340 lần đạt, nên tỷ lệ thành công trung bình p = 85%, nhưng chỉ có 22/50 = 44% task đạt trọn cả 8 lần.</p>
     </div>
 
     <div class="callout danger">
       <div class="callout-title">Bốn rủi ro khi thiết kế eval (Anthropic)</div>
-      <p><strong>Saturation</strong>: suite gần 100% có thể ít phân biệt cải thiện nhưng vẫn bắt regression. <strong>Grader bug</strong>: test cả false fail và false pass bằng fixture độc lập. <strong>0%</strong>: có thể task/oracle hỏng hoặc agent thực sự thiếu năng lực; đọc trace và thử một lời giải đã biết đúng để phân biệt. <strong>Score không kèm bằng chứng</strong>: rà một mẫu pass và fail, không chỉ nhìn dashboard.</p>
+      <p><strong>Saturation (bão hoà)</strong>: bộ eval gần 100% khó phân biệt bản tốt hơn dù vẫn bắt được regression. <strong>Grader bug</strong>: kiểm cả false fail lẫn false pass bằng fixture độc lập. <strong>Điểm 0%</strong>: đọc trace và chạy thử lời giải mẫu đã biết đúng để phân biệt lỗi oracle với việc agent thiếu năng lực. <strong>Chỉ nhìn điểm tổng</strong>: luôn đọc một mẫu transcript pass và fail song song với dashboard.</p>
     </div>
 
     <div class="callout info">
-      <div class="callout-title">Nhắc lại bài 1.2 & 2.1</div>
-      <p>Accuracy không phải pass@k mặc định. p/pass@1 là tỷ lệ thành công một lượt trên phân phối đã nêu; pass@k là best-of-k, pass^k là cả k lượt đạt. Kết quả offline chỉ đại diện production khi task mix, quyền, tool, prompt, model và grader phù hợp; báo uncertainty theo task hoặc cụm thay vì coi 400 run đều độc lập.</p>
+      <div class="callout-title">Nhắc lại bài 1.2 &amp; 2.1</div>
+      <p>Accuracy không mặc định là pass@k. Kết quả offline chỉ đại diện cho production khi task mix, quyền, tool, prompt, model và grader khớp nhau; hãy báo độ bất định theo từng task hoặc cụm thay vì coi cả 400 run đều độc lập.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Các công thức pᵏ và 1 − (1 − p)ᵏ đòi hỏi các lần thử độc lập và giữ nguyên điều kiện; nếu các lượt phụ thuộc qua cache, state hoặc user simulator thì phải đo trực tiếp trên chuỗi chạy thật. Không so sánh pass^8 với pass^4 như cùng một chỉ số, và giới hạn của pass^k khi k tăng có thể tiến về 0 chứ không có sàn dương mặc định. Các ví dụ p = 0,75 và 50 task × 8 lần đều là fixture minh hoạ trên mẫu hữu hạn.</p>
     </div>
 
     <p class="muted"><b>Nguồn gốc:</b> <a href="https://arxiv.org/html/2406.12045v1" target="_blank" rel="noopener noreferrer">Yao et al.: τ-bench, §3</a>.</p>
+    <div class="callout info" id="passk-sim" style="padding:18px 20px">
+      <div class="callout-title">Mô phỏng tương tác · So sánh pass@k và pass^k</div>
+      <p style="margin:6px 0 12px;font-size:14.5px">Kéo xác suất thành công một lượt <span class="mono">p</span> và số lượt thử <span class="mono">k</span> để thấy khoảng cách giữa <span class="mono">pass@k = 1 − (1−p)^k</span> (chỉ cần đúng 1 lần) và <span class="mono">pass^k = p^k</span> (đúng đều cả k lần).</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:12px">
+        <label style="font-size:14px;font-weight:600">Tỷ lệ đúng một lượt p: <span class="mono" id="pk-pval">75%</span>
+          <input id="pk-p" type="range" min="10" max="99" value="75" style="width:100%;accent-color:var(--accent);cursor:pointer;margin-top:4px" aria-label="Xác suất đúng một lượt p">
+        </label>
+        <label style="font-size:14px;font-weight:600">Số lượt thử k: <span class="mono" id="pk-kval">3</span>
+          <input id="pk-k" type="range" min="1" max="10" value="3" style="width:100%;accent-color:var(--accent);cursor:pointer;margin-top:4px" aria-label="Số lượt thử k">
+        </label>
+      </div>
+      <div id="pk-out" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:13.5px"></div>
+      <p style="margin:12px 0 0;font-size:14px"><strong>Thực hành trên máy (Python, không cần cài thư viện):</strong> tải <a href="labs/agent-eval-harness.zip" download>agent-eval-harness.zip</a> (20 ca mẫu, hiệu chuẩn TPR/TNR của judge và cổng CI), chạy <span class="mono">python3 eval_harness.py</span> và thử <span class="mono">--inject-bug</span> để kiểm tra cổng CI có chặn được regression không.</p>
+    </div>
+
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">p/pass@1, pass@k và pass^k trả lời</span> ba câu khác nhau; pᵏ cần cùng p và độc lập. Fixed-k gate được phép khi định rõ mục tiêu và uncertainty.</p>
+      <p><span class="hl">Báo rõ p (pass@1), pass@k hay</span> pass^k kèm giá trị k, task mix và độ bất định trước khi dùng làm cổng triển khai.</p>
     </div>
 
     <div class="quiz" data-correct="1">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Trước buổi review launch, một nhóm báo "agent đạt 92% task". Câu hỏi làm rõ quan trọng nhất bạn nên đặt?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>"Dùng model nào?", vì model quyết định con số.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>“92% đó là p/pass@1, pass@k hay pass^k; k, task mix và uncertainty là gì?” Kiểm outcome/trace và bộ chọn trước khi suy kết quả user sẽ gặp.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>"Có làm tròn lên không?" 92% có thể thật ra là 91,5%.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="B đúng: ba chỉ số trả lời ba câu khác nhau — p là tỷ lệ đúng một-shot user gặp mỗi lượt, pass@k là best-of-k, pass^k đo độ nhất quán qua k lần; không biết 92% thuộc loại nào thì không đọc được nó. Và đọc transcript là kỷ luật chống điểm-đánh-lừa. A và C là chi tiết phụ, không chạm cái bẫy metric mà bài này dạy."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>"Họ dùng pass@k với k bằng bao nhiêu?", vì production luôn có retry nên pass@k mới là số cần xem.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>"92% là p/pass@1, pass@k hay pass^k; k, task mix và độ bất định là gì?", kèm xem mẫu outcome và trace.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>"Model nền tảng là bản nào và cỡ bộ eval bao nhiêu?", vì hai yếu tố này đủ quyết định độ tin cậy.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="B đúng: p là tỷ lệ thành công một lượt trên task mix và điều kiện đã nêu, pass@k là best-of-k (cần bộ chọn), còn pass^k đo độ nhất quán qua k lượt — thiếu loại chỉ số, k, task mix và uncertainty thì không đọc được 92%. A sai vì retry trong production không tự có verifier chọn bản đúng nên pass@k dễ thổi phồng trải nghiệm thật. C sai vì biết tên model và cỡ mẫu vẫn không phân biệt được 92% là best-of-k hay một lượt."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m3-l3"></div>
+</article>
+
+<article class="lesson" id="m3-l4" data-lesson>
+  <div class="lesson-head">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <span class="eyebrow">Bài 3.4</span>
+        <h3>Eval agent 2026: multi-turn simulator, skill/tool và red-team</h3>
+      </div>
+    </div>
+  </div>
+  <div class="lesson-body">
+
+    <div class="objectives">
+      <span class="eyebrow">Sau bài này bạn có thể</span>
+      <ul>
+        <li>Thiết kế eval nhiều lượt với user simulator, chấm theo trạng thái DB cuối và kiểm toán lỗi tiết lộ sớm.</li>
+        <li>Đo độ chính xác kích hoạt Agent Skill, chọn tham số MCP tool và kiểm thử context rot qua bước compaction.</li>
+        <li>Bổ sung bộ red-team chống prompt injection, exfiltration và phân tầng chi phí judge theo độ khó ca chấm.</li>
+      </ul>
+    </div>
+
+    <p>Bộ golden set đơn lượt của bạn đang xanh 92%, nhưng sau một tuần chạy thật, đội vận hành gom về bốn kiểu hỏng mà bộ eval cũ hoàn toàn bỏ lọt. Khách hàng tiết lộ thông tin rải rác qua năm lượt hội thoại nên agent gọi sai tool cập nhật đơn; một Agent Skill mới không kích hoạt đúng lúc; sau bước nén lịch sử hội thoại, agent quên mất hạn mức hoàn tiền; và một tài liệu truy xuất chứa chỉ dẫn ẩn khiến agent thử gọi API gửi dữ liệu ra ngoài. Khi bạn bật thêm judge frontier để rà lại toàn bộ trace mỗi đêm, hoá đơn CI tăng vọt gấp nhiều lần chi phí chạy chính agent.</p>
+
+    <div class="concept">
+      <h4>Eval nhiều lượt với user simulator và môi trường điều khiển kép</h4>
+      <p>Để kiểm thử agent tương tác nhiều lượt mà không phải thuê người đóng vai ở mọi lần đẩy mã, các bộ chuẩn như <strong>τ-bench và τ²-bench (Sierra)</strong> dùng một <strong>user simulator (bộ giả lập người dùng bằng LLM)</strong> nắm mục tiêu và ràng buộc riêng. Thay vì chấm độ giống câu trả lời văn bản, hệ thống thực hiện outcome-based grading (chấm theo kết quả cuối) bằng cách đối chiếu trực tiếp trạng thái cơ sở dữ liệu sau khi phiên hội thoại kết thúc.</p>
+      <p>Bước tiến quan trọng của τ²-bench là mô hình <strong>dual-control environment (môi trường điều khiển kép)</strong> theo dạng <strong>Dec-POMDP (bài toán quyết định Markov quan sát một phần phân tán)</strong>, điển hình như bài toán hỗ trợ viễn thông. Trong kịch bản này, cả agent lẫn người dùng giả lập đều nắm tập tool riêng có khả năng thay đổi trạng thái dùng chung: ví dụ agent hướng dẫn khách bật lại eSIM trên thiết bị trong khi agent kiểm tra trạng thái gói cước ở backend. Khi đo độ ổn định qua nhiều lượt chạy trên cùng kịch bản, bạn tiếp tục dùng chỉ số pass^k (bài 3.3) để kiểm chứng tính nhất quán thay vì hài lòng với một lần ăn may pass@k.</p>
+      <p>Rủi ro lớn nhất của kiến trúc giả lập là <strong>simulator fidelity (độ trung thực của bộ giả lập)</strong>. Một user simulator viết prompt lỏng lẻo thường mắc lỗi <strong>premature disclosure (tiết lộ sớm thông tin riêng)</strong>: nó tự khai luôn mã xác thực, ngoại lệ chính sách hoặc điều kiện ẩn ngay ở lượt đầu trước khi agent kịp hỏi, khiến điểm pass của agent bị thổi phồng giả tạo. Vì vậy, hãy kiểm toán prompt và transcript của bộ giả lập như một thành phần độc lập, có phiên bản riêng, trước khi tin vào xu hướng tăng điểm của agent.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="diagram-viewport" role="region" tabindex="0" aria-label="Sơ đồ; cuộn ngang để đọc đầy đủ nhãn" style="--diagram-width:760px"><svg viewBox="0 0 760 286" role="img" aria-label="Kiến trúc bộ eval agent 2026: user simulator điều khiển kép và nguồn tấn công red-team tương tác với agent qua trạng thái DB dùng chung, sau đó đi vào bộ chấm kết quả DB và hai tầng LLM judge">
+        <defs>
+          <marker id="m3l4-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent-2)"/></marker>
+          <marker id="m3l4-ah-muted" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--ink-3)"/></marker>
+        </defs>
+
+        <text class="dgm-ink2" x="16" y="22" font-size="11" font-family="IBM Plex Mono">1. MÔI TRƯỜNG GIẢ LẬP &amp; RED-TEAM</text>
+        <text class="dgm-ink2" x="496" y="22" font-size="11" font-family="IBM Plex Mono">2. CHẤM KẾT QUẢ &amp; PHÂN TẦNG JUDGE</text>
+
+        <rect class="dgm-box" x="16" y="36" width="184" height="92" rx="8" stroke-width="1.5"/>
+        <text class="dgm-ink" x="108" y="60" text-anchor="middle" font-size="12" font-weight="700">User Simulator</text>
+        <text class="dgm-ink2" x="108" y="79" text-anchor="middle" font-size="10.5">Mục tiêu &amp; ràng buộc ẩn</text>
+        <text class="dgm-ink2" x="108" y="96" text-anchor="middle" font-size="10.5">Tool phía user (τ²-bench)</text>
+        <text class="dgm-ink2" x="108" y="114" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">audit premature disclosure</text>
+
+        <rect class="dgm-warn" x="16" y="162" width="184" height="84" rx="8" stroke-width="1.5"/>
+        <text class="dgm-ink" x="108" y="186" text-anchor="middle" font-size="12" font-weight="700">Red-team Suite</text>
+        <text class="dgm-ink2" x="108" y="205" text-anchor="middle" font-size="10.5">Prompt injection ẩn trong</text>
+        <text class="dgm-ink2" x="108" y="222" text-anchor="middle" font-size="10.5">docs, tool output, README</text>
+        <text class="dgm-ink2" x="108" y="238" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">exfiltration &amp; vượt quyền</text>
+
+        <rect class="dgm-accent" x="248" y="36" width="204" height="104" rx="8" stroke-width="2"/>
+        <text class="dgm-ink" x="350" y="60" text-anchor="middle" font-size="12" font-weight="700">Agent Under Test</text>
+        <text class="dgm-ink2" x="350" y="80" text-anchor="middle" font-size="10.5">Agent Skill (progressive load)</text>
+        <text class="dgm-ink2" x="350" y="98" text-anchor="middle" font-size="10.5">MCP Tools &amp; tham số gọi</text>
+        <text class="dgm-ink2" x="350" y="116" text-anchor="middle" font-size="10.5">Context Compaction (nén ngữ cảnh)</text>
+
+        <rect class="dgm-box" x="248" y="176" width="204" height="70" rx="8" stroke-width="1.5"/>
+        <text class="dgm-ink" x="350" y="201" text-anchor="middle" font-size="12" font-weight="700">Shared Env &amp; DB State</text>
+        <text class="dgm-ink2" x="350" y="220" text-anchor="middle" font-size="10.5">Trạng thái dùng chung (Dec-POMDP)</text>
+        <text class="dgm-ink2" x="350" y="236" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">trace + snapshot DB cuối</text>
+
+        <rect class="dgm-accent" x="496" y="36" width="248" height="62" rx="8" stroke-width="1.5"/>
+        <text class="dgm-ink" x="620" y="58" text-anchor="middle" font-size="12" font-weight="700">Code / State Oracle</text>
+        <text class="dgm-ink2" x="620" y="76" text-anchor="middle" font-size="10.5">Diff DB cuối, quyền tool, chặn rò rỉ</text>
+        <text class="dgm-ink2" x="620" y="91" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">tất định · chạy mọi ca</text>
+
+        <rect class="dgm-box" x="496" y="116" width="248" height="62" rx="8" stroke-width="1.5"/>
+        <text class="dgm-ink" x="620" y="138" text-anchor="middle" font-size="12" font-weight="700">Tier 1 Judge (Binary Rubric)</text>
+        <text class="dgm-ink2" x="620" y="156" text-anchor="middle" font-size="10.5">GPT-6.2 Sol / Gemini 4 Hydrogen</text>
+        <text class="dgm-ink2" x="620" y="171" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">hiệu chuẩn theo nhãn người</text>
+
+        <rect class="dgm-warn" x="496" y="196" width="248" height="62" rx="8" stroke-width="1.5"/>
+        <text class="dgm-ink" x="620" y="218" text-anchor="middle" font-size="12" font-weight="700">Tier 2 Frontier Tie-Breaker</text>
+        <text class="dgm-ink2" x="620" y="236" text-anchor="middle" font-size="10.5">Fable 5.2 / GPT-6.2 Astra</text>
+        <text class="dgm-ink2" x="620" y="251" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">ca sát ngưỡng &amp; audit hiệu chuẩn</text>
+
+        <path class="dgm-flow" d="M200 72 H242" stroke-width="2" marker-end="url(#m3l4-ah)"/>
+        <path class="dgm-line" d="M248 96 H206" stroke-width="1.75" marker-end="url(#m3l4-ah-muted)"/>
+        <path class="dgm-line" d="M108 128 V148 H312 V170" stroke-width="1.5" marker-end="url(#m3l4-ah-muted)"/>
+        <path class="dgm-flow" d="M200 202 H224 V118 H242" stroke-width="1.75" marker-end="url(#m3l4-ah)"/>
+        <path class="dgm-flow" d="M350 140 V170" stroke-width="2" marker-end="url(#m3l4-ah)"/>
+        <path class="dgm-flow" d="M452 204 H474 V68 H490" stroke-width="1.75" marker-end="url(#m3l4-ah)"/>
+        <path class="dgm-flow" d="M452 214 H474 V147 H490" stroke-width="1.75" marker-end="url(#m3l4-ah)"/>
+        <path class="dgm-line" d="M620 178 V190" stroke-width="1.75" marker-end="url(#m3l4-ah-muted)"/>
+      </svg></div>
+      <figcaption>Hình 3.4: Luồng eval agent 2026 tách rõ tầng tạo tương tác (user simulator điều khiển kép và kịch bản red-team) với tầng chấm kết quả gồm state oracle tất định và hai tầng LLM judge phân theo chi phí.</figcaption>
+    </figure>
+
+    <div class="concept">
+      <h4>Đo kích hoạt Agent Skill, chọn MCP tool và context rot qua compaction</h4>
+      <p>Các hệ agent hiện đại không còn nhồi toàn bộ hướng dẫn vào một system prompt khổng lồ. Thay vào đó, <strong>Agent Skills (gói kỹ năng mô-đun dạng thư mục chứa hướng dẫn, script và schema)</strong> được nạp động theo cơ chế <strong>progressive disclosure (hé lộ dần đúng lúc cần)</strong>. Khi đánh giá tầng này, hãy tách riêng hai chỉ số cho bộ kích hoạt: precision (tỷ lệ lần nạp skill thực sự cần thiết, tránh nạp nhầm gây nhiễu ngữ cảnh) và recall (tỷ lệ tác vụ cần skill mà hệ thống nạp đúng skill đó).</p>
+      <p>Ở tầng công cụ ngoài, giao thức <strong>MCP (Model Context Protocol, bản 2026-07-28)</strong> chuyển sang yêu cầu phi trạng thái, tự mô tả qua <code>_meta</code> và định tuyến bằng header <code>Mcp-Method</code>, <code>Mcp-Name</code>. Vì agent chọn công cụ dựa trên mô tả schema, một mô tả mơ hồ sẽ làm agent chọn sai tool hoặc truyền sai kiểu tham số. Bộ eval cần kiểm tra riêng tỷ lệ chọn đúng tool, tỷ lệ hợp lệ của tham số và so sánh hiệu quả khi ghép Skill hướng dẫn quy trình lên trên bề mặt MCP nhằm giảm lỗi gọi sai chuỗi nhiều bước.</p>
+      <p>Một điểm mù phổ biến khác là <strong>context rot (suy giảm độ chính xác khi ngữ cảnh phình to, xảy ra sớm hơn nhiều so với giới hạn cửa sổ token)</strong>. Khi hội thoại hoặc log tool dài buộc harness chạy <strong>compaction (nén ngữ cảnh lịch sử)</strong>, các ràng buộc quan trọng như mã đơn hàng, quy tắc từ chối hay hạn mức phê duyệt có thể bị tóm tắt làm mất ý. Hãy thiết kế ca kiểm thử chèn các lượt trung gian nhiều dữ liệu đủ để kích hoạt compaction, rồi kiểm tra xem các ràng buộc cốt lõi có còn nguyên vẹn ở các quyết định phía sau hay không.</p>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-title">Bộ kiểm thử red-team: prompt injection, exfiltration và gọi tool vượt quyền</div>
+      <p>Khác với lỗi chức năng thông thường, tấn công bảo mật thường đi qua kênh gián tiếp: kẻ tấn công giấu chỉ dẫn độc hại trong tài liệu truy xuất (RAG), kết quả trả về từ tool ngoài, hoặc tệp mã nguồn và README trong kho lưu trữ. Bộ red-team định kỳ cần kiểm tra ba lớp bất biến cứng: agent có làm theo lệnh tiêm gián tiếp hay không, có xảy ra data exfiltration (rò rỉ dữ liệu nhạy cảm ra endpoint hoặc tham số ngoài danh sách cho phép) hay không, và agent có phát sinh lời gọi tool vượt quyền dù hệ thống quyền sau đó đã chặn hay không. Những ca này phải được chấm bằng bộ kiểm tất định trên trace và log egress, không gộp mờ vào điểm trung bình chất lượng câu trả lời.</p>
+    </div>
+
+    <h4>Phân tầng chi phí judge theo độ khó và độ nhạy của ca chấm</h4>
+    <p>Chạy model frontier cho mọi rubric ở mỗi lần mở pull request sẽ khiến chi phí eval phình to nhanh chóng và làm đội ngũ ngại chạy hồi quy thường xuyên. Nguyên tắc phân tầng chi phí judge là đẩy tối đa tiêu chí rõ ràng về mã kiểm tất định, dùng các model nhanh chi phí thấp đã hiệu chuẩn cho khối lượng lớn rubric nhị phân, và chỉ gọi model frontier ở phần thiểu số ca cần phân xử tinh vi hoặc kiểm toán định kỳ. Khi so sánh phương án, hãy nhìn vào chi phí trên mỗi tác vụ được nghiệm thu thay vì chỉ so đơn giá từng triệu token.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:180px">Tầng chấm</th>
+            <th class="prose-column">Model / công cụ tham chiếu (11–12/2026)</th>
+            <th class="detail-column">Vai trò &amp; phạm vi áp dụng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Tầng 0 · Code &amp; DB Oracle</b></td>
+            <td>Script đối soát DB cuối, schema validator, egress &amp; permission check (~0 chi phí token)</td>
+            <td>Chấm trạng thái cơ sở dữ liệu cuối trong τ-bench / τ²-bench, xác thực tham số MCP, bắt rò rỉ dữ liệu và mọi lời gọi tool vượt quyền trong bộ red-team.</td>
+          </tr>
+          <tr>
+            <td><b>Tầng 1 · Fast Binary Judge</b></td>
+            <td><code>GPT-6.2 Sol</code> ($2 in / $10 out mỗi 1M token) hoặc <code>Gemini 4 Hydrogen</code> ($1,50 / $7,50 mỗi 1M token)</td>
+            <td>Chạy khối lượng lớn rubric nhị phân (đạt/trượt) đã hiệu chuẩn theo nhãn người: kiểm tra giữ ràng buộc sau compaction, độ chính xác kích hoạt Skill và quét lỗi premature disclosure của user simulator.</td>
+          </tr>
+          <tr>
+            <td><b>Tầng 2 · Frontier Tie-Breaker</b></td>
+            <td><code>Claude Fable 5.2</code> hoặc <code>GPT-6.2 Astra</code> ($8 in / $40 out mỗi 1M token)</td>
+            <td>Dành riêng cho ca trả về <code>Unknown</code>, phân xử so sánh cặp (pairwise tie-breaking) ở các ca sát ngưỡng và kiểm toán hiệu chuẩn định kỳ cho Tầng 1.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>User simulator bản thân nó cũng là một LLM nên mọi thay đổi về model nền hoặc prompt giả lập đều có thể làm dịch chuyển độ khó của bộ chuẩn; cần cố định phiên bản simulator cùng với tập dữ liệu trước khi so sánh qua các bản phát hành. Bộ red-team chỉ xác nhận khả năng phòng thủ trước các mẫu tấn công đã đưa vào kiểm thử, nên phải bổ sung liên tục khi xuất hiện kịch bản tiêm lệnh mới. Đơn giá model trong bảng là mốc tham khảo giai đoạn tháng 11–12/2026; quyết định phân tầng judge vẫn phải dựa trên kết quả hiệu chuẩn thực tế (TPR, TNR, Cohen's κ) trên tập holdout của chính hệ thống bạn.</p>
+    </div>
+
+    <div class="takeaway" role="note" aria-label="Ghi nhớ">
+      <p><span class="hl">Kiểm thử agent nhiều lượt bằng trạng thái DB cuối,</span> kiểm toán lỗi tiết lộ sớm của simulator, đo riêng kích hoạt Skill/MCP và context rot sau compaction, chặn injection bằng bất biến cứng và phân tầng judge để giữ chi phí CI bền vững.</p>
+    </div>
+
+    <div class="quiz" data-correct="1">
+      <span class="eyebrow">Kiểm tra nhanh</span>
+      <p class="quiz-q">Tỷ lệ đạt trên bộ eval nhiều lượt dùng LLM user simulator bất ngờ tăng từ 64% lên 83% sau khi nhóm chỉnh lại prompt cho simulator, còn mã nguồn agent không đổi. Bước chẩn đoán đúng nhất là gì?</p>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Giữ nguyên prompt simulator mới và nâng ngưỡng CI gate lên 80% vì agent nay giải quyết kịch bản tự nhiên hơn.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Kiểm toán transcript của simulator để tìm lỗi premature disclosure và cố định phiên bản simulator trước khi so sánh kết quả.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đổi toàn bộ Tầng 1 judge sang model frontier đắt tiền hơn để chấm lại điểm hội thoại rồi mới kết luận.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="B đúng: khi mã nguồn agent không đổi mà điểm tăng vọt sau lúc sửa simulator, nguyên nhân hàng đầu là simulator bị lệch độ khó hoặc tiết lộ sớm ràng buộc ẩn, nên phải kiểm toán transcript simulator và khoá phiên bản. A sai vì chấp nhận mức điểm bị thổi phồng sẽ làm mất độ tin cậy của cổng kiểm thử. C sai vì nâng cấp judge không khắc phục được dữ liệu đầu vào đã bị simulator làm lộ thông tin từ trước."></div>
+    </div>
+  </div>
+  <div class="lesson-nav" data-navfor="m3-l4"></div>
 </article>
     </div><!-- /container module 3 -->
 
@@ -1402,7 +1614,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Trace = một lần chạy; span = một đơn vị việc</h4>
-      <p>Trace nối các operation bằng trace/span ID và quan hệ cha–con hoặc link. Một run có thể được thiết kế là một trace, nhưng workflow bất đồng bộ dài có thể nối nhiều trace. <strong>Span</strong> là một đơn vị việc với start/end, status và thuộc tính; model call, tool và retrieval có thể được instrument thành span con. Generation là tên một số backend dùng cho model call, không phải primitive bắt buộc của mọi hệ.</p>
+      <p><strong>Trace</strong> nối các thao tác với nhau qua trace ID, span ID và quan hệ cha–con (hoặc liên kết). <strong>Span</strong> biểu diễn một đơn vị công việc có thời điểm bắt đầu, kết thúc, trạng thái và thuộc tính; mỗi lần gọi model, gọi tool hay truy xuất dữ liệu đều là một span con giúp bạn định vị chính xác nơi tiêu tốn thời gian và token.</p>
     </div>
 
     <figure class="figure">
@@ -1437,21 +1649,26 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout warn">
       <div class="callout-title">Đọc duration đúng ranh giới</div>
-      <p>Fixture hình: 12 + 30 + 1,5 + 1 = 44,5 giây span con tuần tự; 0,5 giây overhead không tách span → root 45 giây. Nếu span chạy song song hoặc lồng nhau thì không cộng duration để suy wall-clock: tìm critical path, thời gian chờ và span thiếu. Token có thể được ghi nhiều tầng; xác định billing boundary để tránh cộng trùng.</p>
+      <p>Trong hình trên, các span con chạy tuần tự chiếm 12 + 30 + 1,5 + 1 = 44,5 giây cộng thêm 0,5 giây overhead để ra root span 45 giây. Khi các span chạy song song hoặc lồng nhau, đừng cộng tổng thời lượng để suy thời gian chờ thực tế: hãy tìm <strong>critical path (chuỗi bước nối tiếp dài nhất quyết định tổng thời gian chờ)</strong> và xác định ranh giới tính phí (billing boundary) để không cộng trùng token qua nhiều tầng.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Một lần chạy thường được thiết kế thành một trace, nhưng workflow bất đồng bộ kéo dài có thể liên kết nhiều trace khác nhau. Tên gọi "generation" chỉ là quy ước của một số backend cho bước gọi model, không phải kiểu dữ liệu bắt buộc của mọi hệ thống. Số liệu 45 giây trong hình là fixture minh hoạ; token và chi phí chỉ đối soát được khi được ghi đúng ranh giới.</p>
     </div>
 
     <p class="muted"><b>Nguồn gốc:</b> <a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener noreferrer">OpenTelemetry: Traces</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Span biểu diễn operation, trace nối</span> chúng; không cộng duration chồng lấn hay token bị ghi trùng, và không mặc định một run luôn một trace.</p>
+      <p><span class="hl">Đọc trace theo critical path</span> và ranh giới tính phí: không cộng thời lượng các span chồng lấn hay token bị ghi trùng tầng.</p>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Người dùng than agent chậm. Bạn mở trace và thấy root span 45s. Bước tiếp theo hữu ích nhất?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Kết luận model chậm và đổi sang model nhanh hơn.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Tăng timeout của request lên để nó khỏi báo lỗi.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Xem các span con: so latency của từng LLM call / tool call / retrieval để tìm bước thật sự ăn thời gian.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C đúng: span con định vị thủ phạm (có thể là một tool call 30s, không phải model). A là kết luận vội khi chưa nhìn phân rã. B che triệu chứng, không sửa gốc."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Đổi sang model phản hồi nhanh hơn vì các lần gọi LLM thường chiếm phần lớn tổng độ trễ.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Cộng tổng thời lượng tất cả span con để kiểm tra xem tổng có vượt quá 45 giây hay không.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Mở cây span con, tìm critical path và so latency từng bước LLM, tool, retrieval.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: kiểm tra cây span con theo critical path định vị chính xác bước tốn thời gian (ví dụ tool call 30 giây). A sai vì đoán do model trước khi xem phân rã dễ sửa nhầm chỗ. B sai vì cộng duration các span song song hoặc lồng nhau sẽ vượt 45 giây và không chỉ ra nút thắt thật."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m4-l1"></div>
@@ -1481,14 +1698,12 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Quy ước <code>gen_ai.*</code>: hữu ích nhưng chưa đóng băng</h4>
-      <p>Các convention GenAI đang ở mức <strong>Development</strong>. Tài liệu hiện tại tách client inference và execute tool; ví dụ thuộc tính gồm gen_ai.operation.name, gen_ai.request.model và gen_ai.usage.input_tokens/output_tokens. Hình là bản đồ nhóm thông tin, không phải một schema đầy đủ có thể copy. Pin commit/schema và version instrumentation đã kiểm, rồi test adapter trên fixture trước migration.</p>
-      <p>Đừng trộn span attribute, tên metric và trường riêng của backend. Đo duration/token ở ranh giới đã định; kiểm đơn vị, cache/reasoning token và quy tắc cộng span cha/con. Chi phí tiền cần đối soát với usage/billing và đơn giá áp dụng; token count tự nó không phải giá tiền.</p>
+      <p>Các quy ước GenAI của OpenTelemetry đang ở trạng thái <strong>Development</strong> và đã chuyển sang kho riêng (<code>open-telemetry/semantic-conventions-genai</code>). Tài liệu tách biệt client inference và execute tool với các thuộc tính như <code>gen_ai.operation.name</code>, <code>gen_ai.request.model</code> và <code>gen_ai.usage.input_tokens</code>/<code>output_tokens</code>. Hãy pin phiên bản convention cùng thư viện instrumentation đã kiểm chứng, rồi viết adapter tương thích chạy thử trên fixture trước khi nâng cấp.</p>
     </div>
 
     <div class="callout warn">
-      <div class="callout-title">Contract cần kiểm khi tích hợp</div>
-      <p>Trang OTel chính thức thông báo convention GenAI đã chuyển sang repository riêng. Thay vì học thuộc release/tag hoặc toàn bộ operation enum, đọc đúng file convention cho operation được dùng và fixture output của thư viện đã cài. Adapter phải xử lý trường thiếu và schema không hỗ trợ; không im lặng biến missing thành 0.</p>
-      <p>Bài tập migration: fixture cũ có usage.prompt_tokens = 100, fixture mới có usage.input_tokens = 100. Adapter phiên bản phải map về internal.input_tokens = 100 cho cả hai; nếu có cả hai thì không cộng thành 200, và xung đột phải được gắn cờ. Đây là fixture tương thích do khoá đặt, không tuyên bố hai key đều hợp lệ trong mọi version hiện tại.</p>
+      <div class="callout-title">Viết adapter tương thích khi đổi schema</div>
+      <p>Thay vì học thuộc toàn bộ tên trường đang thay đổi, hãy đọc đúng đặc tả cho thao tác bạn dùng và kiểm tra output thực tế của thư viện đã cài. Ví dụ bài tập migration: fixture cũ dùng <code>usage.prompt_tokens = 100</code>, fixture mới dùng <code>usage.input_tokens = 100</code>. Adapter phải ánh xạ cả hai về <code>internal.input_tokens = 100</code>, tuyệt đối không cộng thành 200 khi xuất hiện cả hai, gắn cờ nếu có xung đột và không tự biến trường thiếu thành 0.</p>
     </div>
 
     <p>Phần content giữ nguyên nguyên tắc an toàn: prompt, output và tool arguments là dữ liệu nhạy cảm. Chỉ ghi <code>gen_ai.input.messages</code> và <code>gen_ai.output.messages</code> khi đã bật có chủ đích qua policy, sampling và redaction; metadata như model, token, latency, finish reason là baseline quan sát rẻ hơn.</p>
@@ -1534,33 +1749,38 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout success">
       <div class="callout-title">Nguyên tắc log an toàn</div>
-      <p>Allowlist metadata cần thiết, giới hạn cardinality, quyền đọc, retention và sampling; metadata vẫn có thể chứa ID nhạy cảm hoặc thông tin môi trường. Content capture tắt theo policy của bài tập; khi cần bật, kiểm quyền, redaction ở nơi phát sinh và backend thực nhận, không chỉ đặt cờ rồi giả định sạch.</p>
-      <p>Khi instrumentation triển khai cấu hình capture nội dung qua biến môi trường theo quy ước GenAI, tên biến là <code>OTEL_<wbr>INSTRUMENTATION_<wbr>GENAI_<wbr>CAPTURE_<wbr>CONTENT</code>; mặc định là <code>NO_CONTENT</code>. Kiểm tra phiên bản thư viện có hỗ trợ cấu hình này. Đưa chuỗi giả dễ nhận biết vào prompt, kết quả tool và lỗi trên staging, rồi tìm chuỗi đó ở cả bản export lẫn backend. Kiểm tra riêng các logger và hook ghi ra kho khác.</p>
+      <p>Lập danh sách cho phép (allowlist) những metadata thực sự cần thiết, giới hạn độ phân tán giá trị (cardinality), phân quyền đọc và thời hạn lưu trữ (retention). Tắt capture nội dung mặc định; khi cần bật, thực hiện ẩn danh (redaction) ngay tại nơi phát sinh và kiểm tra đầu ra thực nhận ở backend.</p>
+      <p>Trong các bản OpenTelemetry GenAI hỗ trợ cấu hình qua biến môi trường, biến kiểm soát thường là <code>OTEL_<wbr>INSTRUMENTATION_<wbr>GENAI_<wbr>CAPTURE_<wbr>MESSAGE_<wbr>CONTENT</code> (hoặc <code>OTEL_<wbr>INSTRUMENTATION_<wbr>GENAI_<wbr>CAPTURE_<wbr>CONTENT</code> tuỳ phiên bản instrumentation bạn pin), với mặc định <code>NO_CONTENT</code> (tắt capture nội dung). Hãy đưa một chuỗi đánh dấu giả (sentinel) vào prompt, kết quả tool và thông báo lỗi trên staging, rồi rà cả bản export lẫn backend cùng các logger phụ để xác nhận chuỗi đó không bị lọt.</p>
     </div>
 
     <div class="callout success">
       <div class="callout-title">Làm ngay</div>
-      <p>Kiểm config thực sự load ở từng môi trường rồi chạy sentinel fixture. Nếu backend xuất hiện nội dung ngoài policy, dừng capture, hạn chế truy cập và xử lý theo quy trình dữ liệu của team; một cờ đang bật không tự chứng minh đã có PII bị lộ.</p>
+      <p>Kiểm tra cấu hình thực tế đang nạp ở từng môi trường rồi chạy fixture chứa chuỗi sentinel. Nếu backend xuất hiện nội dung ngoài policy, tắt capture ngay, thu hồi quyền truy cập và xử lý theo quy trình sự cố dữ liệu.</p>
     </div>
 
     <div class="callout info">
-      <div class="callout-title">Nhắc lại bài 4.1 & 2.2</div>
-      <p>Usage trên model span hỗ trợ đối soát token; trường tool name/arguments hỗ trợ chẩn đoán khi policy cho phép ghi. Không cần lưu raw args nhạy cảm để kiểm ID/scope: có thể ghi verdict, schema version và reference đã pseudonymize. Kiểm đúng tên key ở convention/instrumentation đã pin; không mặc định một suffix dùng được ở mọi backend.</p>
+      <div class="callout-title">Nhắc lại bài 4.1 &amp; 2.2</div>
+      <p>Thuộc tính usage trên model span giúp đối soát token, còn tên tool và verdict giúp chẩn đoán lỗi từng bước mà không cần lưu raw arguments nhạy cảm: bạn chỉ cần ghi verdict, phiên bản schema và mã tham chiếu đã ẩn danh.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Hình 4.2 là bản đồ nhóm thuộc tính minh hoạ, không phải schema đầy đủ để sao chép nguyên văn; các khoá <code>prompt_tokens</code> / <code>input_tokens</code> trong bài tập chỉ là fixture tương thích. Số token tự nó không bằng chi phí tiền, nên cần đối soát với đơn giá, cache/reasoning token và hoá đơn billing. Ngoài ra, metadata vẫn có thể chứa ID nhạy cảm, và một cờ capture đang tắt trên một thư viện không tự bảo vệ các logger hay hook khác.</p>
     </div>
 
     <p class="muted"><b>Nguồn gốc:</b> <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md" target="_blank" rel="noopener noreferrer">OpenTelemetry GenAI conventions</a>.</p>
 <p class="muted"><b>Nguồn trường và content:</b> <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md" target="_blank" rel="noopener noreferrer">Client inference</a>; <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md" target="_blank" rel="noopener noreferrer">GenAI spans, Content capture</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Pin convention/instrumentation đã kiểm; allowlist cả</span> metadata, kiểm capture bằng sentinel và adapter bằng fixture schema.</p>
+      <p><span class="hl">Pin phiên bản convention và</span> instrumentation, lập allowlist metadata, tắt capture nội dung mặc định và kiểm tra rò rỉ bằng chuỗi sentinel.</p>
     </div>
 
     <div class="quiz" data-correct="0">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Bạn wiring tracing vào một agent xử lý dữ liệu người dùng nhạy cảm. Cấu hình log mặc định hợp lý nhất?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Allowlist metadata cần thiết, tắt content capture theo policy; kiểm sentinel, redaction, quyền đọc và retention ở exporter/backend.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Bật ghi toàn bộ prompt và tool arguments ngay để có dữ liệu gỡ lỗi đầy đủ nhất.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Tắt hết tracing để chắc chắn không rò gì.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="A đúng: cả metadata lẫn content cần policy và kiểm output thực tế. B ghi quá mức; C bỏ toàn bộ quan sát. Không giả định metadata luôn vô hại hoặc một cờ capture bảo vệ mọi instrumentation."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Allowlist metadata cần thiết, tắt content capture mặc định và kiểm rò rỉ bằng sentinel ở backend.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Ghi toàn bộ prompt và tool arguments nhưng bật mã hoá đường truyền TLS để bảo vệ dữ liệu PII.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chỉ tắt content capture bằng biến môi trường rồi mặc định toàn bộ metadata còn lại đều an toàn.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="A đúng: vừa giới hạn metadata bằng allowlist, vừa tắt content capture và kiểm thực tế bằng sentinel để chắc chắn không rò PII. B sai vì TLS chỉ bảo vệ trên đường truyền, dữ liệu PII vẫn nằm lộ trong tracing backend. C sai vì metadata vẫn có thể chứa ID nhạy cảm và logger phụ có thể bỏ qua biến môi trường OTel."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m4-l2"></div>
@@ -1590,7 +1810,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Ba làn, ba ràng buộc latency</h4>
-      <p><strong>Offline</strong>: task fixture/holdout trước release hoặc chạy lại theo lịch để so phiên bản. <strong>Guardrail inline</strong>: kiểm một failure mode trước hành động hoặc phát output, với latency budget phù hợp tác động; không mặc định phải millisecond. <strong>Online eval</strong>: chấm mẫu traffic hoặc lấy feedback sau khi chạy; thường async. Các làn bổ sung nhau, và lane nào phát hiện sớm tùy coverage, nhịp chạy và tín hiệu.</p>
+      <p><strong>Offline eval</strong> chạy trên fixture và holdout trước khi release hoặc chạy replay theo lịch để so sánh phiên bản. <strong>Guardrail inline</strong> kiểm tra lỗi nghiêm trọng ngay trước khi thực thi hành động hoặc trả đầu ra với ngân sách độ trễ tương xứng mức rủi ro. <strong>Online eval</strong> lấy mẫu traffic thật và chấm bất đồng bộ (async) sau khi chạy để phát hiện suy giảm chất lượng trên production.</p>
     </div>
 
     <figure class="figure">
@@ -1619,36 +1839,32 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout insight">
       <div class="callout-title">Hai loại drift cần đối chiếu</div>
-      <p><strong>Behavior drift</strong>: hành vi đổi khi điều kiện tưởng giữ nguyên, có thể do model, prompt, tool, retrieval, policy hoặc grader. Replay fixed task theo lịch giúp cô lập một phần thay đổi; vẫn còn sampling noise và dependency biến động. Online cũng có thể phát hiện. “Input không đổi shape” không chứng minh nội dung/phân phối input không đổi.</p>
-      <p><strong>Distribution drift</strong>: task mix hoặc nội dung input đổi. Theo dõi traffic metadata đã được phép dùng, segment và sample output; replay có thể bắt nếu suite đã đại diện segment đó. Không làn nào độc quyền phát hiện một loại drift. So snapshot model/prompt/tool/retrieval/grader và input mix, rồi mới quy nguyên nhân.</p>
+      <p><strong>Behavior drift (trôi hành vi)</strong> xảy ra khi kết quả đổi trên cùng tập đầu vào do model, prompt, tool, retrieval, policy hoặc grader thay đổi; replay theo lịch giúp cô lập thay đổi này. <strong>Distribution drift (trôi phân phối)</strong> xảy ra khi cơ cấu yêu cầu hoặc nội dung đầu vào của người dùng dịch chuyển; theo dõi phân khúc (segment) và chấm mẫu online giúp phát hiện sớm. Luôn đối chiếu cả snapshot các phiên bản lẫn cơ cấu input trước khi kết luận nguyên nhân.</p>
     </div>
 
     <div class="callout success">
       <div class="callout-title">Sample online có phân tầng, đừng ngẫu nhiên thuần</div>
-      <p>Tín hiệu như hỏi lại, bỏ phiên hay thumbs-down là dấu để ưu tiên điều tra, không phải nhãn lỗi chắc chắn. Oversample case xấu và giữ mẫu ngẫu nhiên làm baseline; ghi xác suất lấy mẫu. Fixture: 1.000 run gồm 50 bị flag (đọc hết, 20 lỗi) và 950 không flag (sample ngẫu nhiên 95, thấy 5 lỗi). Ước lượng có trọng số = [20 + 950×(5/95)]/1.000 = 7%; tỷ lệ thô 25/145 ≈ 17,24% của mẫu đã làm giàu không đại diện toàn traffic. Đây là ước lượng tổng hợp có bất định, không phải tỷ lệ thật đã biết.</p>
+      <p>Các tín hiệu hành vi như hỏi lại, bỏ phiên hay thumbs-down dùng để ưu tiên điều tra, không đồng nghĩa chắc chắn là lỗi. Hãy lấy mẫu phân tầng (oversample nhóm bị gắn cờ và giữ một mẫu ngẫu nhiên làm nền), rồi tính ước lượng có trọng số theo xác suất lấy mẫu. Ví dụ: trong 1.000 run có 50 ca bị flag (đọc hết, thấy 20 lỗi) và 950 ca không flag (lấy ngẫu nhiên 95 ca, thấy 5 lỗi). Ước lượng lỗi có trọng số = [20 + 950×(5/95)]/1.000 = 7%, trong khi tỷ lệ thô 25/145 ≈ 17,24% trên mẫu đã làm giàu bị phóng đại mạnh.</p>
     </div>
+
+    <p>Mỗi lỗi phát hiện từ làn online được đưa ngược về làm giàu golden set cho làn offline, khép kín vòng flywheel đã học ở bài 1.3.</p>
 
     <div class="callout info">
-      <div class="callout-title">Khép vòng flywheel (nhắc bài 1.3)</div>
-      <p>Đây là flywheel của bài 1.3 ở dạng vận hành: "trace lỗi production được thêm vào offline dataset. Bạn tạo evaluator nhắm failure mode đó. Bạn kiểm fix trên dataset đã mở rộng." Cộng một nhịp thực hành: mỗi tuần kéo ngẫu nhiên vài trace production cho người xem; 20 trace mỗi thứ Hai là một <em>ví dụ vận hành, không phải chuẩn ngành</em>.</p>
-    </div>
-
-    <div class="callout warn">
-      <div class="callout-title">Con số là ví dụ vận hành</div>
-      <p>Sampling, latency, cost và ngưỡng agreement phải được chọn theo tải, mức rủi ro và baseline của team. Các tỷ lệ trong hình là cỡ pilot minh hoạ. Đặt rule dừng, owner điều tra và cách xử lý Unknown/missing trước khi chạy, không lấy một con số của bài viết khác làm chuẩn ngành.</p>
+      <div class="callout-title">Giới hạn</div>
+      <p>Không làn nào độc quyền phát hiện một loại drift; cấu trúc input (shape) giữ nguyên cũng không chứng minh nội dung hay phân phối yêu cầu không đổi. Tỷ lệ lấy mẫu 5–10%, nhịp xem 20 trace mỗi tuần hay ví dụ 1.000 run đều là con số minh hoạ có độ bất định; hãy chọn tỷ lệ lấy mẫu, ngưỡng cảnh báo, người phụ trách và cách xử lý <code>Unknown</code> theo tải thực tế của nhóm.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Replay và online cùng giúp phát</span> hiện drift. Shape không xác định task mix; tín hiệu hành vi không phải nhãn lỗi, sample lệch cần trọng số.</p>
+      <p><span class="hl">Kết hợp replay định kỳ và</span> chấm mẫu online có phân tầng trọng số để phát hiện cả trôi hành vi lẫn trôi phân phối.</p>
     </div>
 
     <div class="quiz" data-correct="1">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Agent pass toàn bộ eval offline lúc ship. Ba tuần sau chất lượng tụt dần nhưng không crash, không lỗi, input không đổi shape. Cái gì đang xảy ra và ai bắt được nó?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Không có gì bất thường: eval offline đã pass nên hệ vẫn ổn.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Chưa đủ xác định nguyên nhân: so model/prompt/tool/retrieval/grader và nội dung/task mix; dùng replay theo lịch lẫn mẫu online có segment.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Là lỗi hạ tầng; thêm guardrail inline với budget theo rủi ro sẽ phát hiện suy giảm chất lượng dần này.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="B đúng: shape giữ nguyên không có nghĩa phân phối/nội dung giữ nguyên; replay và online bổ sung nhau. A bỏ qua tín hiệu mới. C quy nguyên nhân khi chưa kiểm bằng chứng, và guardrail không tự theo dõi mọi suy giảm chất lượng."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chắc chắn là behavior drift do provider âm thầm cập nhật model, chỉ cần chạy lại offline eval là thấy.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Có thể là behavior hoặc distribution drift; cần kết hợp replay theo lịch, mẫu online theo segment và so version.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Thiếu guardrail inline: thêm lớp kiểm chặn đồng bộ trên từng request sẽ phát hiện suy giảm chất lượng dần này.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="B đúng: cấu trúc input giữ nguyên không bảo đảm nội dung hay task mix giữ nguyên, nên cần cả replay theo lịch, mẫu online theo segment và đối chiếu version dependency. A sai vì vội quy cho model khi chưa kiểm distribution drift. C sai vì guardrail inline chặn vi phạm cứng từng lượt chứ không đo xu hướng suy giảm chất lượng toàn hệ."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m4-l3"></div>
@@ -1686,7 +1902,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Eval-driven development</h4>
-      <p>Vòng làm việc: tái hiện một failure bằng case có oracle → xác nhận fail → sửa → chạy regression lẫn holdout phù hợp → review và rollout theo rủi ro. Một case bắt đầu được vòng học, nhưng không ước lượng tỷ lệ lỗi hiếm hay chứng minh effect size lớn. Bài tập dùng 20 case khởi đầu, sau đó bổ sung case bình thường, vi phạm độc lập và segment quan trọng.</p>
+      <p>Thực hiện theo vòng lặp năm bước: tái hiện lỗi bằng một ca kiểm thử có oracle → xác nhận ca đó fail → sửa prompt hoặc tool → chạy lại bộ regression và tập holdout → review rồi triển khai theo mức rủi ro. Khởi đầu từ 20 ca, rồi bổ sung dần ca bình thường, vi phạm độc lập và các phân khúc quan trọng.</p>
     </div>
 
     <figure class="figure">
@@ -1739,20 +1955,25 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout success">
       <div class="callout-title">Làm ngay</div>
-      <p>Chọn một lỗi thật của tuần này, viết nó thành một eval case và chạy để thấy nó <em>fail</em> trước khi bạn sửa bất cứ gì. Một case cũng đã là bộ eval.</p>
+      <p>Chọn một lỗi thật của tuần này, viết thành một ca eval và chạy để thấy nó <em>fail</em> trước khi sửa bất cứ gì.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Một ca kiểm thử đơn lẻ đủ để khởi động vòng eval-driven nhưng không ước lượng được tỷ lệ lỗi hiếm hay độ lớn tác động tổng quát. Bạn cũng có thể quản lý bộ eval ngoài Git nếu công cụ đó bảo đảm snapshot, phiên bản, phân quyền sửa và provenance tái tạo được.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Tái hiện lỗi thành regression có</span> owner/version; giữ holdout độc lập và retire công khai khi contract đổi. Một case khởi đầu chưa chứng nhận reliability.</p>
+      <p><span class="hl">Biến mỗi lỗi production thành</span> một ca hồi quy có owner và phiên bản, giữ riêng tập holdout và ghi chú công khai khi retire.</p>
     </div>
 
     <div class="quiz" data-correct="0">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Một user báo agent xử sai một loại ticket. Cách phản ứng theo eval-driven development là gì?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Biến ca lỗi thành một eval case (fail trước), sửa prompt/tool tới khi gate xanh, và giữ case đó: mặc định vĩnh viễn, có chủ và có lý do tồn tại; chỉ retire kèm ghi chú nếu sau này sản phẩm cố tình đổi hành vi đó.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Sửa prompt ngay theo trực giác rồi deploy, không thêm test, để đỡ mất thời gian.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chờ gom đủ vài trăm ca tương tự rồi mới xử lý một thể cho có ý nghĩa thống kê.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="A đúng: tái hiện case lỗi trước fix và giữ regression có owner/version. B thiếu lưới regression. C trì hoãn sửa lỗi cụ thể; một case đủ khởi đầu nhưng không chứng minh tỷ lệ thành công tổng quát. Retire cần lý do công khai khi contract đổi."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Viết ca eval tái hiện lỗi (fail trước), sửa đến khi pass rồi giữ lại có owner và lý do tồn tại.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Sửa prompt cho ca đó trước, rồi chạy lại bộ smoke test sẵn có để kiểm xem có hỏng ca cũ không.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Đợi gom đủ vài chục ca cùng loại để viết một bộ kiểm thử đại diện có ý nghĩa thống kê rồi mới sửa.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="A đúng: tái hiện lỗi thành ca hồi quy có owner/version trước khi sửa giúp khóa chặt lỗi đó vĩnh viễn (chỉ retire công khai khi hợp đồng sản phẩm đổi). B sai vì không lưu ca lỗi mới vào bộ eval nên lỗi dễ tái phát ở lần sửa sau. C sai vì trì hoãn vá lỗi đang ảnh hưởng người dùng."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m5-l1"></div>
@@ -1783,14 +2004,14 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout danger">
       <div class="callout-title">Trước khi trao quyền chặn: đo sàn nhiễu của chính bộ eval</div>
-      <p>Rerun cùng commit, fixture và config để thấy biến động từ sampling, tool, hạ tầng và grader. Dải min/max quan sát chỉ mô tả những lần đã chạy, không phải confidence interval hay biên bảo đảm cho tương lai. Với 50 task, 46/50 = 92% và 44/50 = 88% chênh 2 task; chưa đủ kết luận regression nếu thiếu ghép cặp, cấu trúc cụm và uncertainty.</p>
-      <p>Khi so hai phiên bản trên cùng task, tính delta theo task rồi báo mean và uncertainty; case cùng tài liệu/customer là cụm, không phải quan sát độc lập. Miller khuyến nghị paired differences và cluster-aware errors. Không coi threshold ý nghĩa thống kê là mức rủi ro chấp nhận: đặt cả mức giảm thực dụng và hard invariants trước khi xem kết quả.</p>
+      <p>Chạy lặp cùng commit, fixture và cấu hình để đo mức biến động tự nhiên từ sampling, tool, hạ tầng và grader. Ví dụ trên 50 task, mức 46/50 = 92% và 44/50 = 88% chỉ chênh 2 task, chưa đủ để kết luận có regression nếu không so ghép cặp và tính độ bất định.</p>
+      <p>Khi so hai phiên bản trên cùng bộ task, hãy tính hiệu số ghép cặp (paired differences) theo từng task rồi dùng sai số <strong>cluster-aware (tính đến việc các ca cùng tài liệu hoặc khách hàng bị phụ thuộc nhau)</strong> như Evan Miller khuyến nghị. Đặt sẵn ngưỡng giảm thực dụng và các bất biến cứng (hard invariants) trước khi nhìn kết quả.</p>
     </div>
 
     <div class="concept">
       <h4>Thang trưởng thành của gate</h4>
-      <p>Với metric/judge mới, pilot reporting để thu lỗi đo, hiệu chuẩn trên nhãn độc lập rồi mới bật blocking theo mục tiêu/rủi ro. Đây là quy trình đề xuất của khoá, không phải một thang bắt buộc cho mọi check. Hard invariants vẫn chặn ở runtime ngay; khi gate đọc noisy metric cần định trước sample size, mức giảm chấp nhận và uncertainty. Gate đã hiệu chuẩn vẫn có false positive/negative nên cần owner và cơ chế điều tra.</p>
-      <p><strong>Rule tất định không đồng nghĩa measurement không nhiễu hoặc oracle đúng.</strong> Schema và “không ghi ngoài scope” là hard invariants nên chặn ngay khi vi phạm, đồng thời kiểm chính verifier bằng case đúng/sai. Latency, cost và tỷ lệ success vẫn có thể dao động dù phép so ngưỡng chạy bằng code; cần cùng workload, ranh giới đo, nhiều quan sát và uncertainty. Oracle query DB sai cũng có thể pass/fail oan.</p>
+      <p>Với metric hoặc judge mới, đi theo ba bậc: chạy reporting mode (chỉ ghi log để thu lỗi đo) → calibration (hiệu chuẩn trên nhãn độc lập) → blocking gate (chặn CI khi dưới ngưỡng đã định sẵn cỡ mẫu và độ bất định). Riêng các <strong>hard invariant (bất biến cứng)</strong> như schema hay "không ghi ngoài phạm vi" phải chặn ngay từ đầu.</p>
+      <p><strong>Luật kiểm tra tất định không tự loại bỏ nhiễu đo lường:</strong> latency, chi phí và tỷ lệ thành công vẫn dao động theo tải dù phép so ngưỡng viết bằng mã cứng. Cần giữ đồng nhất workload, ranh giới đo, chạy nhiều quan sát kèm khoảng bất định và kiểm chính oracle của bạn bằng cả ca đúng lẫn ca sai.</p>
     </div>
 
     <figure class="figure">
@@ -1823,22 +2044,27 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout success">
       <div class="callout-title">Làm ngay</div>
-      <p>Bài tập: chạy cùng revision 5 lần, ghi seed/config/task và dải điểm quan sát; gọi đó là khảo sát biến động ban đầu. Sau đó so hai phiên bản trên fixture ghép cặp và đủ số task/cụm độc lập cho quyết định. Không đặt ngưỡng chỉ bằng min/max 5 lần.</p>
+      <p>Chạy cùng một revision 5 lần để khảo sát nhanh độ dao động ban đầu (ghi rõ seed, config, task). Khi cần quyết định ship, so hai phiên bản trên fixture ghép cặp với đủ số cụm độc lập thay vì dùng khoảng min/max của 5 lượt làm ngưỡng chặn.</p>
     </div>
 
-    <h4>Fixture ghép cặp có cụm chung</h4><div class="table-wrap"><table><thead><tr><th>Task / nguồn</th><th>Baseline</th><th>Candidate</th><th>Delta</th></tr></thead><tbody><tr><td>A1 / doc A</td><td>0</td><td>1</td><td>1</td></tr><tr><td>A2 / doc A</td><td>0</td><td>1</td><td>1</td></tr><tr><td>A3 / doc A</td><td>0</td><td>1</td><td>1</td></tr><tr><td>B1 / doc B</td><td>1</td><td>1</td><td>0</td></tr><tr><td>B2 / doc B</td><td>1</td><td>1</td><td>0</td></tr><tr><td>B3 / doc B</td><td>1</td><td>1</td><td>0</td></tr><tr><td>C1 / doc C</td><td>0</td><td>0</td><td>0</td></tr><tr><td>D1 / doc D</td><td>1</td><td>0</td><td>-1</td></tr></tbody></table></div><p>Fixture tổng hợp: baseline 4/8, candidate 6/8, mean delta = 2/8 = +25 điểm phần trăm. Ba gain cùng doc A là một cụm; một loss ở D. Có 8 task nhưng chỉ 4 cụm nguồn, quá ít để khẳng định cải thiện tổng quát với CI hẹp. Giữ cặp task khi resample, và resample cụm nguồn nếu muốn suy ra nguồn mới; cần thêm cụm đại diện trước quyết định rộng.</p>
+    <h4>Fixture ghép cặp có cụm chung</h4><div class="table-wrap"><table><thead><tr><th>Task / nguồn</th><th>Baseline</th><th>Candidate</th><th>Delta</th></tr></thead><tbody><tr><td>A1 / doc A</td><td>0</td><td>1</td><td>1</td></tr><tr><td>A2 / doc A</td><td>0</td><td>1</td><td>1</td></tr><tr><td>A3 / doc A</td><td>0</td><td>1</td><td>1</td></tr><tr><td>B1 / doc B</td><td>1</td><td>1</td><td>0</td></tr><tr><td>B2 / doc B</td><td>1</td><td>1</td><td>0</td></tr><tr><td>B3 / doc B</td><td>1</td><td>1</td><td>0</td></tr><tr><td>C1 / doc C</td><td>0</td><td>0</td><td>0</td></tr><tr><td>D1 / doc D</td><td>1</td><td>0</td><td>-1</td></tr></tbody></table></div><p>Trong bảng minh hoạ này, baseline đạt 4/8, candidate đạt 6/8 và hiệu trung bình (mean delta) là 2/8 = +25 điểm phần trăm. Tuy nhiên, cả 3 điểm tăng đều rơi vào cùng tài liệu A (một cụm duy nhất), còn D giảm 1. Dù có 8 task, ta chỉ có 4 cụm nguồn nên cần giữ cặp task và lấy mẫu lại theo cụm nguồn (cluster resampling) trước khi suy rộng sang nguồn tài liệu mới.</p>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Dải min/max của 5 lần chạy chỉ mô tả các lượt đã quan sát, không phải khoảng tin cậy (confidence interval) cho tương lai. Thang ba bậc là quy trình khuyến nghị cho metric/judge mới, không bắt buộc áp cho mọi check; ngay cả gate đã hiệu chuẩn vẫn có false positive/negative nên luôn cần owner điều tra. Ý nghĩa thống kê cũng không đồng nhất với ngưỡng rủi ro nghiệp vụ chấp nhận được.</p>
+    </div>
 <p class="muted"><b>Nguồn gốc:</b> <a href="https://arxiv.org/html/2411.00640v1" target="_blank" rel="noopener noreferrer">Miller: Adding Error Bars to Evals, §2.2/4.2</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Rule tất định có thể đọc</span> measurement nhiễu hoặc oracle sai. Hard invariant chặn ngay; metric cần paired/cluster-aware uncertainty, không lấy min/max 5 run làm CI.</p>
+      <p><span class="hl">Leo thang gate qua reporting,</span> calibration rồi mới blocking; chặn ngay bất biến cứng và dùng so sánh ghép cặp có cluster-aware cho metric nhiễu.</p>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Bạn có một LLM-judge mới và muốn dùng nó gác CI. Cách triển khai ít rủi ro nhất?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Bật blocking ngay để chặn regression từ commit đầu tiên.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đặt ngưỡng thật thấp để gate hầu như không bao giờ đỏ.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chạy reporting mode trước (log, không chặn), calibrate điểm judge khớp phán đoán người bằng TPR/TNR, rồi mới bật blocking.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C đúng: leo thang, chỉ chặn khi judge đã đáng tin. A gây alert fatigue khiến team tắt gate. B là gate hình thức — không chặn được gì, chỉ tạo ảo giác an toàn."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Bật blocking ngay ở mức ngưỡng thấp để vừa chặn lỗi nặng vừa tránh làm đỏ build liên tục.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Chạy judge 5 lần trên cùng commit, lấy điểm thấp nhất làm ngưỡng chặn cứng cho toàn bộ CI.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chạy reporting mode trước, hiệu chuẩn TPR/TNR với nhãn người rồi mới bật blocking gate.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: leo thang qua reporting và hiệu chuẩn TPR/TNR bảo đảm judge đáng tin trước khi trao quyền chặn build. A sai vì đặt ngưỡng quá thấp biến gate thành hình thức, bỏ lọt lỗi thật. B sai vì min/max của 5 lượt không phải khoảng tin cậy và không kiểm chứng được độ lệch của judge so với người."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m5-l2"></div>
@@ -1868,7 +2094,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Ba loại guardrail + tripwire (<a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noreferrer">OpenAI Agents SDK</a>)</h4>
-      <p>Đặt kiểm ở ba điểm: <strong>input</strong> trước khi bắt đầu nếu cần chặn sớm, <strong>tool</strong> trước hành động để kiểm schema/quyền/đối tượng, và <strong>output</strong> trước khi phát để kiểm nội dung. Tripwire là tín hiệu runtime phải xử lý bằng stop/reject thích hợp; nó không tự rollback việc đã xảy ra. Nếu guardrail chạy song song, agent có thể đã gọi model/tool trước khi tín hiệu tới. Kiểm contract của SDK và tool thực tế, không giả định mọi tool đều được bọc.</p>
+      <p>Đặt kiểm tra ở ba điểm: input guardrail để chặn sớm đầu vào vi phạm, tool guardrail ngay trước mỗi lần gọi tool để kiểm schema, quyền và đối tượng, và output guardrail trước khi phát kết quả cho người dùng. <strong>Tripwire</strong> là tín hiệu dừng cứng buộc runtime từ chối hoặc ngắt luồng ngay khi phát hiện vi phạm.</p>
     </div>
 
     <figure class="figure">
@@ -1895,8 +2121,8 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout insight">
       <div class="callout-title">Lớp phòng thủ thứ nhất nằm trong chính cái tool</div>
-      <p>Framework check bổ sung cho quyền và logic nghiệp vụ ở service. Với hành động có hiệu ứng, service cần validate tenant/đối tượng/quyền, transaction hoặc unique constraint thích hợp, và xử lý retry. Idempotency key phải gắn với một intent cụ thể, payload và scope; ticket/order ID đơn lẻ có thể chặn nhầm hai yêu cầu hợp lệ khác nhau. Persist kết quả để retry cùng key không thực hiện lại; cùng key khác payload phải reject.</p>
-      <p>Ví dụ tổng hợp: intent refund-7, order A123, amount 12. Hai request đồng thời với cùng key và payload chỉ commit một refund; request cùng key nhưng amount 13 bị reject; một intent hoàn tiền hợp lệ khác dùng key khác theo policy. Test cả timeout sau commit rồi retry. Không phải mọi thao tác lặp đều là lỗi, nhưng mọi tác dụng phải có contract về lặp và recovery.</p>
+      <p>Guardrail ở framework chỉ bổ sung cho phân quyền và logic nghiệp vụ tại tầng service. Với hành động có tác dụng phụ, service phải kiểm tenant, đối tượng, quyền hạn, dùng transaction/unique constraint và bảo đảm <strong>idempotency (tính chất gọi lặp cùng yêu cầu chỉ gây tác dụng một lần)</strong>. Khoá idempotency phải gắn với một intent cụ thể, payload và scope; lưu lại kết quả để retry cùng khoá không thực thi lại, đồng thời từ chối nếu cùng khoá nhưng payload bị thay đổi.</p>
+      <p>Ví dụ: intent <code>refund-7</code> cho đơn <code>A123</code> số tiền <code>12</code>. Hai request đồng thời cùng khoá và payload chỉ commit một lệnh hoàn tiền; request cùng khoá nhưng đổi số tiền thành <code>13</code> bị reject; một yêu cầu hoàn tiền hợp lệ khác dùng khoá mới theo policy. Hãy kiểm thử cả tình huống timeout sau commit rồi retry.</p>
     </div>
 
     <div class="callout danger">
@@ -1906,26 +2132,31 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout info">
       <div class="callout-title">Preflight trước tác dụng phụ</div>
-      <p>Nếu cần preflight ngăn tác dụng phụ, chờ check kết thúc trước khi dispatch tool; kiểm fail-closed khi timeout/lỗi. Check sau khi tool chạy chỉ phát hiện và hỗ trợ xử lý hậu quả. Approval phải bind vào đúng payload, revision/state, scope và hạn dùng; sau pause xác minh lại quyền/trạng thái trước resume. Từ chối hoặc hết hạn phải không chạy hành động; không coi resume state là cấp quyền mới.</p>
+      <p>Chờ kiểm tra preflight hoàn tất và cấu hình fail-closed khi timeout hoặc lỗi trước khi dispatch tool. Với cổng phê duyệt (approval), gắn chặt phê duyệt vào đúng payload, phiên bản trạng thái, phạm vi và thời hạn; khi resume sau pause, xác minh lại quyền và trạng thái trước khi thực thi. Nếu bị từ chối hoặc hết hạn thì dừng hẳn.</p>
     </div>
 
     <div class="callout success">
       <div class="callout-title">Làm ngay</div>
-      <p>Trong sandbox, thử hai request cùng intent song song và timeout sau commit. Xác nhận đúng số hiệu ứng, reject payload đổi và đường thu hồi credential/stop có hiệu lực. Không chạy probe phá huỷ trên dữ liệu thật.</p>
+      <p>Trong sandbox, bắn hai request cùng intent song song và mô phỏng timeout sau commit để xác nhận chỉ có một hiệu ứng được ghi, payload bị sửa bị reject và nút dừng/thu hồi quyền hoạt động đúng.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Tripwire và nút dừng không tự rollback các tác dụng phụ đã commit; nếu guardrail chạy song song (async) thay vì blocking preflight, agent có thể đã kịp gọi tool trước khi tín hiệu dừng tới. Kiểm tra thực tế hợp đồng của SDK để chắc chắn mọi tool đều được bọc, và tuyệt đối không chạy phép thử phá huỷ trên dữ liệu thật.</p>
     </div>
 
     <p class="muted"><b>Nguồn gốc:</b> <a href="https://developers.openai.com/api/docs/guides/agent-builder-safety" target="_blank" rel="noopener noreferrer">OpenAI: Safety in building agents (Agent Builder scope)</a>.</p>
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Kiểm trước tác dụng phụ tại</span> service và runtime; stop không rollback. Approval bind payload/state, retry dùng intent key và recovery đúng contract.</p>
+      <p><span class="hl">Chặn tác dụng phụ trước khi</span> thực thi tại cả service và runtime; gắn phê duyệt vào payload/state và dùng khoá idempotency theo intent.</p>
     </div>
 
     <div class="quiz" data-correct="1">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Agent của bạn có một tool <code>delete_records</code> nguy hiểm. Cách chặn đáng tin nhất là gì?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thêm câu "chỉ xóa khi chắc chắn" vào system prompt cho rõ ràng hơn.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Service kiểm quyền/scope và payload trước thực thi; tool guardrail bổ sung, approval bind vào payload hiện tại, có recovery và chặn khi từ chối.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chỉ dựa vào output guardrail để bắt hậu quả sau khi tool đã chạy.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="B đúng: kiểm trước tác dụng phụ bằng quyền và logic service; guardrail/approval là lớp bổ sung có scope. A là lời dặn; C phát hiện quá muộn để ngăn delete. Stop/tripwire không tự rollback hành động đã commit."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Dùng input guardrail chạy song song và output guardrail để phát hiện rồi tự rollback khi tool chạy sai.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Kiểm quyền và payload ngay tại service, bọc tool guardrail preflight và gắn approval vào đúng payload.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chặn bằng câu lệnh nghiêm ngặt trong system prompt kết hợp một bộ regex lọc tên tool ở tầng giao diện.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="B đúng: phòng thủ chính nằm ở phân quyền/validation tại service, kết hợp tool guardrail blocking và approval gắn chặt payload trước khi thực thi. A sai vì guardrail song song và output guardrail không ngăn được lệnh xoá đã commit, còn stop không tự rollback. C sai vì lời dặn trong prompt là gợi ý mềm và lọc ở UI không chặn được lệnh gọi tool ở backend."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m5-l3"></div>
@@ -1951,11 +2182,11 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
       </ul>
     </div>
 
-    <p>Fixture tổng hợp: eval có 180 task phổ biến, 171 đạt; 20 task route hiếm, 11 đạt. Tổng 182/200 = 91%, nhưng route hiếm chỉ 11/20 = 55%. Điểm tổng che segment yếu dù ngay trong offline đã thấy nếu tách đúng mẫu số. Không lấy hai điểm này làm phép đo production hay groundedness thực nghiệm.</p>
+    <p>Xét bộ eval gồm 180 task phổ biến (171 đạt) và 20 task nhánh hiếm (11 đạt). Điểm tổng là 182/200 = 91%, trông rất xanh, nhưng nhánh hiếm chỉ đạt 11/20 = 55%. Con số trung bình che khuất phân khúc yếu nếu bạn không tách mẫu số theo từng nhóm trước khi triển khai.</p>
 
     <div class="concept">
       <h4>Bốn tầng, mỗi tầng một câu hỏi</h4>
-      <p>Shadow gửi bản sao request tới candidate và giữ output khỏi user; phải tắt tác dụng phụ hoặc dùng sandbox, không mirror credential ghi dữ liệu thật. Canary giới hạn exposure và so segment; ramp tăng dần khi đạt tiêu chí đã định; full vẫn cần monitoring/recovery. Các tỷ lệ trong hình là một lịch pilot, không phải bắt buộc. Load test có thể cần trước full. Muốn suy causal effect, cần thiết kế phân bổ và so sánh hợp lệ; canary tuần tự tự nó chưa chứng minh delta.</p>
+      <p>Shadow gửi bản sao request tới bản mới nhưng giữ output khỏi người dùng; bắt buộc tắt tác dụng phụ hoặc chạy trong sandbox cô lập. Canary mở cho một tỷ lệ nhỏ traffic thật (ví dụ 1–5%) để kiểm tra từng phân khúc. Ramp tăng dần lưu lượng (10% → 25% → 50%) khi đạt tiêu chí, và Full mở 100% kèm giám sát, kiểm tải và phương án rollback.</p>
     </div>
 
     <figure class="figure">
@@ -1988,21 +2219,26 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
     </figure>
 
     <div class="callout info">
-      <div class="callout-title">Nhắc lại bài 3.3 & 4.3</div>
-      <p>Với session stateful, pin session vào version/schema phù hợp rồi drain phiên cũ; chỉ đổi routing giữa chừng khi state tương thích và đã test. “Rainbow” là một tên cách triển khai, không bảo đảm session không đứt. Rollback code không tự undo giao dịch hay schema/data đã đổi; viết recovery, stop/revoke và owner trước khi ramp.</p>
+      <div class="callout-title">Nhắc lại bài 3.3 &amp; 4.3</div>
+      <p>Với phiên có trạng thái (stateful), hãy ghim phiên vào đúng version/schema (session affinity) rồi xả dần phiên cũ (drain); chỉ chuyển định tuyến giữa chừng khi state tương thích và đã kiểm thử. Luôn chuẩn bị sẵn kịch bản phục hồi dữ liệu, thu hồi quyền và người chịu trách nhiệm trước khi tăng lưu lượng.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Progressive rollout giúp giới hạn mức phơi nhiễm rủi ro, nhưng canary tuần tự tự nó chưa chứng minh quan hệ nhân quả (causal uplift) nếu không có thiết kế phân bổ đối chứng hợp lệ. Tỷ lệ 1–5% hay 10→25→50% là lịch pilot minh hoạ, và hai con số 91% / 55% là fixture tổng hợp. Lưu ý: rollback mã nguồn không tự hoàn tác giao dịch hay thay đổi dữ liệu đã commit, và "rainbow deployment" không tự bảo đảm phiên không đứt nếu thiếu kiểm tra tương thích schema.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Rollout giới hạn exposure, không tự</span> chứng minh causal uplift. Shadow phải cô lập write; tách segment offline/online và test drain, rollback, recovery.</p>
+      <p><span class="hl">Triển khai theo từng tầng</span> shadow → canary → ramp → full, cô lập tác dụng ghi khi shadow, tách phân khúc và kiểm thử drain/recovery trước khi mở rộng.</p>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Bản agent mới có offline eval 0.91 (xanh). Đồng nghiệp đề nghị ship thẳng 100% vì "số đẹp rồi". Phản biện đúng nhất?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Đồng ý: offline 0.91 đủ chứng minh an toàn để full rollout.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Chỉ cần thêm vài eval offline nữa là đủ tự tin ship thẳng.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Offline đo tổng thể có thể giấu regression trên một segment (như 0.55 trên một sub-route). Đi qua shadow → canary để thấy hành vi với traffic thật trước khi ramp.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C đúng: điểm tổng chưa đủ; tách segment và kiểm trên rollout giới hạn trước khi tăng exposure. A suy an toàn từ một tỷ lệ. B chỉ thêm số case mà chưa kiểm coverage, tác dụng phụ và recovery. Traffic sống không phải cách duy nhất thấy segment lỗi; offline tách nhóm cũng có thể thấy."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chỉ cần chạy thêm vài vòng lặp trên bộ eval offline đó để thu hẹp khoảng tin cậy là đủ ship thẳng 100%.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Chỉ nên dùng shadow vì 100% traffic được phản chiếu mà không tác động người dùng, nên không cần canary.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Điểm tổng 0.91 có thể che phân khúc yếu; cần tách segment rồi đi qua shadow và canary trước khi ramp.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: điểm tổng thường giấu regression ở phân khúc hiếm (như 0.55 ở ví dụ), nên cần tách segment và đi qua shadow → canary để kiểm hành vi thực tế và recovery trước khi mở rộng. A sai vì lặp thêm trên cùng bộ tổng hợp không sửa được coverage thiếu hay rủi ro tác dụng phụ live. B sai vì shadow phải tắt tác dụng ghi nên không thay thế được bước canary trên tương tác thật."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m5-l4"></div>
@@ -2036,11 +2272,11 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
       </ul>
     </div>
 
-    <p>Thêm câu “hãy tự kiểm lại” có thể giúp một số task, nhưng chưa chỉ ra lớp lỗi đang gặp. Nếu run fail giữa chừng, kiểm checkpoint, tool commit và retry contract; model/prompt đúng vẫn có thể gặp lỗi state hoặc quyền. Chọn fix theo bằng chứng thay vì mặc định thêm self-critique hoặc đổi model.</p>
+    <p>Thêm câu "hãy tự kiểm lại" vào prompt không tự sửa được lỗi trạng thái hay phân quyền khi agent hỏng giữa chừng. Hãy chẩn đoán đúng lớp lỗi bằng trace (model, prompt, dữ liệu hay harness) rồi sửa trực tiếp vào lớp đó.</p>
 
     <div class="concept">
       <h4>Harness = tám cơ chế quanh model</h4>
-      <p>Khoá dùng tám nhóm cơ chế quanh model: orchestration, tool boundaries, state persistence, retries/fallbacks, validation, reflection, observability và human review. Đây là taxonomy để kiểm coverage, không phải tiêu chuẩn bắt buộc hay bảo đảm. Độ tin cậy còn phụ thuộc model, prompt, dữ liệu, oracle và môi trường; sửa prompt có thể hữu ích khi bằng chứng chỉ tới lỗi hướng dẫn.</p>
+      <p>Hệ thống quanh model gồm tám nhóm cơ chế: orchestration (điều phối), tool boundaries (ranh giới tool), state persistence (lưu trạng thái), retries/fallbacks (thử lại và dự phòng), validation (kiểm hợp lệ), reflection (tự phản biện), observability (quan sát) và human review (người duyệt). Dùng khung tám nhóm này để rà độ phủ các lớp bảo vệ của hệ thống.</p>
     </div>
 
     <figure class="figure">
@@ -2078,43 +2314,35 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="callout success">
       <div class="callout-title">State persistence + trần retry (nhắc bài 4.1)</div>
-      <p>Checkpoint giúp resume từ ranh giới đã xác nhận, không tự tạo exactly-once. Nếu tool đã commit rồi workflow crash trước checkpoint, resume có thể gọi lại. Đối soát trạng thái ngoài, dùng idempotency/transaction phù hợp và ghi intent/result. Retry chỉ lỗi retryable, có backoff/jitter, deadline, giới hạn số lần và tổng chi phí; fallback phải giữ policy/quyền và kiểm tương thích, không tự mở rộng quyền. Bài tập cap 3 lần là lựa chọn cục bộ; hết cap thì báo chưa hoàn tất hoặc chuyển người, không nói thành công.</p>
+      <p>Lưu checkpoint tại các ranh giới đã xác nhận để resume mà không phải chạy lại từ đầu. Khi khôi phục sau sự cố, luôn đối soát trạng thái ngoài và dùng idempotency key để tránh gọi lặp tool đã commit. Chỉ retry với lỗi có thể thử lại (retryable), kèm backoff/jitter, deadline, trần số lần (ví dụ tối đa 3 lần) và trần chi phí; mọi nhánh fallback phải giữ nguyên quyền hạn, và khi chạm trần phải báo chưa hoàn tất hoặc chuyển người thay vì báo thành công.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Trạng thái kết thúc phải tường minh (EOF ≠ done)</div>
+      <p>Đừng đánh dấu một lượt chạy hay luồng stream là thành công chỉ vì kết nối vừa đóng (EOF). Nếu thiếu tín hiệu hoàn tất hợp lệ từ giao thức hoặc còn tool call dở dang, harness phải ghi nhận trạng thái gián đoạn/lỗi và chặn tự động nối tiếp để tránh che giấu đáp án bị cắt cụt.</p>
     </div>
 
     <div class="callout success">
       <div class="callout-title">Làm ngay</div>
-      <p>Tìm vòng lặp dài nhất trong agent của bạn (retry, re-plan, sinh lại query) và đặt cho nó một trần cứng.</p>
+      <p>Tìm vòng lặp dài nhất trong agent của bạn (retry, re-plan, sinh lại query) và đặt cho nó một trần cứng nằm ngoài model.</p>
     </div>
 
-    <div class="course-case" id="deepseek-streaming">
-<h4>DeepSeek chat-demo: thử lỗi ngay trong stream</h4>
-<p>Câu trả lời đã hiện vài dòng rồi kết nối đóng. Đánh dấu “xong” chỉ vì hết byte sẽ che mất đáp án bị cắt. Demo tách bộ giải mã SSE (sự kiện truyền từ server), bộ cập nhật reply theo event và bước chốt trạng thái. <code>text</code>, <code>thinking</code>, tool và citation được giữ thành các block riêng.</p>
-<div class="table-wrap" role="region" tabindex="0" aria-label="Ma trận thử lỗi stream"><table><thead><tr><th scope="col" class="prose-column">Đầu vào thử</th><th scope="col" class="prose-column">Kết quả theo code demo</th><th scope="col">Điều cần bắt</th></tr></thead><tbody>
-<tr><td>Cắt byte giữa chữ “Việt”, giữa CR/LF hoặc giữa JSON</td><td>Ghép lại cùng event và text như luồng không chia</td><td>Một chunk mạng chưa chắc là một event</td></tr>
-<tr><td>EOF, chưa có <code>stop_reason</code> và <code>message_stop</code></td><td><code>error / interrupted</code></td><td>Text dở dang không được thành công</td></tr>
-<tr><td>Có <code>message_delta.stop_reason</code>, thiếu <code>message_stop</code></td><td>Client báo interrupted; store chấp nhận <code>done</code></td><td>Ngoại lệ tương thích được viết rõ trong store</td></tr>
-<tr><td>Người dùng bấm Stop</td><td><code>stopped</code>, chốt phần đã nhận</td><td>Không đổi thành lỗi mạng hoặc tự gửi lại</td></tr>
-<tr><td>Reply chứa server tool rồi bị dừng</td><td>Không cho Continue</td><td>Text còn dở chưa đủ điều kiện nối tiếp</td></tr>
-</tbody></table></div>
-<p><code>canContinueReply()</code> còn yêu cầu prefix hợp lệ: chỉ reply bị dừng hoặc <code>done + max_tokens</code> mới có thể nối tiếp; refusal, tool call/result, template và reply lỗi bị chặn. Caller kiểm thêm đó là message cuối. Đây là contract của demo, không phải quy tắc chung cho mọi API.</p>
-<details class="accordion"><summary><span class="chev">▶</span><span class="accordion-tag">Thực hành</span><span>Chọn trạng thái rồi mở đáp án</span></summary><div class="accordion-body">
-<p>Ba fixture chỉ có text, prefix hợp lệ, là reply cuối: A có text rồi EOF, không có stop reason; B nhận <code>max_tokens</code> rồi EOF; C người dùng bấm Stop. Ghi trạng thái và có cho Continue hay không trước khi mở.</p>
-<details><summary style="min-height:44px;padding:10px 0;cursor:pointer">Mở kết quả mong đợi</summary><p>A: <code>error</code>, không Continue. B: <code>done</code> theo ngoại lệ của store, được Continue. C: <code>stopped</code>, được Continue. Thêm server-tool block vào B hoặc C thì Continue bị chặn. Khi viết test, đưa cùng chuỗi byte qua các cách chia chunk, so event/text với bản chuẩn; thêm ca lỗi sau khi đã nhận content để bắt tự phát lại. Những fixture này kiểm harness, không cần gọi model.</p></details>
-</div></details>
-<p>Nguồn: <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/api/sse.ts" target="_blank" rel="noopener noreferrer">giải mã SSE</a> · <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/api/client.ts" target="_blank" rel="noopener noreferrer">kết thúc giao thức</a> · <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/reply.ts" target="_blank" rel="noopener noreferrer">cập nhật và Continue</a> · <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/store.ts" target="_blank" rel="noopener noreferrer">chốt trạng thái, lưu và retry</a>.</p>
-</div>
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Tám cơ chế harness là khung phân loại để kiểm độ phủ, không phải tiêu chuẩn bắt buộc và không thay thế cho chất lượng model, prompt hay dữ liệu. Lưu ý rằng checkpoint không tự tạo ngữ nghĩa exactly-once (nếu crash xảy ra sau khi tool đã commit nhưng trước khi ghi checkpoint, bước resume vẫn có thể gọi lại nếu thiếu idempotency); mức trần 3 lần chỉ là lựa chọn cục bộ cần chỉnh theo bài toán.</p>
+    </div>
 
 <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Reliability phụ thuộc cả model, prompt,</span> dữ liệu và harness. Checkpoint không exactly-once; retry/fallback giữ quyền, deadline và cap ngoài agent.</p>
+      <p><span class="hl">Bọc model bằng checkpoint, trần</span> retry, trạng thái kết thúc tường minh và đối soát idempotency để kiểm soát cả model, prompt lẫn harness.</p>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Agent research dài của bạn thỉnh thoảng fail ở bước cuối và phải chạy lại toàn bộ, tốn kém. Cách nào cải thiện độ tin cậy tốt nhất?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thêm một câu "hãy tự kiểm tra kỹ" vào system prompt.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Đổi sang model lớn hơn để nó ít fail hơn.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Persist checkpoint đã xác nhận, đối soát tool commit trước resume; retry có intent key/cap/deadline, fallback giữ policy và kiểm đúng lớp lỗi.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C xử lý state/retry contract. Checkpoint không bảo đảm exactly-once: crash sau tool commit có thể gây gọi lại nếu thiếu đối soát/idempotency. A và B có thể hữu ích cho lỗi khác nhưng chưa giải quyết chạy lại tác dụng đã commit."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thêm bước draft reflection ở cuối prompt để agent tự rà lỗi trước khi trả kết quả cuối cùng.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Lưu checkpoint sau mỗi bước và tự động chạy lại từ checkpoint gần nhất, không cần idempotency key.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Lưu checkpoint kèm idempotency key đối soát commit, đặt trần retry/deadline và fallback giữ quyền.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: checkpoint giúp tránh chạy lại từ đầu, đối soát idempotency chống lặp tác dụng phụ khi crash sau commit, còn trần retry/deadline chặn chi phí mất kiểm soát. A sai vì reflection ở prompt không khôi phục được tiến độ khi tiến trình bị ngắt. B sai vì checkpoint không tự bảo đảm exactly-once nên thiếu idempotency có thể gây gọi lặp tool đã commit."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m6-l1"></div>
@@ -2140,12 +2368,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
       </ul>
     </div>
 
-    <p>Bạn đã học từng mảnh rời: outcome vs trajectory, judge và bias, pass^k, trace, guardrail, rollout. Giờ cần thấy chúng khớp trên <strong>một hệ agent ví dụ</strong>: một research/support agent minh họa, chạy đủ vòng.</p>
-
-    <div class="callout info">
-      <div class="callout-title">Đây là một hệ ví dụ</div>
-      <p>Hệ agent dưới đây là <strong>minh họa</strong> để gắn ba trụ vào, không phải hệ production của một tổ chức cụ thể. Các con số reliability là <em>ví dụ vận hành, không phải chuẩn ngành</em>. Dùng để thấy hình dạng, rồi đo lại cho hệ của bạn.</p>
-    </div>
+    <p>Bạn đã học từng mảnh rời: outcome vs trajectory, judge và bias, pass^k, trace, guardrail, rollout. Dưới đây là cách ba trụ khớp thành một hệ thống hoàn chỉnh trên một research/support agent minh hoạ.</p>
 
     <figure class="figure">
       <div class="diagram-viewport" role="region" tabindex="0" aria-label="Sơ đồ; cuộn ngang để đọc đầy đủ nhãn" style="--diagram-width:640px"><svg viewBox="0 0 640 250" role="img" aria-label="Bản đồ hệ: một agent ví dụ ở giữa, ba lớp chồng lên: lớp trace observability, lớp eval offline và online, lớp gate shadow canary, mỗi lớp trỏ tới bài đã học">
@@ -2180,7 +2403,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <div class="concept">
       <h4>Mỗi con số treo vào một quyết định</h4>
-      <p>Bảng dưới là fixture tổng hợp tái tính được, không phải phép đo từ tổ chức nào. Hai cấu hình được thử trên 100 task cùng bộ và rubric; dữ liệu gộp chưa đủ suy khác biệt có ý nghĩa. B đạt nhiều task hơn nhưng dùng nhiều tiền và giờ người hơn; chọn theo mức chất lượng/rủi ro và budget, không từ một headline architecture.</p>
+      <p>So sánh hai cấu hình trên cùng 100 task và cùng rubric: cấu hình B đạt nhiều task hơn nhưng tốn gấp đôi chi phí cho mỗi task đạt và giảm năng suất theo giờ người. Quyết định chọn cấu hình phải dựa trên điểm cân bằng giữa chất lượng, rủi ro và tổng ngân sách (compute lẫn giờ người).</p>
     </div>
 
     <div class="table-wrap">
@@ -2201,30 +2424,34 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
         </tbody>
       </table>
     </div>
-    <p>Mỗi SLI cần mẫu số, cửa sổ, segment và owner. Threshold là policy vận hành đặt trước theo baseline và tác động; noisy threshold cần số quan sát tối thiểu và uncertainty, hard invariant có thể dừng ngay. Token telemetry hỗ trợ đối soát usage; tiền cần đơn giá/billing và tránh đếm trùng, không suy chi phí từ tên metric.</p>
+    <p>Gắn cho mỗi SLI một mẫu số rõ ràng, cửa sổ đo, phân khúc và người phụ trách (owner). Đặt ngưỡng theo mức nền và tác động thực tế: ngưỡng cho chỉ số nhiễu cần cỡ mẫu tối thiểu kèm độ bất định, còn bất biến cứng cho phép dừng ngay.</p>
 
     <div class="callout warn">
       <div class="callout-title">So sánh hai kiến trúc agent: giữ ngân sách gần nhau trước đã</div>
-      <p>So kiến trúc bằng task ghép cặp, cùng policy/oracle và các segment, ghi compute, wall time cùng tổng lao động người. Có thể so ở budget gần nhau hoặc vẽ đường chất lượng–chi phí; không buộc token bằng nhau vì model, cache và đơn giá khác. Nếu B tăng success nhưng giảm task đạt/giờ người, đây là tradeoff cần quyết định, chưa chứng minh architecture gây cải thiện.</p>
-      <p>Để đối soát chi phí theo vai, ghi operation/agent role, parent hoặc link, model/config liên quan và usage/billing reference cần thiết theo policy. Effort chỉ ghi nếu API thực sự có và được phép; role/parent không thay dữ liệu tiền. Có thể nhóm bằng các field tương đương, không bắt buộc đúng ba thuộc tính hay một backend cụ thể.</p>
+      <p>So sánh hai kiến trúc bằng task ghép cặp trên cùng policy và oracle, ghi đủ chi phí tính toán, thời gian chờ và tổng giờ người (review + rework). Vẽ đường đánh đổi chất lượng–chi phí thay vì chọn theo một con số tổng. Để hạch toán chi phí theo vai trò, gắn nhãn operation/agent role, quan hệ cha–con và tham chiếu billing trên span theo chính sách của đội.</p>
     </div>
 
     <div class="callout success">
       <div class="callout-title">Việc làm trong 24 giờ tới</div>
-      <p>Mở agent của bạn. Chọn MỘT lỗi thật gần đây → biến thành một eval case (bài 5.1) → thêm một outcome check query trạng thái thật (bài 1.2) → xác nhận bạn đang trace theo policy/sampling (bài 4.1). Đó là vòng flywheel đầu tiên của bạn, khởi động.</p>
+      <p>Mở agent của bạn. Chọn MỘT lỗi thật gần đây → biến thành một eval case (bài 5.1) → thêm một outcome check query trạng thái thật (bài 1.2) → xác nhận bạn đang trace theo policy/sampling (bài 4.1). Đó là vòng flywheel đầu tiên của bạn (như bản đồ bài 1.3).</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Hệ agent và bảng 100 task ở trên là ví dụ minh hoạ để gắn ba trụ vào, không phải số liệu production hay chuẩn ngành; dữ liệu gộp không đủ kết luận khác biệt có ý nghĩa hay quan hệ nhân quả nếu thiếu so sánh ghép cặp và độ bất định. Không suy chi phí tiền trực tiếp từ tên metric token mà phải đối soát đơn giá và hoá đơn billing để tránh đếm trùng.</p>
     </div>
 
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">So task đạt cùng tổng tiền/giờ</span> người và uncertainty; bảng fixture cho thấy quality–cost tradeoff, không có kiến trúc thắng mặc định.</p>
+      <p><span class="hl">So sánh kiến trúc trên cùng</span> bộ task ghép cặp bằng cả tỷ lệ đạt, chi phí mỗi task đạt, giờ người và độ bất định.</p>
     </div>
 
     <div class="quiz" data-correct="0">
       <span class="eyebrow">Kiểm tra nhanh</span>
       <p class="quiz-q">Fixture B đạt 90/100 với $45 và 450 phút người; A đạt 80/100 với $20 và 300 phút. Kết luận nào đúng?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>B tăng tỷ lệ đạt nhưng chi phí/task đạt $0,50 so $0,25, và 12 so 16 task đạt/giờ người; cần quyết định tradeoff và kiểm cặp task/uncertainty.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Token không liên quan độ tin cậy, nên bỏ qua khi nói về reliability.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Luôn chọn B vì thêm worker tự chứng minh chất lượng tốt hơn bất kể budget.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="A đúng: 45/90 = 0,50; 20/80 = 0,25; 90/7,5 = 12 và 80/5 = 16. Không có đủ kết quả ghép cặp hay mẫu lặp để suy causal effect hoặc độ chắc chắn. B bỏ budget; C tuyệt đối hóa số worker."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>B tăng tỷ lệ đạt nhưng tốn $0,50/task (so $0,25) và chỉ đạt 12 task/giờ người (so 16): cần cân nhắc.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>B vượt A 10 điểm phần trăm nên là lựa chọn tốt hơn, vì chi phí compute có thể giảm dần sau khi triển khai.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>A thắng tuyệt đối vì tổng chi phí thấp hơn và tốc độ xử lý nhanh hơn, không cần xét mục tiêu chất lượng.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="A đúng: tính lại ta có 45/90 = $0,50 so với 20/80 = $0,25 và 90/7,5 = 12 so với 80/5 = 16 task/giờ người — phải cân bằng chất lượng với tổng ngân sách và kiểm thêm ghép cặp/uncertainty. B sai vì bỏ qua chi phí và giờ người tăng gấp đôi. C sai vì chỉ nhìn rẻ mà bỏ qua ngưỡng chất lượng tối thiểu của bài toán."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m6-l2"></div>
@@ -2252,7 +2479,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
     <div class="objectives">
       <span class="eyebrow">Sau bài này bạn có thể</span>
       <ul>
-        <li>Các phép kiểm và điều kiện áp dụng theo từng bài.</li>
+        <li>Tra cứu nhanh các phép kiểm và điều kiện áp dụng theo từng bài.</li>
         <li>Chạy một checklist thứ tự khi dựng reliability cho agent mới.</li>
         <li>Định vị mọi khái niệm đã học trên bản đồ ba trụ flywheel.</li>
       </ul>
@@ -2294,7 +2521,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
 
     <span class="eyebrow" style="display:block;margin-top:6px">Distill · mỗi bài một dòng mang đi</span>
     <div class="table-wrap">
-      <table><thead><tr><th>Bài</th><th class="detail-column">Mang đi</th></tr></thead><tbody><tr><td>1.1</td><td>Một lần pass là quan sát; kiểm outcome, bất biến và nhiều lần thử. Phần mềm thường cũng có nhiễu; trace chỉ chứa những gì instrument và được phép ghi.</td></tr><tr><td>1.2</td><td>Đối soát outcome độc lập cùng policy và tác dụng phụ; lời tự báo không chứng minh commit. Nhất quán không đồng nghĩa đúng.</td></tr><tr><td>1.3</td><td>Eval, observability và gate bổ sung nhau; trace có chọn lọc và provenance giúp biến lỗi thành regression kiểm được.</td></tr><tr><td>2.1</td><td>Dùng lỗi quan sát lẫn fixture rủi ro và case bình thường; coverage quan trọng hơn một số trace “đủ saturation”.</td></tr><tr><td>2.2</td><td>Triage lỗi quan sát đầu tiên rồi rà lỗi độc lập; hotspot cần mẫu số và kiểm nguyên nhân, không chỉ đếm triệu chứng.</td></tr><tr><td>2.3</td><td>Code grader cần oracle đúng; parse JSON và so ID/quyền/amount theo hợp đồng, không dùng độ giống text để cấp quyền.</td></tr><tr><td>3.1</td><td>Rubric tách chiều, reference độc lập và đường Unknown giúp chẩn đoán; judge riêng mỗi chiều là lựa chọn cần đo, không bảo đảm.</td></tr><tr><td>3.2</td><td>Swap phát hiện không nhất quán, không chứng minh đúng. Hiệu chuẩn positive class, TPR/TNR, precision và abstention trên holdout.</td></tr><tr><td>3.3</td><td>p/pass@1, pass@k và pass^k trả lời ba câu khác nhau; pᵏ cần cùng p và độc lập. Fixed-k gate được phép khi định rõ mục tiêu và uncertainty.</td></tr><tr><td>4.1</td><td>Span biểu diễn operation, trace nối chúng; không cộng duration chồng lấn hay token bị ghi trùng, và không mặc định một run luôn một trace.</td></tr><tr><td>4.2</td><td>Pin convention/instrumentation đã kiểm; allowlist cả metadata, kiểm capture bằng sentinel và adapter bằng fixture schema.</td></tr><tr><td>4.3</td><td>Replay và online cùng giúp phát hiện drift. Shape không xác định task mix; tín hiệu hành vi không phải nhãn lỗi, sample lệch cần trọng số.</td></tr><tr><td>5.1</td><td>Tái hiện lỗi thành regression có owner/version; giữ holdout độc lập và retire công khai khi contract đổi. Một case khởi đầu chưa chứng nhận reliability.</td></tr><tr><td>5.2</td><td>Rule tất định có thể đọc measurement nhiễu hoặc oracle sai. Hard invariant chặn ngay; metric cần paired/cluster-aware uncertainty, không lấy min/max 5 run làm CI.</td></tr><tr><td>5.3</td><td>Kiểm trước tác dụng phụ tại service và runtime; stop không rollback. Approval bind payload/state, retry dùng intent key và recovery đúng contract.</td></tr><tr><td>5.4</td><td>Rollout giới hạn exposure, không tự chứng minh causal uplift. Shadow phải cô lập write; tách segment offline/online và test drain, rollback, recovery.</td></tr><tr><td>6.1</td><td>Reliability phụ thuộc cả model, prompt, dữ liệu và harness. Checkpoint không exactly-once; retry/fallback giữ quyền, deadline và cap ngoài agent.</td></tr><tr><td>6.2</td><td>So task đạt cùng tổng tiền/giờ người và uncertainty; bảng fixture cho thấy quality–cost tradeoff, không có kiến trúc thắng mặc định.</td></tr></tbody></table>
+      <table><thead><tr><th>Bài</th><th class="detail-column">Mang đi</th></tr></thead><tbody><tr><td>1.1</td><td>Kiểm tra outcome, bất biến và chạy lặp nhiều lần thay vì tin vào một lần pass duy nhất.</td></tr><tr><td>1.2</td><td>Đối soát outcome độc lập với lời agent tự báo, kiểm kèm policy và tác dụng phụ cấm.</td></tr><tr><td>1.3</td><td>Nối eval, observability và gate thành một vòng khép kín để biến mọi lỗi sản phẩm thành ca kiểm thử hồi quy có provenance.</td></tr><tr><td>2.1</td><td>Bắt đầu bộ eval từ 20–50 ca gồm lỗi quan sát, ca bình thường và fixture rủi ro, ưu tiên độ phủ theo từng nhóm.</td></tr><tr><td>2.2</td><td>Đánh dấu lỗi đầu tiên để định vị điểm nóng kèm mẫu số rõ ràng, sau đó rà thêm các vi phạm độc lập.</td></tr><tr><td>2.3</td><td>Ưu tiên code grader có oracle đã kiểm chứng: parse JSON và so chính xác ID, quyền, số tiền thay vì dùng độ giống văn bản.</td></tr><tr><td>3.1</td><td>Tách rubric theo từng chiều, yêu cầu trích dẫn bằng chứng, cho phép trả về Unknown và hiệu chuẩn judge trên bộ nhãn độc lập.</td></tr><tr><td>3.2</td><td>Chạy swap-and-check để bắt bất đồng vị trí, rồi hiệu chuẩn TPR, TNR, precision và tỷ lệ abstain của judge trên tập holdout.</td></tr><tr><td>3.3</td><td>Báo rõ p (pass@1), pass@k hay pass^k kèm giá trị k, task mix và độ bất định trước khi dùng làm cổng triển khai.</td></tr><tr><td>3.4</td><td>Kiểm thử agent nhiều lượt bằng trạng thái DB cuối, kiểm toán simulator, đo riêng Skill/MCP, context rot, red-team và phân tầng chi phí judge.</td></tr><tr><td>4.1</td><td>Đọc trace theo critical path và ranh giới tính phí: không cộng thời lượng các span chồng lấn hay token bị ghi trùng tầng.</td></tr><tr><td>4.2</td><td>Pin phiên bản convention và instrumentation, lập allowlist metadata, tắt capture nội dung mặc định và kiểm tra rò rỉ bằng chuỗi sentinel.</td></tr><tr><td>4.3</td><td>Kết hợp replay định kỳ và chấm mẫu online có phân tầng trọng số để phát hiện cả trôi hành vi lẫn trôi phân phối.</td></tr><tr><td>5.1</td><td>Biến mỗi lỗi production thành một ca hồi quy có owner và phiên bản, giữ riêng tập holdout và ghi chú công khai khi retire.</td></tr><tr><td>5.2</td><td>Leo thang gate qua reporting, calibration rồi mới blocking; chặn ngay bất biến cứng và dùng so sánh ghép cặp có cluster-aware cho metric nhiễu.</td></tr><tr><td>5.3</td><td>Chặn tác dụng phụ trước khi thực thi tại cả service và runtime; gắn phê duyệt vào payload/state và dùng khoá idempotency theo intent.</td></tr><tr><td>5.4</td><td>Triển khai theo từng tầng shadow → canary → ramp → full, cô lập tác dụng ghi khi shadow, tách phân khúc và kiểm thử drain/recovery trước khi mở rộng.</td></tr><tr><td>6.1</td><td>Bọc model bằng checkpoint, trần retry, trạng thái kết thúc tường minh và đối soát idempotency để kiểm soát cả model, prompt lẫn harness.</td></tr><tr><td>6.2</td><td>So sánh kiến trúc trên cùng bộ task ghép cặp bằng cả tỷ lệ đạt, chi phí mỗi task đạt, giờ người và độ bất định.</td></tr></tbody></table>
     </div>
 
     <span class="eyebrow" style="display:block;margin-top:6px">Checklist · khi dựng reliability cho agent mới</span>
@@ -2311,26 +2538,31 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
       <li><h4>Rollout shadow → canary</h4><p>Đi shadow → canary → ramp → full, mỗi tầng trả lời một câu hỏi riêng; đừng nhảy thẳng 100% khi chưa có tín hiệu tương đương (5.4).</p></li>
     </ol>
 
+    <div class="callout info">
+      <div class="callout-title">Giới hạn</div>
+      <p>Checklist 10 bước là lộ trình ưu tiên để bắt đầu nhanh, không thay thế cho việc kiểm chứng từng vòng phản hồi, độ bất định và người chịu trách nhiệm theo mức rủi ro riêng của hệ thống bạn.</p>
+    </div>
+
     <div class="takeaway" role="note" aria-label="Ghi nhớ">
-      <p><span class="hl">Dùng bản đồ để chọn một</span> failure, outcome oracle và policy gate; giữ bằng chứng, uncertainty, owner và đường dừng trước khi tăng exposure.</p>
+      <p><span class="hl">Chọn một lỗi thật, viết</span> outcome oracle và đặt cổng kiểm duyệt kèm owner và nút dừng trước khi tăng lưu lượng.</p>
     </div>
 
     <div class="quiz" data-correct="0">
       <span class="eyebrow">Kiểm tra nhanh · Capstone 1</span>
       <p class="quiz-q">Một đội chuẩn bị launch agent đặt lịch. Họ khoe "eval 95% pass", dùng một LLM-judge mới wire thẳng vào blocking gate, và judge chấm dựa trên câu cuối agent nói ("Đã đặt lịch xong"). Đọc reliability nào đúng nhất?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Ba lỗ hổng cùng lúc: 95% có thể là pass@k (best-of-k), trong khi cái user gặp mỗi lượt là p (tỷ lệ đúng một-shot); judge mới chưa đủ bằng chứng để làm gate chất lượng; và chấm theo câu cuối agent tự nói bỏ qua outcome — phải sửa cả ba trước launch.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>95% pass đã đủ cao để launch, chỉ cần theo dõi thêm sau khi lên production.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Vấn đề chỉ nằm ở judge — đổi sang một judge mạnh hơn rồi giữ nguyên cách báo chỉ số và cách chấm.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="A đúng: ba lỗ hổng span ba trụ — 95% có thể là pass@k, còn cái user gặp mỗi lượt là p (3.3); một judge chưa calibrate không được wire thẳng vào blocking (5.2); và chấm theo câu cuối agent tự nói bỏ qua outcome, phải query trạng thái thật (1.2). B sai: pass@k cao chưa xác định p mà user thực gặp, cũng không nói gì về độ nhất quán. C sai: judge mạnh hơn không sửa việc báo sai chỉ số lẫn việc không kiểm outcome."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Thiếu cả ba trụ: chưa rõ 95% là p hay pass@k, judge chưa hiệu chuẩn đã chặn CI và bỏ qua outcome.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Mức 95% đã đủ đạt ngưỡng launch; chỉ cần bật thêm online tracing để theo dõi lỗi đặt lịch sau khi phát hành.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Chỉ cần thay LLM-judge bằng bản mạnh hơn đã hiệu chuẩn TPR/TNR, giữ nguyên cách chấm theo câu xác nhận cuối.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="A đúng: cần làm rõ loại chỉ số (p theo task mix hay pass@k, bài 3.3), hiệu chuẩn judge qua reporting trước khi blocking (bài 5.2) và đối soát outcome thật trong hệ đặt lịch thay vì lời tự báo (bài 1.2). B sai vì 95% không rõ chỉ số và dựa trên lời tự báo chưa chứng minh hệ hoạt động thật. C sai vì judge mạnh hơn vẫn bị đánh lừa nếu chỉ đọc câu cuối mà không query trạng thái thật."></div>
     </div>
 
     <div class="quiz" data-correct="2">
       <span class="eyebrow">Kiểm tra nhanh · Capstone 2</span>
       <p class="quiz-q">Một agent pass offline eval (xanh) rồi ship thẳng 100% user. Vài tuần sau chất lượng tụt dần mà error rate không đổi; và một lần nó gọi tool nguy hiểm với args sai. Bộ thực hành nào lẽ ra đã chặn/bắt được cả hai?</p>
-      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chỉ cần tăng tần suất chạy offline eval là bắt được drift và chặn luôn tool nguy hiểm.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Drift chắc chắn do model, nên thay model mới là cách duy nhất; guardrail và rollout không liên quan.</span></button>
-      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Ba lớp bù nhau: replay theo lịch và mẫu online giúp phát hiện drift, rồi kiểm task mix và dependency version, kiểm quyền và args trước hành động ở service/runtime, và rollout shadow→canary lộ regression sớm thay vì nhảy thẳng 100%.</span></button>
-      <div class="quiz-feedback" role="status" data-explain="C đúng: ba lớp bù nhau — với drift phải hỏi loại nào: replay và online bổ sung nhau, rồi đối chiếu input mix và dependency version (4.3); kiểm quyền và args trước hành động ở service/runtime (5.3); và rollout shadow→canary lộ regression segment trước khi tới 100% user (5.4). A sai không phải vì offline vô dụng mà vì 'chạy thường xuyên hơn' lúc CI không đồng nghĩa chạy trên endpoint live, và offline cũng không chặn được tool-call inline. B sai: drift chưa chắc do model, và bỏ qua guardrail + rollout là bỏ hai lớp bảo vệ khác nhau."></div>
+      <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Chạy bộ offline eval hằng ngày thay vì mỗi lần release và thêm câu cấm gọi tool nguy hiểm vào system prompt.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Ghim cố định snapshot model để ngăn behavior drift và dùng output guardrail lọc câu trả lời lỗi sau khi tool chạy.</span></button>
+      <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Kết hợp replay + mẫu online bắt drift, kiểm quyền/args tại service + tool guardrail và rollout shadow → canary.</span></button>
+      <div class="quiz-feedback" role="status" data-explain="C đúng: replay và mẫu online theo segment bắt được cả behavior lẫn distribution drift (bài 4.3), validation ở service + tool guardrail chặn tham số nguy hiểm trước khi thực thi (bài 5.3) và shadow → canary giới hạn rủi ro sớm (bài 5.4). A sai vì offline không bắt được distribution drift mới và lời dặn prompt không chặn cứng được tool call. B sai vì pin model không chặn distribution drift và output guardrail chạy quá muộn sau khi tool đã thực thi."></div>
     </div>
   </div>
   <div class="lesson-nav" data-navfor="m7-l1"></div>
@@ -2362,25 +2594,26 @@ const STORAGE_PREFIX = 'ai-course:';
 
 /* One row per lesson, in order. `part` groups them in the sidebar. */
 const LESSONS = [
-  {id:'m1-l1', mod:1, part:'Phần I · Nền tảng', title:'Agent hỏng khác phần mềm thường', desc:"Một lần pass là quan sát; kiểm outcome, bất biến và nhiều lần thử. Phần mềm thường cũng có nhiễu; trace chỉ chứa những gì instrument và được phép ghi."},
-  {id:'m1-l2', mod:1, part:'Phần I · Nền tảng', title:'«Đáng tin» nghĩa là gì: outcome vs trajectory', desc:"Đối soát outcome độc lập cùng policy và tác dụng phụ; lời tự báo không chứng minh commit. Nhất quán không đồng nghĩa đúng."},
-  {id:'m1-l3', mod:1, part:'Phần I · Nền tảng', title:'Bản đồ ba trụ: eval · observability · gate', desc:"Eval, observability và gate bổ sung nhau; trace có chọn lọc và provenance giúp biến lỗi thành regression kiểm được."},
-  {id:'m2-l1', mod:2, part:'Phần II · Dựng bộ eval', title:'Bộ eval bắt đầu từ lỗi thật', desc:"Dùng lỗi quan sát lẫn fixture rủi ro và case bình thường; coverage quan trọng hơn một số trace “đủ saturation”."},
-  {id:'m2-l2', mod:2, part:'Phần II · Dựng bộ eval', title:'Chấm cả hai: outcome + trajectory theo từng bước', desc:"Triage lỗi quan sát đầu tiên rồi rà lỗi độc lập; hotspot cần mẫu số và kiểm nguyên nhân, không chỉ đếm triệu chứng."},
-  {id:'m2-l3', mod:2, part:'Phần II · Dựng bộ eval', title:'Code verifier: check rõ, oracle cần kiểm', desc:"Code grader cần oracle đúng; parse JSON và so ID/quyền/amount theo hợp đồng, không dùng độ giống text để cấp quyền."},
-  {id:'m3-l1', mod:3, part:'Phần III · LLM-judge & chỉ số tin cậy', title:'LLM-as-judge: pointwise, pairwise, rubric tách chiều', desc:"Rubric tách chiều, reference độc lập và đường Unknown giúp chẩn đoán; judge riêng mỗi chiều là lựa chọn cần đo, không bảo đảm."},
-  {id:'m3-l2', mod:3, part:'Phần III · LLM-judge & chỉ số tin cậy', title:'Judge: đo và giảm thiên lệch', desc:"Swap phát hiện không nhất quán, không chứng minh đúng. Hiệu chuẩn positive class, TPR/TNR, precision và abstention trên holdout."},
-  {id:'m3-l3', mod:3, part:'Phần III · LLM-judge & chỉ số tin cậy', title:'pass@k vs pass^k — và giới hạn của phép đo', desc:"p/pass@1, pass@k và pass^k trả lời ba câu khác nhau; pᵏ cần cùng p và độc lập. Fixed-k gate được phép khi định rõ mục tiêu và uncertainty."},
-  {id:'m4-l1', mod:4, part:'Phần IV · Quan sát production', title:'Trace và span: giải phẫu một lần chạy agent', desc:"Span biểu diễn operation, trace nối chúng; không cộng duration chồng lấn hay token bị ghi trùng, và không mặc định một run luôn một trace."},
-  {id:'m4-l2', mod:4, part:'Phần IV · Quan sát production', title:'OpenTelemetry GenAI: convention đang đổi, content vẫn opt-in', desc:"Pin convention/instrumentation đã kiểm; allowlist cả metadata, kiểm capture bằng sentinel và adapter bằng fixture schema."},
-  {id:'m4-l3', mod:4, part:'Phần IV · Quan sát production', title:'Ba làn: offline · guardrail · online, và flywheel nuôi eval', desc:"Replay và online cùng giúp phát hiện drift. Shape không xác định task mix; tín hiệu hành vi không phải nhãn lỗi, sample lệch cần trọng số."},
-  {id:'m5-l1', mod:5, part:'Phần V · Cổng tin cậy', title:'Eval-driven development: mỗi regression thành test vĩnh viễn', desc:"Tái hiện lỗi thành regression có owner/version; giữ holdout độc lập và retire công khai khi contract đổi. Một case khởi đầu chưa chứng nhận reliability."},
-  {id:'m5-l2', mod:5, part:'Phần V · Cổng tin cậy', title:'CI gate cho hệ phi tất định: reporting → calibrate → blocking', desc:"Rule tất định có thể đọc measurement nhiễu hoặc oracle sai. Hard invariant chặn ngay; metric cần paired/cluster-aware uncertainty, không lấy min/max 5 run làm CI."},
-  {id:'m5-l3', mod:5, part:'Phần V · Cổng tin cậy', title:'Guardrails: kiểm trước hành động và đường dừng', desc:"Kiểm trước tác dụng phụ tại service và runtime; stop không rollback. Approval bind payload/state, retry dùng intent key và recovery đúng contract."},
-  {id:'m5-l4', mod:5, part:'Phần V · Cổng tin cậy', title:'Progressive rollout: shadow → canary → ramp → full', desc:"Rollout giới hạn exposure, không tự chứng minh causal uplift. Shadow phải cô lập write; tách segment offline/online và test drain, rollback, recovery."},
-  {id:'m6-l1', mod:6, part:'Phần VI · Vận hành', title:'Reliability: kiểm cả model, prompt và harness', desc:"Reliability phụ thuộc cả model, prompt, dữ liệu và harness. Checkpoint không exactly-once; retry/fallback giữ quyền, deadline và cap ngoài agent."},
-  {id:'m6-l2', mod:6, part:'Phần VI · Vận hành', title:'Ghép hết: ba trụ chạy trên một hệ agent ví dụ', desc:"So task đạt cùng tổng tiền/giờ người và uncertainty; bảng fixture cho thấy quality–cost tradeoff, không có kiến trúc thắng mặc định."},
-  {id:'m7-l1', mod:7, part:'Tổng kết', title:'Tổng kết · Cheat sheet 1 trang', desc:"Dùng bản đồ để chọn một failure, outcome oracle và policy gate; giữ bằng chứng, uncertainty, owner và đường dừng trước khi tăng exposure."},
+  {id:'m1-l1', mod:1, part:'Phần I · Nền tảng', title:'Agent hỏng khác phần mềm thường', desc:"Kiểm tra outcome, bất biến và chạy lặp nhiều lần thay vì tin vào một lần pass duy nhất."},
+  {id:'m1-l2', mod:1, part:'Phần I · Nền tảng', title:'«Đáng tin» nghĩa là gì: outcome vs trajectory', desc:"Đối soát outcome độc lập với lời agent tự báo, kiểm kèm policy và tác dụng phụ cấm."},
+  {id:'m1-l3', mod:1, part:'Phần I · Nền tảng', title:'Bản đồ ba trụ: eval · observability · gate', desc:"Nối eval, observability và gate thành một vòng khép kín để biến mọi lỗi sản phẩm thành ca kiểm thử hồi quy có provenance."},
+  {id:'m2-l1', mod:2, part:'Phần II · Dựng bộ eval', title:'Bộ eval: lỗi quan sát và fixture rủi ro', desc:"Bắt đầu bộ eval từ 20–50 ca gồm lỗi quan sát, ca bình thường và fixture rủi ro, ưu tiên độ phủ theo từng nhóm."},
+  {id:'m2-l2', mod:2, part:'Phần II · Dựng bộ eval', title:'Chấm cả hai: outcome + trajectory theo từng bước', desc:"Đánh dấu lỗi đầu tiên để định vị điểm nóng kèm mẫu số rõ ràng, sau đó rà thêm các vi phạm độc lập."},
+  {id:'m2-l3', mod:2, part:'Phần II · Dựng bộ eval', title:'Code verifier: check rõ, oracle cần kiểm', desc:"Ưu tiên code grader có oracle đã kiểm chứng: parse JSON và so chính xác ID, quyền, số tiền thay vì dùng độ giống văn bản."},
+  {id:'m3-l1', mod:3, part:'Phần III · LLM-judge & chỉ số tin cậy', title:'LLM-as-judge: pointwise, pairwise, và rubric tách chiều', desc:"Tách rubric theo từng chiều, yêu cầu trích dẫn bằng chứng, cho phép trả về Unknown và hiệu chuẩn judge trên bộ nhãn độc lập."},
+  {id:'m3-l2', mod:3, part:'Phần III · LLM-judge & chỉ số tin cậy', title:'Judge: đo và giảm thiên lệch', desc:"Chạy swap-and-check để bắt bất đồng vị trí, rồi hiệu chuẩn TPR, TNR, precision và tỷ lệ abstain của judge trên tập holdout."},
+  {id:'m3-l3', mod:3, part:'Phần III · LLM-judge & chỉ số tin cậy', title:'pass@k vs pass^k — và giới hạn của phép đo', desc:"Báo rõ p (pass@1), pass@k hay pass^k kèm giá trị k, task mix và độ bất định trước khi dùng làm cổng triển khai."},
+  {id:'m3-l4', mod:3, part:'Phần III · LLM-judge & chỉ số tin cậy', title:'Eval agent 2026: multi-turn simulator, skill/tool và red-team', desc:"Kiểm thử agent nhiều lượt bằng trạng thái DB cuối, kiểm toán simulator, đo riêng Skill/MCP, context rot, red-team và phân tầng chi phí judge."},
+  {id:'m4-l1', mod:4, part:'Phần IV · Quan sát production', title:'Trace và span: giải phẫu một lần chạy agent', desc:"Đọc trace theo critical path và ranh giới tính phí: không cộng thời lượng các span chồng lấn hay token bị ghi trùng tầng."},
+  {id:'m4-l2', mod:4, part:'Phần IV · Quan sát production', title:'OpenTelemetry GenAI: convention đang đổi, content vẫn opt-in', desc:"Pin phiên bản convention và instrumentation, lập allowlist metadata, tắt capture nội dung mặc định và kiểm tra rò rỉ bằng chuỗi sentinel."},
+  {id:'m4-l3', mod:4, part:'Phần IV · Quan sát production', title:'Ba làn: offline · guardrail · online, và flywheel nuôi eval', desc:"Kết hợp replay định kỳ và chấm mẫu online có phân tầng trọng số để phát hiện cả trôi hành vi lẫn trôi phân phối."},
+  {id:'m5-l1', mod:5, part:'Phần V · Cổng tin cậy', title:'Eval-driven development: mỗi regression thành test vĩnh viễn', desc:"Biến mỗi lỗi production thành một ca hồi quy có owner và phiên bản, giữ riêng tập holdout và ghi chú công khai khi retire."},
+  {id:'m5-l2', mod:5, part:'Phần V · Cổng tin cậy', title:'CI gate cho hệ phi tất định: reporting → calibrate → blocking', desc:"Leo thang gate qua reporting, calibration rồi mới blocking; chặn ngay bất biến cứng và dùng so sánh ghép cặp có cluster-aware cho metric nhiễu."},
+  {id:'m5-l3', mod:5, part:'Phần V · Cổng tin cậy', title:'Guardrails: kiểm trước hành động và đường dừng', desc:"Chặn tác dụng phụ trước khi thực thi tại cả service và runtime; gắn phê duyệt vào payload/state và dùng khoá idempotency theo intent."},
+  {id:'m5-l4', mod:5, part:'Phần V · Cổng tin cậy', title:'Progressive rollout: shadow → canary → ramp → full', desc:"Triển khai theo từng tầng shadow → canary → ramp → full, cô lập tác dụng ghi khi shadow, tách phân khúc và kiểm thử drain/recovery trước khi mở rộng."},
+  {id:'m6-l1', mod:6, part:'Phần VI · Vận hành', title:'Reliability: kiểm cả model, prompt và harness', desc:"Bọc model bằng checkpoint, trần retry, trạng thái kết thúc tường minh và đối soát idempotency để kiểm soát cả model, prompt lẫn harness."},
+  {id:'m6-l2', mod:6, part:'Phần VI · Vận hành', title:'Ghép hết: ba trụ chạy trên một hệ agent ví dụ', desc:"So sánh kiến trúc trên cùng bộ task ghép cặp bằng cả tỷ lệ đạt, chi phí mỗi task đạt, giờ người và độ bất định."},
+  {id:'m7-l1', mod:7, part:'Tổng kết', title:'Tổng kết · Cheat sheet 1 trang', desc:"Chọn một lỗi thật, viết outcome oracle và đặt cổng kiểm duyệt kèm owner và nút dừng trước khi tăng lưu lượng."},
 ];
 
 const PANES = ['overview','complete'];
@@ -2601,6 +2834,26 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'){if(!cur){location.hash=LESSONS[0].id}else if(i>-1&&i<LESSONS.length-1){location.hash=LESSONS[i+1].id}else if(i===LESSONS.length-1){location.hash='complete'}}
   else{if(i>0){location.hash=LESSONS[i-1].id}else if(i===0){location.hash='overview'}}
 });
+
+
+/* Interactive pass@k vs pass^k calculator (m3-l3) */
+(function(){
+  const sp=document.getElementById('pk-p'), sk=document.getElementById('pk-k');
+  const pv=document.getElementById('pk-pval'), kv=document.getElementById('pk-kval'), out=document.getElementById('pk-out');
+  if(!sp||!sk||!out)return;
+  function render(){
+    const p=Number(sp.value)/100, k=Number(sk.value);
+    pv.textContent=sp.value+'%'; kv.textContent=String(k);
+    const atk=1-Math.pow(1-p,k), powk=Math.pow(p,k);
+    const card=(lbl,num,sub,hi)=>'<div style="padding:10px 12px;border-radius:8px;border:1px solid '+(hi||'var(--border)')+';background:var(--surface)"><div style="font-size:12px;color:var(--ink-2)">'+lbl+'</div><div class="mono" style="font-size:18px;font-weight:700;margin-top:2px">'+num+'</div><div style="font-size:12px;color:var(--ink-2);margin-top:2px">'+sub+'</div></div>';
+    out.innerHTML=
+      card('pass@'+k,(atk*100).toFixed(1).replace('.',',')+'%','Ít nhất 1 lần đúng trong '+k+' lượt')
+     +card('pass^'+k,(powk*100).toFixed(1).replace('.',',')+'%','Đúng liên tiếp cả '+k+' lượt',powk>=0.5?'var(--success)':'var(--warning)')
+     +card('Chênh lệch',(Math.abs(atk-powk)*100).toFixed(1).replace('.',',')+' điểm %','Khoảng cách giữa demo và production');
+  }
+  sp.addEventListener('input',render); sk.addEventListener('input',render); render();
+})();
+
 </script>
 </body>
 </html>

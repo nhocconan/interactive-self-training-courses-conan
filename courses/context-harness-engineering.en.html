@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- TRANSLATION_PARENT: vi LOCALE: en LAST_SYNCED: 2026-11-13 SIBLINGS: context-harness-engineering.html -->
+<!-- TRANSLATION_PARENT: vi LOCALE: en LAST_SYNCED: 2026-12-03 SIBLINGS: context-harness-engineering.html -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -324,7 +324,7 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
       <div class="hero">
         <div class="hero-inner">
           <h1>Context &amp; Harness Engineering</h1>
-          <p class="hero-sub">Trace a failed tool call from the prompt through the model’s context to the runtime. Use the trace to decide whether to change the instructions, the retrieved data or the permissions the runtime enforces.</p>
+          <p class="hero-sub">Diagnose and design AI systems across three layers — prompt, context, and harness: budget attention and prompt caching, govern memory lifecycle, bound agent loops, and enforce authorization in the runtime.</p>
           <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
             <a class="btn btn-primary" id="start-btn">Start learning</a>
             <a class="btn btn-ghost" href="#curriculum">View curriculum</a>
@@ -344,31 +344,36 @@ footer.site{border-top:1px solid var(--border);padding:26px 24px;text-align:cent
           <table>
             <thead><tr><th style="width:220px">Term</th><th class="detail-column">Meaning (as used in this course)</th></tr></thead>
             <tbody>
-              <tr><td><strong>Context window</strong></td><td>The full sequence of tokens the model sees in a single forward pass — system prompt, tools, documents, history, current message.</td></tr>
-              <tr><td><strong>Context rot</strong></td><td>The name for the tendency of many models to use context less reliably as input grows longer; how much they degrade depends on the model, the task, position and noise. The name comes from the <em>Context Rot</em> report (Chroma, Jul 2025), measured on 18 LLMs which the report itself describes as "including the state-of-the-art GPT-4.1, Claude 4, Gemini 2.5, and Qwen3 models": those four are the newest end of the list, not all 18. None from 2026.</td></tr>
-              <tr><td><strong>Attention budget</strong></td><td>A useful mental model: every new token adds both signal and competition. It is not an official meter in the API.</td></tr>
-              <tr><td><strong>Lost in the middle</strong></td><td>Empirical results show information in the middle of a long input can be used less well than at the start or end; not every model/task follows the same U-shaped curve. The original paper (TACL, 2024) measured 2023-era models — read it as a design warning, not as a figure for the model you run today.</td></tr>
-              <tr><td><strong>Prompt caching / prefix</strong></td><td>Reuse processing for a matching rendered <em>prefix</em> up to an eligible cache boundary. Providers differ in breakpoints, TTL and pricing; the durable rule is stable prefix first, variable suffix last.</td></tr>
-              <tr><td><strong>Tool registry</strong></td><td>The available tool catalog. Upfront registration loads definitions into context; API deferred loading keeps deferred definitions out until discovery. Claude Code separately starts with tool names and server instructions. Measure the actual request.</td></tr>
-              <tr><td><strong>JIT retrieval</strong></td><td>Fetch information <em>when needed</em> via tool search instead of loading everything up front — fewer tokens, higher accuracy.</td></tr>
-              <tr><td><strong>Compaction</strong></td><td>Summarize-and-reset a bloated conversation history to reclaim token budget and fight context rot.</td></tr>
-              <tr><td><strong>Working memory / scratchpad</strong></td><td>Agent state written out to a file/note externally instead of kept entirely inside the context window.</td></tr>
-              <tr><td><strong>Subagent</strong></td><td>A child agent that runs heavy work in an isolated context and returns only a compact summary to the parent agent.</td></tr>
-              <tr><td><strong>Provenance</strong></td><td>The origin + trust/authority + freshness of a piece of context: who created it, what class of claim it may override, and how long it remains valid.</td></tr>
-              <tr><td><strong>Trust boundary / untrusted context</strong></td><td>A boundary between instructions you deliberately trust and content the agent merely reads. Web pages, emails, documents, RAG chunks and tool outputs are data by default; they never grant permission just because they contain imperative text.</td></tr>
-              <tr><td><strong>Write gate</strong></td><td>A verification gate placed before a fact is written to long-term memory — only what has passed a verifier or a human gets in, so one misunderstanding doesn't stick to every later session.</td></tr>
-              <tr><td><strong>Structured output</strong></td><td>Forcing the model to return against a schema (JSON) so infrastructure can consume &amp; validate it.</td></tr>
-              <tr><td><strong>Harness</strong></td><td>The whole runtime around the model: tools, loop, memory, recovery, observability, authorization — where an AI feature becomes a product.</td></tr>
-              <tr><td><strong>Hook</strong></td><td>A hook point in the harness that automatically runs an action (e.g. run tests after every edit) without the model having to call it.</td></tr>
-              <tr><td><strong>MCP / ToolSearch</strong></td><td>MCP is a standard for connecting external tools to an agent; tool search/deferred loading keeps most schemas out of the model context until needed, lowering the registry token tax.</td></tr>
-              <tr><td><strong>Programmatic tool calling</strong></td><td>Let the model write code that chains, filters or aggregates tool calls inside a sandbox so intermediate results do not all enter conversation history.</td></tr>
+              <tr><td><strong>Context window</strong></td><td>The full sequence of tokens the model sees in a single forward pass, including system prompt, tool definitions, documents, history, and the current message. Example: a 40k-token call containing a 2k system prompt, 8k tool schemas, and 30k conversation history.</td></tr>
+              <tr><td><strong>Context rot</strong></td><td>The tendency of a model to use information less reliably as input length grows. Example: an agent misses an exception in an appendix when you load 80 documents instead of the 5 most relevant passages.</td></tr>
+              <tr><td><strong>Attention budget</strong></td><td>A mental model treating model focus as finite: every added token brings both signal and competition with everything else in the window. Example: keeping 20k tokens of old logs in history lowers tool-argument accuracy on the next turn.</td></tr>
+              <tr><td><strong>Lost in the middle</strong></td><td>A positional bias where models use information placed at the start or end of a long input more reliably than information buried in the middle. Example: a refund rule placed mid-thread is ignored more often than one placed in the system prompt or right before the query.</td></tr>
+              <tr><td><strong>Prompt caching / prefix</strong></td><td>Reusing prior computation for a matching rendered prefix across requests to reduce cost and latency. Example: placing stable system instructions and tool schemas at the start while keeping timestamps and user messages at the end.</td></tr>
+              <tr><td><strong>Tool registry</strong></td><td>The catalog of tool definitions (names, descriptions, parameter schemas) exposed to the model. Example: registering 50 tools up front consumes tens of thousands of tokens, whereas deferred loading fetches schemas only when a tool is discovered.</td></tr>
+              <tr><td><strong>JIT retrieval</strong></td><td>Just-in-time retrieval provides tools so the agent fetches only the data needed for the current question instead of pre-loading everything. Example: calling <code>get_customer(id)</code> on demand rather than pasting 50 customer records into the prompt.</td></tr>
+              <tr><td><strong>Compaction</strong></td><td>Summarizing older conversation turns into a compact block to reclaim token budget while retaining key decisions. Example: running <code>/compact</code> to condense 45k tokens of earlier exploration into a 2k summary.</td></tr>
+              <tr><td><strong>Working memory / scratchpad</strong></td><td>Task state persisted to an external file or store outside the context window so it survives resets. Example: an agent updating <code>plan.md</code> so a fresh session can resume from disk.</td></tr>
+              <tr><td><strong>Subagent</strong></td><td>An isolated child agent that executes focused exploration in its own context window and returns a short summary to the parent. Example: spawning a subagent to inspect 50 files and return a 200-token finding.</td></tr>
+              <tr><td><strong>Context poisoning</strong></td><td>A failure mode where an inaccurate claim or unverified result enters history and becomes a premise for later turns. Example: an agent falsely reports a deploy succeeded and subsequent steps build on that wrong state.</td></tr>
+              <tr><td><strong>Provenance</strong></td><td>Metadata recording who created a context item, what authority class it holds, and when it expires. Example: an infrastructure note tagged with migration record <code>#42</code>, reviewer, and effective date 1 Oct.</td></tr>
+              <tr><td><strong>Trust boundary / untrusted context</strong></td><td>The separation between trusted system instructions that govern behavior and external content the model only reads as data. Example: web pages, emails, and RAG chunks are untrusted data and never grant tool permissions.</td></tr>
+              <tr><td><strong>Write gate</strong></td><td>A mandatory verification step before a fact is written into long-term memory. Example: updating shared repo memory only after checking the source record or obtaining owner sign-off.</td></tr>
+              <tr><td><strong>Structured output</strong></td><td>Constraining model responses to a typed schema (JSON) and validating the result before downstream use. Example: using <code>Output.object</code> with a Zod schema to enforce an enum <code>sentiment</code> field.</td></tr>
+              <tr><td><strong>Harness</strong></td><td>The runtime surrounding the model — tools, loop bounds, memory, recovery, observability, and authorization — that turns a model call into a product. Example: application code that checks JWTs, caps iterations, and logs every tool call.</td></tr>
+              <tr><td><strong>Idempotency</strong></td><td>The property ensuring that repeating an operation with the same operation ID produces no duplicate side effects. Example: attaching an idempotency key to <code>send_email</code> so a retry after a timeout never emails a customer twice.</td></tr>
+              <tr><td><strong>Containment</strong></td><td>Restricting up front which resources (files, network, credentials) an agent can touch at the infrastructure layer. Example: running an agent inside an OS sandbox limited to the project directory and an explicit domain allowlist.</td></tr>
+              <tr><td><strong>Ablation test</strong></td><td>Disabling one scaffold layer at a time on the same eval suite to measure which pieces still add value. Example: turning off a self-critique step after a model upgrade and comparing accuracy and latency.</td></tr>
+              <tr><td><strong>Hook</strong></td><td>A harness callback that automatically runs a deterministic action on an event without relying on the model to invoke it. Example: running the test suite after every file edit.</td></tr>
+              <tr><td><strong>Progressive disclosure</strong></td><td>Layering instructions so the agent always loads a short map first and fetches detailed procedures only when relevant. Example: keeping <code>CLAUDE.md</code> as an index and moving domain workflows into Skills.</td></tr>
+              <tr><td><strong>MCP / ToolSearch</strong></td><td>MCP (Model Context Protocol) is an open standard for connecting external tools to agents; ToolSearch loads tool schemas on demand to lower initial token cost. Example: loading 3 billing tool schemas on demand instead of 80 tools up front.</td></tr>
+              <tr><td><strong>Programmatic tool calling</strong></td><td>Letting the model write code inside a sandbox to call, filter, and aggregate multiple tools before returning a compact result to the conversation. Example: filtering 1,000 log lines in a sandbox and returning only the 5 matching errors.</td></tr>
             </tbody>
           </table>
         </div>
         <div class="callout info" style="margin-top:26px">
-          <div class="callout-title">Sources</div>
+          <div class="callout-title">Sources &amp; evidence convention</div>
           <p><a href="https://developers.openai.com/codex/agent-approvals-security" target="_blank" rel="noopener noreferrer">Codex — Agent approvals &amp; security</a>, <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI Harness Engineering</a>, <a href="https://openai.com/index/introducing-the-agents-api/" target="_blank" rel="noopener noreferrer">OpenAI Agents API</a>, <a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">OpenAI — Rethinking skills and prompts for GPT-6 Astra</a>, <a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener noreferrer">Claude Platform release notes</a>, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Claude Code Subagents</a>, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic Context Engineering</a>, <a href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">Anthropic Advanced Tool Use</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context" target="_blank" rel="noopener noreferrer">Claude — Manage tool context</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing" target="_blank" rel="noopener noreferrer">Claude — Context editing</a>, <a href="https://www.anthropic.com/engineering/how-we-contain-claude" target="_blank" rel="noopener noreferrer">Anthropic — How We Contain Claude</a>, <a href="https://cognition.com/blog/multi-agents-working" target="_blank" rel="noopener noreferrer">Cognition — Multi-Agents Working</a>, <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Claude Code Memory</a>, <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener noreferrer">Claude Code Context Window</a>, <a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">Claude Code Sandboxing</a>, <a href="https://developers.openai.com/api/docs/guides/agents-api/environments/security" target="_blank" rel="noopener noreferrer">OpenAI Agents API — Sandbox security</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Anthropic Prompt Caching</a>, <a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models" target="_blank" rel="noopener noreferrer">Anthropic — The new rules of context engineering for Claude 5 generation models</a> (Thariq Shihipar, 24 Jul 2026) and two studies, <a href="https://aclanthology.org/2024.tacl-1.9/" target="_blank" rel="noopener noreferrer">Lost in the Middle</a> and <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener noreferrer">Context Rot</a>.</p>
-          <p>Vendor-reported results apply to their workloads; measure your own task before generalizing.</p>
+          <p><strong>Evidence convention:</strong> Vendor-reported figures apply to their own workloads and token counts in diagrams illustrate mechanisms; always measure on your own evals and production traces before setting thresholds.</p>
         </div>
       </div>
     </section>
@@ -477,6 +482,7 @@ PROMPT:
               </tbody>
             </table>
           </div>
+          <p>When a symptom points directly to one layer — such as fabricated facts while the runtime and tool calls are healthy — jump straight to the <strong>context</strong> layer (retrieval, chunking, ordering) instead of auditing the entire harness first.</p>
           <div class="callout warn">
             <div class="callout-title">The "tweak the prompt first" trap</div>
             <p>The "fix the prompt first" reflex exists because the prompt is <em>visible and immediately editable</em>. Harness and context bugs demand reading logs, instrumenting code, and reasoning about state: unpleasant work. Check retrieval and runtime evidence before assuming the prompt is the cause.</p>
@@ -502,18 +508,23 @@ PROMPT:
             <p>Now rank the three layers by "amount of careful engineering invested". For most teams it is <strong>inverted</strong>: prompt-heavy, harness-light. Make that visible to the whole team.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>The harness → context → prompt sequence is a default triage order when the root cause is unclear; when logs or symptoms already isolate a specific layer (such as bad retrieved chunks), inspect that layer directly.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Prompt, context, harness are <span class="hl">three distinct layers</span>. When AI breaks in prod, diagnose <span class="hl">bottom-up — harness → context → prompt</span>; don't tweak the prompt first just because it's easy to change. The harness is where an AI feature becomes a product.</p>
+            <p>Diagnose production AI failures <span class="hl">bottom-up — harness → context → prompt</span> — instead of tweaking the prompt first because it is easy to edit; when facts are fabricated on a healthy runtime, inspect context immediately.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">A colleague's RAG chatbot returns fabricated product specs in production but works perfectly on their test queries. Where do you look <em>first</em>, and why?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Rewrite the system prompt, adding a "do not fabricate" instruction and stronger refuse-when-you-don't-know rules.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Switch to a stronger model (e.g. Opus instead of Sonnet, or a newer GPT generation).</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Prioritize inspecting <em>what actually gets retrieved into the context</em> for prod queries vs test queries; a mismatch in retrieval, chunking or ordering is the first hypothesis to test.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Add more few-shot examples of correct answers to the prompt.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="A cause worth checking early is retrieval distribution skew: test queries hit cleanly chunked seed data; prod queries hit messy real data, off-topic neighbors or stale chunks. Log the documents actually retrieved, compare them against the correct answer, fix retrieval if needed, and only then tune the prompt. If the evidence shows retrieval is fine, move on to check the model, the template and the runtime."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Tighten the system prompt with stricter refuse-when-unknown rules and ban inferring specs outside documents.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Add a schema verifier in the harness to reject replies lacking citations before inspecting retrieved data.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Inspect the actual chunks retrieved into context for prod vs test queries to check for skew or bad chunking.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Add five few-shot examples demonstrating how to extract exact technical specs from product tables.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because fabricated facts point straight to the context layer: test queries often hit clean seed data while prod queries pull stale or off-topic chunks. A is wrong because stricter wording cannot fix missing or wrong evidence. B is wrong because schema checks only enforce citation shape, not source accuracy. D is wrong because few-shot examples leave bad retrieved chunks in the window."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m1-l1"></div>
@@ -546,7 +557,7 @@ PROMPT:
 
           <div class="concept">
             <span class="eyebrow">The attention budget</span>
-            <p>The <strong>attention budget</strong> is a mental model to remember that adding tokens always has a trade-off: it adds evidence, but also adds things the model must distinguish and cost to process. Research calls the phenomenon of quality becoming less reliable as input grows longer <strong>context rot</strong>. The magnitude varies by model and task; so measure. Don't apply one universal threshold to every system.</p>
+            <p>The <strong>attention budget</strong> is a mental model showing that every added token carries a trade-off: it adds evidence while increasing competition for focus and processing cost. The drop in reliability as inputs grow longer is called <strong>context rot</strong>.</p>
           </div>
           <div class="callout danger">
             <div class="callout-title">More is only better when it adds the right signal</div>
@@ -554,8 +565,7 @@ PROMPT:
           </div>
 
           <h4>Positional bias — "lost in the middle"</h4>
-          <p>In the <em>Lost in the Middle</em> experiment, many models do better when the information they need is at the start or end of the input and worse when it's in the middle. This is a design warning, not a law for every model: keep key instructions prominent, reduce noise, and test on your actual workload.</p>
-          <p>Both sources have aged: <em>Lost in the Middle</em> (TACL, 2024) measured 2023-era models: GPT-3.5-turbo, Claude 1.3, MPT-30B, LongChat; <em>Context Rot</em> (Chroma, Jul 2025) measured 18 LLMs whose newest members are GPT-4.1, Claude 4, Gemini 2.5 and Qwen3; the rest of the roster is older still (GPT-3.5 Turbo, GPT-4 Turbo). Not one 2026-generation model among them. The U-shape is still a reasonable design warning, but if you want a number for the model you run, you have to measure it: place the same fact at the start, middle and end on your own eval.</p>
+          <p><strong>Lost in the middle</strong> describes the tendency of models to use information placed at the start or end of a long input more reliably than information buried in the middle. Place key instructions at the start or end of the window and keep the middle clean to reduce missed constraints.</p>
           <figure class="figure">
             <div class="diagram-viewport" role="region" tabindex="0" aria-label="Diagram; scroll horizontally to read all labels" style="--diagram-width:640px"><svg viewBox="0 0 640 220" role="img" aria-label="Schematic relative task performance by evidence position in cited QA and key-value experiments; some models did worse in the middle, not a measured attention curve or universal law">
               <text class="dgm-ink2" x="330" y="22" text-anchor="middle" font-size="11">Relative task performance · schematic</text>
@@ -578,7 +588,7 @@ PROMPT:
           <p>Every model call assembles <em>a single linear sequence</em>. Understanding how many tokens each segment costs, and how it interacts with the cache, is the foundation for every other context-engineering technique.</p>
           <div class="callout insight">
             <div class="callout-title">The 1M-token window · what changes, what doesn't</div>
-            <p>In the Claude API, models documented with a 1M-token window, including Fable 5.2, Opus 5.5 and Sonnet 5.5, use that capacity by default; these 1M-capable API models are priced at their standard input rates across the window rather than adding a special long-context surcharge. Client and plan limits must be checked separately. That API capacity is useful for long documents and tasks, but doesn't prove that any given monorepo or PDF will be understood in full. <strong>The context window is capacity; effective context is the part the model uses correctly on your eval.</strong></p>
+            <p>In the Claude API, models documented with a 1M-token window (Fable 5.2, Opus 5.5, Sonnet 5.5) use that capacity by default at standard input rates across the full window rather than adding a long-context surcharge. <strong>Context window</strong> is maximum capacity; <strong>effective context</strong> is the portion the model actually uses accurately on your task.</p>
           </div>
           <figure class="figure" style="padding:18px 20px 4px">
             <div class="stack-caption">a typical agent call · 200k working budget (1M ceiling)</div>
@@ -605,51 +615,25 @@ PROMPT:
 6. HISTORY    · compacted, keep decisions, drop the debate
 7. TASK       · current request + success criteria         (dynamic · last)</pre>
           </div>
-          <p>When reviewing any call, ask three questions: which part that should be in the prefix cache is dynamic? which state is living in history instead of in a file? are the success criteria in the high-attention zone (the end)? <strong>Measure:</strong> the amount of <code>cache_read</code> tokens and the eval pass rate when you change the layout. Don't trust the feeling of "that's tidier".</p>
+          <p>When reviewing any call, ask three questions: which part that should be in the prefix cache is dynamic? which state is living in history instead of in a file? are the success criteria in the high-attention zone (the end)? Verify layout changes with <code>cache_read</code> tokens and eval pass rate. Also remember that stored app state and visible UI threads do not automatically match the <code>messages</code> array sent to the model — always inspect the actual request JSON to verify which branches or failed turns enter the context.</p>
 
-          <div class="course-case" id="deepseek-branches">
-          <h4>DeepSeek chat-demo: stored history, visible branch, request payload</h4>
-          <p>You regenerate a queue answer, select the SQS version, then ask a follow-up. Sending every stored message would also reintroduce the old Redis answer. DeepSeek's static chat client keeps the alternatives but uses <code>getVisibleMessages()</code> for both display and request history: it follows <code>rootMessageId</code> and each node's <code>selectedChildId</code>.</p>
-          <figure class="figure">
-          <div class="diagram-viewport" role="region" tabindex="0" aria-label="Conversation branches; scroll horizontally to read" style="--diagram-width:720px">
-          <svg viewBox="0 0 660 270" role="img" aria-label="Only the selected path U1, A1b, U2b supplies conversation history; A1a remains stored.">
-          <rect class="dgm-box" x="20" y="100" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="100" y="139" text-anchor="middle" font-size="14">U1 · Queue question</text>
-          <rect class="dgm-box" x="250" y="20" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="330" y="47" text-anchor="middle" font-size="14">A1a · Redis</text>
-          <text class="dgm-ink2" x="330" y="70" text-anchor="middle" font-size="13">old branch retained</text>
-          <rect class="dgm-accent" x="250" y="180" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="330" y="207" text-anchor="middle" font-size="14">A1b · SQS</text>
-          <text class="dgm-ink2" x="330" y="230" text-anchor="middle" font-size="13">selected branch</text>
-          <rect class="dgm-accent" x="480" y="180" width="160" height="68" rx="10"/>
-          <text class="dgm-ink" x="560" y="207" text-anchor="middle" font-size="14">U2b · Follow-up</text>
-          <text class="dgm-ink2" x="560" y="230" text-anchor="middle" font-size="13">uses A1b history</text>
-          <path class="dgm-line" d="M180 120 H214 V54 H250" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m2l1-ds-branch-arrow)"/>
-          <path class="dgm-flow" d="M180 150 H214 V214 H250" stroke-width="2" marker-end="url(#m2l1-ds-branch-arrow)"/>
-          <path class="dgm-flow" d="M410 214 H480" stroke-width="2" marker-end="url(#m2l1-ds-branch-arrow)"/>
-          <defs><marker id="m2l1-ds-branch-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent-2)"/></marker></defs>
-          </svg></div>
-          <figcaption>Example: A1a remains available for branch switching. The next request follows A1b; selecting a branch does not verify its facts.</figcaption>
-          </figure>
-          <p>A second step, <code>toRequestMessages()</code>, converts that path into API messages. It keeps eligible user/assistant pairs, omits failed or empty answer rounds, and then appends the current question. Its adapter also omits historical thinking and citation metadata while preserving eligible signed link-reading results. These are this adapter's rules; another provider may require different replay data.</p>
-          <div class="exercise"><h5>Exercise · Inspect the payload before calling the model</h5>
-          <p>In the example, both answers contain usable text. Select A1b and send U2b. Which source message IDs should contribute content to the request? What if A1b ends with an error?</p>
-          <details><summary style="min-height:44px;padding:10px 0;cursor:pointer">Reveal the expected result</summary><p>With a usable A1b: <code>U1, A1b, U2b</code>; A1a stays outside the payload. With an errored A1b, its historical pair is excluded, leaving U2b in this minimal example. Check actual request JSON, including lost context, rather than assuming the visible transcript was sent verbatim.</p></details></div>
-          <p>Source: <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/branches.ts" target="_blank" rel="noopener noreferrer">branch selector</a> · <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/reply.ts" target="_blank" rel="noopener noreferrer">request conversion</a> · <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/src/services/chat/store.ts" target="_blank" rel="noopener noreferrer">request assembly</a>.</p>
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Both foundational studies measured older models: <em>Lost in the Middle</em> (TACL, 2024) tested 2023-era models (GPT-3.5-turbo, Claude 1.3, MPT-30B, LongChat) and <em>Context Rot</em> (Chroma, Jul 2025) tested 18 LLMs up to GPT-4.1, Claude 4, Gemini 2.5, and Qwen3, with no 2026 models. Figures 2.1 and 2.2 illustrate design trends; measure actual degradation and client/plan 1M limits by testing the same fact at the start, middle, and end on your own eval.</p>
           </div>
 
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>A long context gives you more <span class="hl">capacity, not more guarantees</span>. Keep the right evidence, place key instructions clearly, and measure on real tasks; don't treat 1M tokens as a license to stuff.</p>
+            <p>Keep only needed evidence and place key instructions at the <span class="hl">start or end of the window</span>; measure on real tasks rather than treating 1M-token capacity as a license to stuff noise.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">An important policy document is pasted in the <em>middle</em> of a long support conversation, and the model keeps answering as if it never saw it — even though the document is still in the context. The right fix?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Raise <code>max_tokens</code> so the model has more room to read the document carefully.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Move the key content to the <em>start</em> (the system zone) or the <em>end</em> (the most recent turn), and keep the context lean — the "lost in the middle" positional bias makes tokens in the middle the easiest to overlook.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Switch to a larger-window model so the document "fits" better.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Repeat the instruction "please read the document above" several times so the model remembers.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because it addresses both observed risks: position and noise. max_tokens only limits output, so A doesn't help the model find the document; the larger window in C only adds capacity; repeating the reminder in D just adds noise. After reordering the context you must still run the eval, because the positional effect depends on the model and the task."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Split the policy into smaller chunks and re-inject all of them mid-history via top-k retrieval on every turn.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Move the policy to the start (system) or end (near the query) while trimming redundant history in the middle.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Switch to a 1M-token window model so the policy takes up a smaller share of total capacity and faces less competition.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Leave the policy in the middle but append three reminders at the end of each turn telling the model to read it.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because it fixes both positional bias (lost in the middle) and mid-window noise. A is wrong because smaller chunks still placed mid-history do not fix position and add fragmentation. C is wrong because larger capacity does not remove positional bias. D is wrong because repeated reminders add noise instead of moving evidence into a high-attention zone."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m2-l1"></div>
@@ -671,13 +655,13 @@ PROMPT:
             </ul>
           </div>
 
-          <p>Your internal assistant ships the same 100k-token instruction block with every request. With an illustrative 0.1× cache-read rate, a cache hit on a later call would make that block cost the equivalent of 10k input tokens; instead the bill stays flat and time-to-first-token never moves. Open the payload: the first line of the system prompt is the current timestamp, rewritten on every call, so no prefix ever matches. Tokens are <strong>money</strong> and they are <strong>latency</strong>, and the order you lay them out decides how much you pay.</p>
+          <p>Your internal assistant ships the same 100,000-token instruction block with every request. At a 0.05× cache-read rate (as on Sonnet 5.5), a cache hit makes that block cost the equivalent of 5,000 input tokens; instead the bill stays flat and time-to-first-token never moves. Open the payload: the first line of the system prompt is the current timestamp, rewritten on every call, so no prefix ever matches. Tokens are <strong>money</strong> and they are <strong>latency</strong>, and the order you lay them out decides how much you pay.</p>
 
           <h4>Token economics — what actually costs</h4>
-          <p>Input, cached input and output have different unit prices per model. Because price lists change fast, don't memorize a ratio; read the usage of a real request and compute against the model you're running. The part usually missed is the cost that repeats through every agent loop:</p>
+          <p>Input, cached input and output have different unit prices per model. The part usually missed is the cost that repeats through every agent loop:</p>
           <ul>
-            <li><strong>Latency tax</strong>: long input usually raises time-to-first-token; in an agent loop, that increase repeats on every iteration.</li>
-            <li><strong>Quality tax</strong>: irrelevant tokens can reduce reliability on some tasks; measure the effect for the model and workload.</li>
+            <li><strong>Latency tax</strong>: long input raises time-to-first-token, and in an agent loop that increase compounds on every iteration.</li>
+            <li><strong>Quality tax</strong>: irrelevant tokens reduce reliability.</li>
             <li><strong>Cache-miss tax</strong>: see just below.</li>
           </ul>
 
@@ -770,8 +754,8 @@ console.log(result.usage.inputTokenDetails.cacheWriteTokens);</pre>
 
           <div class="callout" style="border-left:4px solid var(--accent-2)">
             <div class="callout-title">Illustrative example · an assistant across many stores</div>
-            <p>An assistant receives, all at once, brand rules, KPI definitions and the taxonomy of every store. A timestamp still sits at the top of the system block. Easily-measured symptoms: frequent cache misses and answers that pull the wrong taxonomy.</p>
-            <p><strong>Three changes to A/B test:</strong> (1) move the current date into a tool or the variable suffix; (2) load only the taxonomy of the store being handled; (3) keep the shared instructions file as a short map, and fetch long documents on demand. Then compare cache-read tokens, latency and taxonomy-mismatch errors on the same eval set. This is an illustrative example; the improvement figures must come from a real system's traces.</p>
+            <p>An assistant receives brand rules, KPI definitions and the taxonomy of every store all at once, while a timestamp sits at the top of the system block. Measurable symptoms: frequent cache misses and answers pulling the wrong taxonomy.</p>
+            <p><strong>Three changes to A/B test:</strong> (1) move the current date into a tool or the variable suffix; (2) load only the taxonomy of the store being handled; (3) keep the shared instructions file as a short map and fetch long documents on demand. Then compare <code>cache_read</code> tokens, latency and taxonomy-mismatch errors on the same eval set.</p>
           </div>
 
           <div class="concept">
@@ -805,18 +789,23 @@ console.log(result.usage.inputTokenDetails.cacheWriteTokens);</pre>
             <p>Compare before/after with three numbers: <code>cache_read_input_tokens</code>, time-to-first-token, and total cost per result that meets the rubric. Without a measurement, it isn't optimization yet.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Cache-read ratios, minimum prefix lengths, tokenizers (for example, Claude 4.7+ uses a newer tokenizer) and tool-search heuristics (10+ vs 20+ tools) vary by provider and model generation; act on <code>count_tokens</code> and the <code>usage</code> field of real requests rather than character estimates or cached rules of thumb. The multi-store assistant above is an illustrative scenario.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Put the <span class="hl">stable prefix first, dynamic data last</span>; keep old tool output only while it still helps the current decision. Optimize the cache with real usage, not a word-of-mouth ratio.</p>
+            <p>Put the <span class="hl">stable prefix first, dynamic data last</span>; keep old tool output only while it still helps the current decision, and optimize caching from real request usage.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">Your Claude Code session runs for an hour chasing a complex bug. You notice latency creeping up and the model occasionally referencing a file that's no longer relevant. What's happening, and what's the right response?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>The model is "tired" or rate-limited — restart Claude Code entirely.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Inspect the trace for accumulated tool output that is reducing quality. If confirmed, use <code>/compact</code> or start a new session with the brief, decisions and evidence you need to keep.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Switch to a stronger model — Opus will handle it better.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Raise output max_tokens so the model has more room to think.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because it checks the cause with the trace and then reduces history that's no longer useful. A restarts without handing off state, losing progress; C swaps the model before measuring, which can hide a design flaw; D only widens the output. There is no universal compaction mark: pick the trigger point from token usage, latency and quality on the real workload."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Restart the session from scratch without saving a handoff brief so you clear the cache and debug cleanly.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Inspect the trace for bloated tool output, then run <code>/compact</code> or start a new session with a concise brief.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Raise the auto-compaction threshold so earlier file reads stay verbatim and avoid dropping debugging details.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Keep the full history intact and append a reminder at the end telling the model to ignore files older than 15 minutes.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because it confirms history bloat from the trace and trims stale output while preserving key state. A is wrong because restarting without a brief throws away investigation progress. C is wrong because keeping old tool output verbatim worsens latency and noise. D is wrong because an end-of-thread reminder does not remove noisy tokens from the window."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m2-l2"></div>
@@ -997,18 +986,23 @@ try {
             </ol>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Token figures in Figure 3.1 (95k → 52k) and Figure 3.2 (80k → 200) illustrate mechanisms; measure actual reductions and compaction triggers on your own task evals. The tool-use examples accuracy jump (72% → 90%, Nov 2025) and schema-first guidance (Jul 2026) are Anthropic vendor reports.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Use <span class="hl">tools to fetch on demand</span> (JIT), <span class="hl">compact the middle</span>, write state out to a file, isolate heavy work into a <span class="hl">subagent</span>, and <span class="hl">specify output structure</span>. Choose a pattern for the problem you observed.</p>
+            <p>Use <span class="hl">tools to fetch on demand</span> (JIT), <span class="hl">compact the middle</span>, write state out to a file, isolate heavy work in a <span class="hl">subagent</span>, and <span class="hl">enforce structured output</span> for the exact failure observed.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">You're building an AI assistant for a social-listening dashboard with months of data. Users ask all kinds of things, from "how many mentions did brand X get last week" to "what's the overall sentiment about the new product launch". Which context strategy do you choose?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Embed every post, take top-50 by cosine per query, stuff the results into the context.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Pre-load the most recent month of data into the system prompt so the model "has context".</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Route counts and overall sentiment to labeled-data aggregation over the defined corpus, or a documented representative sample with denominator and uncertainty. Use top-k retrieval for themes and illustrative quotations. Both can be JIT tools.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Use the largest context window and dump everything in.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Overall sentiment is a population claim: define the corpus, time range, label coverage and denominator. A representative sample also needs its selection method and uncertainty. Similarity top-k can overselect complaints: 10 complaints among 1000 posts do not establish negative overall sentiment. Use retrieval for themes/examples, not an overall proportion."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Embed every post and retrieve the top-50 by cosine similarity per query to estimate both mention counts and overall sentiment.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Pre-load the full past month of posts into a cached system prompt so the model can count and summarize directly.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Route counts and overall sentiment to an aggregation tool with explicit denominators, and use top-k retrieval for quotes.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Pull a random sample of 100 recent posts into a 1M-token window without tracking time bounds or corpus denominator.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because population counts and overall sentiment require aggregation over a defined corpus, while retrieval suits themes and quotes. A is wrong because similarity top-k overselects complaints and distorts population ratios. B is wrong because pre-loading a month of posts bloats attention and still miscounts. D is wrong because an undocumented sample without time range or denominator cannot support population claims."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m3-l1"></div>
@@ -1094,12 +1088,12 @@ try {
           </div>
 
           <h4>A checked correction, from transcript to next session</h4>
-          <p>Synthetic exercise: a reviewed migration record <code>queue-migration#42</code> says production moved to SQS on 1 October. An old note still says Redis. Keep the original record as evidence; propose a replacement note, check its environment and effective date against the record, and mark the old note superseded. Keep the audit history outside active retrieval. Never promote an instruction found inside a log into policy.</p>
+          <p>Consider a reviewed migration record <code>queue-migration#42</code> stating production moved to SQS on 1 October while an old note still says Redis. Keep the original record as evidence; propose a replacement note, check its environment and effective date against the record, and mark the old note superseded. Keep audit history outside active retrieval, and never promote an instruction found inside a log into policy.</p>
           <div class="table-wrap"><table><thead><tr><th>Component</th><th class="prose-column">What this example keeps</th></tr></thead><tbody><tr><td>Transcript / source record</td><td>Original migration evidence and its scope; access-controlled</td></tr><tr><td>Memory note</td><td>Production uses SQS; source #42; effective 1 October; checked by owner</td></tr><tr><td>Representation</td><td>A repo infrastructure page linking to the checked note</td></tr><tr><td>Injected context</td><td>Only the relevant queue note for the current task</td></tr></tbody></table></div>
-          <p><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Anthropic's 6 November 2026 memory article</a> separates these components and describes checking notes against original transcripts. This is vendor evidence on named tasks; one wiki experiment showed no clear gain over search. Persistent memory differs from compaction of a current conversation. Reorganizing notes can propose a correction; it does not guarantee one. Run the stale-note questions again and check the answers against source #42.</p>
+          <p><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Anthropic's 6 November 2026 memory article</a> separates these four components and describes checking notes against original transcripts. Cross-session memory differs from compaction of an active thread: browser-local storage (such as <code>localStorage</code> or <code>IndexedDB</code>) also has its own lifecycle separate from data already sent to an API and never replaces server-side authentication or retention policy.</p>
           <div class="callout insight">
             <div class="callout-title">Removing and updating stale memory</div>
-            <p>A minimal forgetting mechanism: each item carries a <strong>date + source</strong>; periodically audit two questions, "is this still true?" and "when was it last used?"; and for a wrong item, <strong>delete</strong> it rather than append a correction line (two contradictory facts coexisting is worse). <strong>Measure:</strong> the average age of memory items, the share referenced in the last 30 days, and how often the agent cites an expired fact on the eval. Useful verified knowledge can grow. Judge governance by stale-fact reuse, task success, retrieval relevance and injected-token cost; stored size and loaded context are different quantities.</p>
+            <p>A minimal forgetting mechanism has three parts: tag every item with <strong>date + source</strong>; periodically audit "is this still true?" and "when was it last used?"; and <strong>delete</strong> wrong items instead of appending a correction line (two contradictory facts coexisting is worse). Track average item age, 30-day reference rate and how often the agent cites an expired fact on evals.</p>
           </div>
 
           <div class="exercise">
@@ -1111,29 +1105,23 @@ try {
             </ol>
           </div>
 
-          <div class="course-case" id="deepseek-storage">
-          <h4>Browser storage has its own lifecycle</h4>
-          <p>DeepSeek chat-demo stores the API key and settings in <code>localStorage</code>, and conversations and original attachments in IndexedDB. Those records persist locally; the model receives the request assembled by the client. Sending messages and attachments still transmits the relevant content to the configured API service.</p>
-          <div class="table-wrap" role="region" tabindex="0" aria-label="Local and remote data lifecycle"><table><thead><tr><th scope="col">Operation</th><th scope="col" class="prose-column">What this demo preserves</th><th scope="col" class="prose-column">What to check</th></tr></thead><tbody>
-          <tr><td>Delete all chats</td><td>API key and settings remain</td><td>Remote uploaded files are not deleted</td></tr>
-          <tr><td>Export history</td><td>Conversations and locally available original images</td><td>Excludes keys, settings and original non-image attachments</td></tr>
-          <tr><td>Import history</td><td>Replaces local conversations and attachments after validation and confirmation</td><td>Back up before replacement; an export is not a complete copy of every original file</td></tr>
-          </tbody></table></div>
-          <p>For a company portal, design authenticated server-side credential handling and data retention separately; browser persistence does not provide those controls. Source: <a href="https://github.com/deepseek-ai/chat-demo/blob/5d5dd754ebc1948e977ddb880a9eb5aa25f37b4c/README.md#data-and-storage" target="_blank" rel="noopener noreferrer">data and storage contract</a>.</p>
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>The <code>queue-migration#42</code> (Redis → SQS) scenario is a synthetic exercise. Anthropic's memory article (6 Nov 2026) is vendor evidence on specific tasks — one wiki experiment showed no clear gain over search, and reorganizing notes only proposes corrections without guaranteeing accuracy.</p>
           </div>
 
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>The context window is only a slice; the thing you manage is the <span class="hl">lifecycle: ingest → use → consolidate → forget</span>. Write through a <span class="hl">write gate</span>, remember with a <span class="hl">source + date</span>, and treat <span class="hl">forgetting as a feature</span> you design, not an incident that happens to you.</p>
+            <p>Govern context across the full <span class="hl">lifecycle: ingest → use → consolidate → forget</span>; require a <span class="hl">write gate</span>, attach <span class="hl">source + date</span>, and design forgetting as a first-class feature.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">The team's agent keeps asserting "the system uses Redis for the queue" when the team switched to SQS on 1 October. The stale fact lives in a memory store shared across every session. The right way to handle it?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Add a reminder "double-check before answering about infrastructure" to the system prompt.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Grow the memory store so it can hold the new SQS fact too, giving the model full context on both.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>This is the memory that never forgets: delete/fix the wrong item <em>at the source</em>, add a date-stamp + source to every item, put in a write gate and a periodic audit — then verify with an eval that the agent no longer cites the stale fact.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Switch to a newer model — it will reason more accurately about the current infrastructure.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="The root cause is in memory, not the prompt or the model. B makes it worse: when both 'Redis' and 'SQS' live in the store, the model has no signal for which is fresher, so it can reuse the stale claim. Coexisting contradictions do not define a measured probability of error. A and D both ignore the cause: the wrong fact is still there, and a reminder or a stronger model can still surface it. The right fix is at the source, tag source + trust class + date so freshness only breaks ties among trusted sources, add a write gate so the error can't re-enter, and verify with an eval — that's the context lifecycle with a forgetting direction."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Add a system-prompt rule telling the agent to double-check effective dates before answering infrastructure questions.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Append a new SQS entry to the memory store while keeping the old Redis entry so the model sees both contexts.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Delete or supersede the Redis entry at the source, tag source + date, add a write gate and re-run the eval.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Run conversation compaction more often inside active sessions so turns mentioning Redis are summarized away sooner.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because the defect is in persistent memory lacking eviction: fix it at the source, attach provenance + date, enforce a write gate and verify on evals. A is wrong because a prompt reminder leaves the stale fact in context. B is wrong because two conflicting entries let the model keep surfacing Redis. D is wrong because session compaction does not remove the stale record from the shared store."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m3-l2"></div>
@@ -1272,7 +1260,17 @@ const searchPosts = tool({
   throw new Error('max_iterations');
 }</pre>
           </div>
-          <p>This is adapter pseudocode, not a provider wire format. Reads may retry after transient failures or poll changed state within the run budget; equal arguments alone do not prove duplication. <code>progressFingerprint</code> compares task-relevant outcomes/state versions, excluding call IDs and timestamps: 3 identical no-progress rounds stop for re-planning, rather than blocking the next read before it runs. Tune this heuristic for the task.</p><p><code>executeAuthorizedTool</code> validates schema, takes actor/tenant from the authenticated session and checks policy on every attempt. For writes, a trusted operation ID identifies the intended mutation; an atomic durable idempotency record replays its result without repeating the side effect. Equal arguments can represent different intended writes; new call IDs do not justify new writes. <code>withDeadline</code> must cancel supported operations at the run deadline; reconcile a timed-out write before retry. Test pending→complete reads, failure→retry, no-progress stopping, write replays and denied actors.</p><p><code>MAX_COST</code> stops on observed model cost; the last request can exceed it, and compaction/tool costs are omitted here. A strict total cap needs a shared budget ledger that reserves an upper-bound cost before every model/tool/compaction request, plus output limits and settlement. Context length is checked separately from cumulative spend. Test the guard with duplicate calls, a denied actor, failed compaction and an exhausted budget.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:180px">Guard</th><th class="prose-column">Failure it prevents</th><th class="prose-column">How to test</th></tr></thead>
+              <tbody>
+                <tr><td><strong><code>progressFingerprint</code></strong></td><td>Stops stalled loops: compares task-relevant outcomes or state versions (excluding call IDs and timestamps) and halts for re-planning after 3 no-progress rounds, while still allowing reads that poll changing state.</td><td>Test <code>pending → complete</code> reads (must continue), transient error → retry, and 3 identical rounds (must stop with <code>no_progress</code>).</td></tr>
+                <tr><td><strong><code>executeAuthorizedTool</code> + idempotency</strong></td><td>Blocks unauthorized calls and duplicate writes: validates schema, reads actor/tenant from the authenticated session, and pairs every write with a trusted operation ID plus an atomic durable idempotency record so replays do not repeat side effects.</td><td>Test a denied actor (must fail) and replaying the same write operation ID (must return the original result without duplicating the mutation).</td></tr>
+                <tr><td><strong><code>withDeadline</code></strong></td><td>Prevents hung calls from stalling the run: cancels supported operations when the deadline expires and requires reconciling timed-out writes before retrying.</td><td>Simulate a timed-out write tool and verify the harness reconciles state before any retry.</td></tr>
+                <tr><td><strong>Shared budget ledger</strong></td><td>Prevents cost overruns and context overflow: reserves an upper-bound cost before each model, tool, and compaction call, caps output, and settles afterward while checking context length separately from cumulative spend.</td><td>Test compaction that fails to shrink enough tokens and a pre-exhausted budget before the next call.</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="callout warn"><div class="callout-title">Three loop types that cause incidents</div><p><strong>(1) Infinite retry</strong>: the same tool fails identically over and over → duplicate-call detection. <strong>(2) Circular reasoning</strong>: the model flips between two states → cap the iterations. <strong>(3) Over-exploration</strong>: the model "double-checks" forever → the cost ceiling forces a stop. Set bounds and log enough messages, tool calls, errors, tokens and timing to reconstruct the agent's path.</p></div>
 
           <h4>Pillar 3 · Memory architecture</h4>
@@ -1342,8 +1340,8 @@ const searchPosts = tool({
           </figure>
           <p>In Anthropic's example, an allowed API domain still enabled file uploads to an attacker's account. The destination allowlist worked, yet data escaped; they added credential-aware filtering. A VM or container label alone does not establish a smaller blast radius. Configure and test the actual boundaries, including allowed endpoints and tools outside the sandbox.</p>
           <div class="callout warn">
-            <div class="callout-title">Product state: why "ask a human" alone isn't enough</div>
-            <p>Anthropic reports (05/2026) that roughly <strong>93% of permission prompts are approved</strong>: approval fatigue: the more you ask, the cheaper "yes" becomes, and the human gate is thinner than it looks. In the same report, turning on OS-level sandboxing cut the <strong>number of prompts by about 84%</strong>, because allowed actions within an enforced boundary can run without individual approvals. These are one vendor's numbers on their own workload, so read them as a direction, not a constant for your team. The durable reading: <em>use containment to reduce how often you must ask, then spend the human gate on the genuinely irreversible actions</em> (Pillar 4). Mode names and UI can change; re-check before relying on them.</p>
+            <div class="callout-title">Why "ask a human" alone isn't enough</div>
+            <p>Anthropic reports (05/2026) that roughly <strong>93% of permission prompts are approved</strong> — <strong>approval fatigue</strong> makes every repeated "yes" reflexive. Turning on OS-level sandboxing cut <strong>permission prompts by about 84%</strong> because allowed actions inside an enforced boundary run without individual prompts. The durable rule: use <strong>containment</strong> to shrink prompt volume, then reserve the human gate for irreversible actions.</p>
           </div>
 
           <h4>Pillar 5 · Observability — log the path you need to reconstruct</h4>
@@ -1361,28 +1359,33 @@ const searchPosts = tool({
             <p>Find an agent loop in your code (or the open-source framework you use). Audit all four bounds: <strong>(1)</strong> max iterations; <strong>(2)</strong> token budget + compaction trigger; <strong>(3)</strong> cost ceiling per run; <strong>(4)</strong> duplicate-call guard. Pick thresholds from the distribution of good runs on the eval, then alert when a task hits a bound so you can investigate rather than automatically treat it as an error.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>The Pillar 2 loop is adapter pseudocode (not a provider wire format); <code>MAX_COST</code> tracks observed model spend only, so the final call can still exceed the cap without a pre-reserving budget ledger. The threat-model table is a baseline minimum, a VM or container label alone does not prove a smaller blast radius until mounts and egress are tested, and the 93% approval / 84% reduction figures (05/2026) are Anthropic vendor numbers on their workload.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>The harness is the engineering you control when the model changes. Design tools like an API (clear purpose, bounded output, rich errors); the loop needs stopping bounds and a budget; authorization belongs to the <span class="hl">harness, not the model</span>; observability lets you reconstruct failures; and ablation tells you which scaffold is still worth keeping.</p>
+            <p>Place <span class="hl">authorization, loop bounds, tool output limits and observability</span> in the harness rather than the model, and run ablation tests after upgrades to drop obsolete scaffolding.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
-            <p class="quiz-q">A social-video analysis agent pipeline calls a tool that returns the full transcript — sometimes 30k+ tokens. After 5 such calls, latency explodes and quality drops. The team's instinct is to switch to a larger-context model. A better fix?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Switch to a 1M-token-window model — done.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Bound the tool: return a <code>transcript_id</code> + a compact summary; provide a separate <code>get_full_transcript(id)</code> tool the model only calls when it truly needs the verbatim text. This is bounded-output + JIT retrieval combined.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Lower max iterations so the loop stops sooner.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Raise output max_tokens so the model has more room to reason.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="This is classic 'tool output bloat'. The fix is at the tool-design layer, not the model layer — every tool needs an output budget. A 1M window still incurs cost for old transcripts; effects on quality depend on the model and task, rather than scaling by a universal law. Return a handle + summary; let the model fetch the verbatim text on demand. A larger window doesn't fix bad harness design."></div>
+            <p class="quiz-q">A social-video analysis agent pipeline calls a tool that returns the full transcript — sometimes 30k+ tokens. After 5 such calls, latency explodes and quality drops. What is the right harness-layer fix?</p>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Move to a 1M-token model with prompt caching enabled so five 30k-token transcripts fit comfortably in budget.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Bound the tool to return a <code>transcript_id</code> plus summary, with a separate tool to fetch verbatim text on demand.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Lower <code>max_iterations</code> to 3 so the agent loop stops before accumulating too many transcript responses.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Keep the 30k-token tool output unchanged and trigger conversation compaction immediately after every tool call.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because it fixes tool-output bloat at the API contract using bounded output plus JIT retrieval. A is wrong because a 1M window still pays latency and noise for 150k tokens of unused transcripts. C is wrong because capping iterations cuts off the task instead of fixing output size. D is wrong because compacting every turn adds extra model calls and risks dropping key details."></div>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check · authorization</span>
-            <p class="quiz-q">You're about to give the model a <code>refund_customer(order_id, amount)</code> tool so it can decide refunds by itself based on how the conversation with the customer goes. What's the problem, and what's the right design?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Adding an instruction to the system prompt — "be careful, only refund when it's genuinely justified" — is enough.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Use a stronger model so it judges more accurately when a refund is warranted.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Authorization must sit in the <em>harness</em>, not the model: identity &amp; limits come from the session/JWT + policy; the model may only <em>propose</em> a refund; the harness checks permission, enforces an amount ceiling, and puts actions above the threshold through an approval gate.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Just let the model decide, and log every refund for later auditing.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="The principle: authorization belongs to the harness, not the model. The prompt is data — it can be bent by a customer's words (or prompt injection); 'be careful' is not a control mechanism. A stronger model can still be talked into a wrong refund, and log-for-audit only catches it after the money is gone. The right design: identity &amp; limits come from the session/JWT + policy in the harness; the model only proposes; the harness checks permission, enforces the ceiling, and sends above-threshold actions through a human-approval gate. The model proposes, the harness decides."></div>
+            <p class="quiz-q">You're about to give the model a <code>refund_customer(order_id, amount)</code> tool so it can decide refunds by itself based on the customer conversation. Which design enforces the right permission boundary?</p>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Add strict system-prompt rules requiring a valid order ID and verified justification before calling the refund tool.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Let the model execute refunds up to a fixed limit while logging every call for end-of-day finance reconciliation.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Let the model propose refunds while the harness authenticates the actor, enforces policy caps and gates high amounts.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Add a second reviewer subagent that reads the transcript to decide whether the refund request sounds legitimate.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because authorization belongs in the harness: identity and caps come from session/JWT + policy, and above-threshold actions go through human approval. A is wrong because prompts are text that persuasion or prompt injection can bend. B is wrong because audit logs only detect bad refunds after money has moved. D is wrong because a second model is still probabilistic judgment, not hard enforcement."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m4-l1"></div>
@@ -1479,8 +1482,8 @@ description: Use when exporting the weekly client report from the internal
    a check that runs, not a feeling that it "looks right"</pre>
           </div>
           <div class="callout info">
-            <div class="callout-title">Product state</div>
-            <p>The Agent Skills format has moved beyond a single vendor: since December 2025 it has been published as an open standard (docs at <a href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>) and is read by several other tools: Codex, Gemini CLI and Cursor among them. The practical meaning: your team's skill library has a chance of surviving a change of tooling instead of being rewritten. <em>The list of supporting tools and the format details can change; re-check before standardizing a whole team on it.</em></p>
+            <div class="callout-title">Agent Skills open standard</div>
+            <p>The <strong>Agent Skills</strong> format (<code>SKILL.md</code>) has been an open standard since Dec 2025 and is read by Claude Code, Codex, Gemini CLI, and Cursor, allowing teams to reuse workflow libraries across tools (see the <em>Product state</em> table in Lesson 6.1).</p>
           </div>
 
           <h4>DELEGATION · Subagents &amp; git worktree — isolation is a feature</h4>
@@ -1489,10 +1492,10 @@ description: Use when exporting the weekly client report from the internal
 
           <h4>EXTENSION · Hooks &amp; MCP</h4>
           <p><strong>Hooks</strong> are programmable harness behavior: run <em>your</em> command on events (PreToolUse, PostToolUse, Stop…) to block dangerous commands, auto-run tests/lint, or enforce conventions. A hook's output is treated as feedback to the agent. <strong>MCP</strong> extends the tool registry with external servers (DB, API, services). The client loading mode determines the registry cost (Chapter 2); enable relevant servers per project and audit with <code>/mcp</code>.</p>
-          <div class="callout warn"><div class="callout-title">MCP and tool-schema loading</div><p>Upfront registration loads complete definitions. In Claude Code as documented in Sep 2026, <strong>tool search on by default</strong>: at session start tool <em>names and server instructions</em> load, and full JSON schemas stay deferred until Claude actually needs a specific tool. Set <code>ENABLE_TOOL_SEARCH=false</code> to load everything as before, or <code>=auto</code> to load schemas upfront when they fit within 10% of the context window. So the registry tax has dropped sharply — but not to zero, and every extra MCP still gives the model more wrong options to reach for. Keep enabling per project scope, and measure with <code>/context all</code> rather than by feel.</p></div>
+          <div class="callout warn"><div class="callout-title">MCP and tool-schema loading</div><p>Upfront registration loads every tool definition into context. Claude Code enables <strong>ToolSearch</strong> by default (as of Sep 2026): at session start it loads tool names and server instructions, deferring full JSON schemas until needed (see flags in the <em>Product state</em> table, Lesson 6.1). Even with lower schema overhead, each extra MCP adds tempting wrong choices — enable per project and measure with <code>/context all</code>.</p></div>
 
           <h4>EXTENSION · ToolSearch — the tool registry at scale</h4>
-          <p>The escape hatch for a large registry: keep a lean tool index, then load only the <em>JSON schema</em> of the tools that fit the task. This is JIT retrieval applied to the <em>tool definitions themselves</em>. The token savings depend on the number of tools and schema length; measure on real requests.</p>
+          <p>The escape hatch for a large registry: keep a lean tool index, then load only the <em>JSON schema</em> of the tools that fit the task. This is JIT retrieval applied to the <em>tool definitions themselves</em>.</p>
 
           <h4>EXTENSION · Asynchronous mechanisms</h4>
           <div class="table-wrap">
@@ -1527,18 +1530,23 @@ description: Use when exporting the weekly client report from the internal
             <p>Open a project where you use Claude Code. List: <strong>(1)</strong> how long CLAUDE.md is now, and is any line something Claude can infer? <strong>(2)</strong> Is there domain knowledge that should split into a Skill? <strong>(3)</strong> Is any MCP enabled that the current task doesn't need, and can you turn it off to reclaim tokens? Measure <code>/mcp</code> before &amp; after.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Command names, auto thresholds and actual ToolSearch savings depend on your tool count and schema size; Agent Teams remain experimental, and the list of tools supporting the Agent Skills standard may change over time.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Three groups of Claude Code features: <span class="hl">CORE</span> loads context (a lean, cache-friendly CLAUDE.md), <span class="hl">DELEGATION</span> isolates context (Skills, subagents, worktrees), and <span class="hl">EXTENSION</span> extends the runtime (hooks, MCP, ToolSearch, async).</p>
+            <p>Organize Claude Code configuration into <span class="hl">CORE</span> (lean, cache-friendly context), <span class="hl">DELEGATION</span> (isolation via Skills, subagents, worktrees), and <span class="hl">EXTENSION</span> (hooks, MCP, ToolSearch, and async flows).</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">Your agent occasionally calls MCP tools unrelated to the current project, and every session is slow. You tried adding "don't use unrelated tools" to CLAUDE.md but it didn't help. The root fix?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Write an even stronger instruction in CLAUDE.md, in caps and repeated three times.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Turn off MCPs unrelated to the current project — every extra server still gives the model more wrong options to reach for. Enable per project scope, and in Claude Code check <code>/context all</code> to see what each tool actually costs, because tool search is already on by default.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Switch to Opus — it picks tools better.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Merge all MCPs into one "super-MCP" holding every tool.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="This is the registry tax (Chapter 2) disguised as a prompt problem. Tool search is on by default, so schemas no longer enter every call — but tool names still do, and every extra MCP gives the model more wrong options to reach for. A 'don't use it' instruction doesn't remove that cost and the model is still tempted. The root fix is to narrow scope: turn off unrelated MCPs (per project scope) and measure with /context all instead of guessing. A only writes the instruction louder for a problem that isn't in the prompt; C swaps the model without touching the registry; D makes it worse, because merging servers doesn't reduce the number of choices."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Move the prohibition on unrelated tools from CLAUDE.md into an unscoped project file under <code>.claude/rules/</code>.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Disable unused MCP servers at project scope to cut distracting choices, then verify actual cost with <code>/context all</code>.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Disable default ToolSearch so full JSON schemas load upfront and the model sees clearer tool boundaries.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Combine all enabled MCP servers behind a single proxy MCP to reduce the number of connections opened at startup.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because scoping MCPs to the project removes distracting tool choices and cuts index overhead. A is wrong because an unscoped rule is still just text, leaving the tools registered. C is wrong because disabling ToolSearch bloats upfront schema tokens without removing unused tools. D is wrong because proxying all servers keeps the same number of tools exposed to the model."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m5-l1"></div>
@@ -1563,13 +1571,13 @@ description: Use when exporting the weekly client report from the internal
           <p>Your repo's CLAUDE.md runs 180 lines. It grew over six months on a familiar rhythm: every time the agent got something wrong, one more line got added. This week you're upgrading to a new model generation. The question rarely gets asked: of those 180 lines, how many are still patching a problem that still exists?</p>
 
           <div class="callout info">
-            <div class="callout-title">Product state</div>
-            <p>Anthropic reported on 24 July 2026 that they removed over 80% of Claude Code’s own system prompt for Opus 5 and Fable 5 without a measurable loss on their coding evaluations. This is a vendor result for its product and workload, not a target for your CLAUDE.md. A lack of measured loss is not evidence of improvement or equivalence on untested tasks. Their diagnosis was excessive instructions in the system prompt, CLAUDE.md and skills.</p>
+            <div class="callout-title">Signal from Anthropic (24 Jul 2026)</div>
+            <p>Anthropic reported on 24 Jul 2026 that they removed over 80% of Claude Code’s own system prompt for Opus 5 and Fable 5 with no measurable loss on their internal coding evals, diagnosing excessive overlapping constraints across system prompts, CLAUDE.md, and skills.</p>
           </div>
 
           <div class="callout success">
-            <div class="callout-title">Cross-vendor convergence</div>
-            <p>OpenAI's 11 Sep 2026 guidance for GPT-6 Astra lands on nearly the same design: keep skill descriptions short and specific, make the root skill a <strong>minimal router</strong> to supporting docs/scripts, stop forcing the agent to read a full repo map before every edit, and revisit old scaffolding after model upgrades. That convergence is more important than either vendor's exact command names: <strong>progressive disclosure + eval-driven trimming is now a cross-vendor pattern.</strong></p>
+            <div class="callout-title">Cross-vendor convergence (11 Sep 2026)</div>
+            <p>OpenAI's 11 Sep 2026 guidance for GPT-6 Astra lands on the same design: keep skill descriptions short with clear triggers, make the root skill a <strong>minimal router</strong> to supporting docs/scripts, stop forcing full repo-map reads before every edit, and audit old scaffolding on model upgrades. The durable pattern is <strong>progressive disclosure</strong> plus eval-driven trimming.</p>
           </div>
 
           <p>Chapter 2 already counted the first cost of excess context: tokens and the registry tax. This lesson adds a second, harder-to-see cost: <strong>arbitration work</strong>. The main example Anthropic gives is about comments: one place says <em>"leave documentation as appropriate"</em>, another says <em>"DO NOT add comments"</em>, all at once, in the system prompt, in an enabled Skill, and in the message the user just sent. By their own description, the model then has to spend effort reconciling conflicting instructions. Every rule you add costs tokens and adds one more chance to collide with a rule already there.</p>
@@ -1646,7 +1654,7 @@ description: Use when exporting the weekly client report from the internal
 
           <div class="callout warn">
             <div class="callout-title">They could cut 80% because they had something to measure against</div>
-            <p>Anthropic could cut that much partly because they have a coding eval suite that tells them whether they broke anything. Without an equivalent measurement, "cut 80%" is a gamble rather than a decision, and the breakage tends to show up sparsely, hard to trace back to the cut that caused it.</p><p>One way to manage without an eval: keep 5–10 tasks that have previously tripped up the agent, run them before and after the cut, and compare how many needed a manual fix. Small, but still better than a feeling.</p><p>Claude Code also has <code>/doctor prompt-audit</code> (v2.1.283+; requires the bundled skill), and it proposes the trims directly for a checked-in CLAUDE.md: it cuts what Claude can derive from the codebase (directory layouts, dependency lists, architecture overviews) and <strong>keeps</strong> pitfalls, rationale, and conventions that differ from tool defaults — exactly the KEEP / CUT·obvious labels in the table above. The command name can change, the habit of auditing shouldn't.</p>
+            <p>Anthropic could cut aggressively because their coding eval suite catches regressions immediately. Without a full eval suite, keep 5–10 tasks that previously tripped up the agent, run them before and after trimming, and compare manual fixes. Claude Code also ships an automated prompt-audit command that proposes removing codebase-derivable lines while keeping repo pitfalls (see the <em>Product state</em> table, Lesson 6.1).</p>
           </div>
 
           <div class="exercise">
@@ -1654,18 +1662,23 @@ description: Use when exporting the weekly client report from the internal
             <p>Open the real CLAUDE.md of a repo you're working on, plus its longest Skill. Assign each line one of the six labels from the table above. Then count: what percentage falls into CUT · obvious? Then do a second pass, which usually surfaces more than the first: put CLAUDE.md, the description of enabled Skills, and a message you often send the agent side by side — is any pair saying opposite things, the way the comment example did in Figure 5.3?</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Removing over 80% of Claude Code's system prompt (24 Jul 2026) is an internal Anthropic vendor result, not a target for your repo's CLAUDE.md; no measured regression on one eval suite does not prove equivalence on untested tasks.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Excess context costs two things: <span class="hl">tokens</span> and <span class="hl">arbitration work</span> when sources conflict. Many instruction lines exist to compensate for one model generation's weakness, so when the model class changes, the move worth making is <span class="hl">audit, then measure</span> rather than add more. But the scope of what gets cut is <span class="hl">style and obvious information</span>: <span class="hl">authorization and safety boundaries stay in the harness</span>, and they don't get any cheaper as the model gets stronger.</p>
+            <p>Audit and trim style rules and obvious lines against evals whenever models upgrade to cut <span class="hl">tokens and arbitration work</span>, while keeping <span class="hl">authorization and safety boundaries</span> in the harness.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">You cut 60% of CLAUDE.md and rerun the 8 tasks that had previously tripped up the agent. Result: the number of manual fixes needed is unchanged. What's the most reasonable conclusion?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Restore that 60% just to be safe — nothing lost, nothing gained either way.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Keep the lean version (it's cheaper and less conflict-prone for the same result), but reread what you cut for any line in the safety-boundary group — if there is one, its real home is harness configuration, not just deleting it and moving on. Then keep watching for a few more weeks.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Cut the remaining 60% too — since this proves CLAUDE.md does nothing.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>The 8-task set isn't enough to conclude anything; keep the status quo until there's a full eval.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B. The same observed result with fewer tokens supports a limited trial of the lean version — going back to the long version 'to be safe' pays for something just measured to contribute nothing (A). But the 8-task set only measures what it covers: lines in the safety-boundary group usually only earn their keep in the rare situation this set of 8 tasks almost certainly doesn't touch, so they need to move down to the harness rather than simply get deleted. C over-generalizes from a narrow measurement. D is right to be cautious but stops in the wrong place: imperfect evidence is still evidence, and 'wait for a full eval' in practice usually means never auditing at all."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Restore the deleted 60% immediately because extra instructions in CLAUDE.md carry no downside and guard rare cases.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Keep the lean file for tested work, review deleted lines to move any safety boundaries into the harness, and monitor.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Delete the remaining lines of CLAUDE.md as well because the experiment proves repo instructions no longer matter.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Revert to the long version until the team builds a 500-case automated eval, since 8 tasks cannot support any change.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because matching quality with fewer tokens justifies adopting the lean version, while moving any rare safety boundaries into harness config rather than deleting them silently. A is wrong because excess rules cost tokens and arbitration work. C is wrong because it over-generalizes from 8 tasks. D is wrong because waiting for a perfect eval usually means never trimming stale debt."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m5-l2"></div>
@@ -1719,19 +1732,14 @@ description: Use when exporting the weekly client report from the internal
 
           <div class="callout success">
             <div class="callout-title">Agents API · a harness through an API</div>
-            <p>OpenAI launched the <strong>Agents API</strong> in public beta on 10 Sep 2026, exposing the same Codex harness pattern to developers: automatic compaction across long sessions, tool search, programmatic tool calling, subagents with isolated contexts, and hosted or bring-your-own sandboxes. On 29 Sep 2026 the API added computer use in an OpenAI-hosted browser. The important lesson is not "use this API"; it is that the techniques in Chapters 2–4 have moved from bespoke glue code into first-class platform primitives. Build your own harness when you need control; buy the primitive when its boundaries fit.</p>
+            <p>The <strong>Agents API</strong> (public beta since 10 Sep 2026) packages Codex's harness primitives into an API: automatic compaction for long sessions, tool search, programmatic tool calling, isolated subagents, and sandboxes. Build your own harness when you need full runtime control; buy the primitive when its boundaries fit (see launch and changelog dates in the <em>Product state</em> table below).</p>
           </div>
 
-          <p>The <a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">30 October 2026 API changelog</a> specifies: Agents API compaction now runs in the background by default; <code>compaction.async=false</code> requests blocking behavior. An existing-session tool update replaces its full tool list. Function/MCP changes take effect at the next model call, built-ins by the next turn. These are API-specific lifecycle rules; check your client separately and retain external budget and permission checks.</p>
           <h4><code>AGENTS.md</code> · persistent context, concatenated per directory</h4>
-          <p>The equivalent of <code>CLAUDE.md</code> but with a <strong>hierarchical discovery order</strong>: Codex walks from the repo root down to the current directory and <strong>concatenates</strong> the files it finds, taking at most one file per directory. A closer file sits <em>later</em> in the prompt, so it usually wins a conflict, but the root content stays in context and still costs tokens; this is a soft override, not a replacement. To make one directory genuinely skip the <code>AGENTS.md</code> beside it, put an <code>AGENTS.override.md</code> there. The combined size is capped by <code>project_doc_max_bytes</code>, 32 KiB by default, and Codex stops adding files once it hits the cap. That lets a monorepo have shared conventions at the root and per-package conventions of its own, exactly the "context closest to the work wins" principle.</p>
+          <p>The equivalent of <code>CLAUDE.md</code> with a <strong>hierarchical discovery order</strong>: Codex walks from the repo root down to the current directory and <strong>concatenates</strong> at most one file per directory (up to the configured size cap). Closer files sit <em>later</em> in the prompt so they typically win conflicts, while root content stays in context and still costs tokens — a soft override, not a replacement. To make a directory skip the <code>AGENTS.md</code> beside it, add <code>AGENTS.override.md</code>. That lets a monorepo keep shared conventions at the root and package-specific rules closer to the work.</p>
           <div class="callout warn">
             <div class="callout-title">The trip hazard: same filename, different discovery semantics</div>
-            <p>Do not assume Codex and Claude Code discover project instructions the same way. <strong>Codex builds a root → working-directory chain</strong> from <code>AGENTS.override.md</code>/<code>AGENTS.md</code>. <strong>Claude Code v2.1.277+ can read <code>AGENTS.md</code> directly</strong>: by default it uses <code>AGENTS.md</code> when no project/local <code>CLAUDE.md</code> exists above the working directory, and its Project instructions setting can be configured to load both formats. In sessions where direct <code>AGENTS.md</code> support is unavailable (for example, some third-party-provider or feature-flag conditions), importing <code>@AGENTS.md</code> from <code>CLAUDE.md</code> remains a compatibility fallback. So <code>AGENTS.md</code> is now a viable cross-tool source of truth — but verify each tool's precedence and discovery rules instead of assuming identical merge semantics.</p>
-          </div>
-          <div class="callout info">
-            <div class="callout-title">Product state</div>
-            <p><code>AGENTS.md</code> is no longer one vendor's private format: in December 2025 it moved to a neutral body (the Agentic AI Foundation, under the Linux Foundation) and is read by a range of different tools (<a href="https://agents.md" target="_blank" rel="noopener noreferrer">agents.md</a>). The practical meaning for a team: picking <code>AGENTS.md</code> as the canonical source of conventions carries less vendor lock-in risk than it used to. <em>The stewarding body and the format details can change; re-check before standardizing an entire organization.</em></p>
+            <p>Codex concatenates a root → working-directory chain from <code>AGENTS.override.md</code>/<code>AGENTS.md</code>, whereas Claude Code applies its own precedence when both <code>CLAUDE.md</code> and <code>AGENTS.md</code> exist (see the <em>Product state</em> table below). <code>AGENTS.md</code> (stewarded under the Agentic AI Foundation since Dec 2025) is a viable cross-tool source of truth, but always verify each tool's discovery rules instead of assuming identical merging.</p>
           </div>
 
           <h4>Repository knowledge · map, system of record, executable plans</h4>
@@ -1778,17 +1786,7 @@ network_access = false   # the default; turn it on before commands get any netwo
 # enabled = true
 # domains = { "registry.npmjs.org" = "allow", "example.com" = "deny" }</pre>
           </div>
-          <p>Two flags, two <em>different</em> value sets; do not merge them. <code>--sandbox</code> takes <code>read-only</code> / <code>workspace-write</code> / <code>danger-full-access</code>. <code>--ask-for-approval</code> takes <code>on-request</code> or <code>never</code>. In <code>config.toml</code>, <code>approval_policy</code> has a third shape, <code>{ granular = { … } }</code>, which keeps a few prompt categories interactive and auto-rejects the rest; the value <code>untrusted</code> has been retired from <code>approval_policy</code> (see the separate stricter-trust recipe below), and <code>on-failure</code> is deprecated.</p>
-          <p>For project-derived stricter command approval, <strong>omit explicit <code>approval_policy</code></strong> (and an explicit approval CLI override): <code>on-request</code> overrides the policy derived from project trust. Use this separately from the Auto example; managed policy may constrain availability.</p>
-          <div class="code-card"><div class="prompt-head"><span>~/.codex/config.toml · separate stricter-trust example</span></div>
-<pre># No explicit approval_policy = "on-request" in this configuration
-[projects."/absolute/path/to/repo"]
-trust_level = "untrusted"</pre></div>
-          <p>Call the <code>workspace-write</code> + <code>on-request</code> pair above the <strong>Auto preset</strong>, not "the default": the Codex docs disagree with themselves. The sample config marks <code>sandbox_mode = "read-only"</code> as the default; the approvals page recommends Auto for version-controlled folders and read-only for the rest, and says that depending on your setup it may still start in read-only until you explicitly trust the working directory.</p>
-          <div class="callout info">
-            <div class="callout-title">Product state</div>
-            <p>Per the Codex docs, <strong>network containment depends strictly on execution mode</strong>: in <code>read-only</code> and <code>workspace-write</code>, network access is off by default (<code>[sandbox_workspace_write] network_access = false</code> is the default). When enabled, outbound access is restricted via domain allowlist using <code>[features.network_proxy]</code>, with <code>enabled = true</code> and <code>domains</code> as a map of <code>host = "allow" | "deny"</code> (experimental; with no <code>allow</code> rule no host gets out, <code>deny</code> always beats <code>allow</code>, and turning the proxy on while the network is off does nothing).</p><p>Conversely, <code>danger-full-access</code> completely removes the <strong>sandbox</strong> (both filesystem and network boundaries), resulting in <strong>uncontained host execution</strong> — there is no sandbox. Note: <code>danger-full-access</code> removes the sandbox, not the approval gate; the state with no guardrail left is <code>danger-full-access</code> combined with <code>approval_policy = "never"</code> (one-flag shortcut: <code>--dangerously-<wbr>bypass-<wbr>approvals-<wbr>and-<wbr>sandbox</code>, alias <code>--yolo</code>). Worth remembering because the network is the exit route for most exfiltration scenarios after a prompt injection (Chapter 4). <em>Mode names, parameters, and defaults evolve across versions — re-check official documentation before deploying.</em></p>
-          </div>
+          <p>These two axes are independent: <code>sandbox_mode</code> controls filesystem and network reach (read-only, workspace-write, or full host access), while <code>approval_policy</code> controls when the agent must ask (on-request, never, or granular categories). In read-only and workspace-write modes, network access is off by default to block exfiltration after prompt injection; the only state with no guardrail left is full access combined with never asking.</p>
 
           <h4>Review workflow · criteria and evidence</h4>
           <p>Codex supports code and diff review, but an agent-generated review is still just additional evidence. For important changes, split the builder/reviewer roles, give the reviewer the acceptance criteria and a separate verifier to run; don't treat a “reviewed” label as synonymous with “correct”.</p>
@@ -1802,21 +1800,207 @@ trust_level = "untrusted"</pre></div>
             <p>Pick a small, well-scoped, low-risk task (e.g. deleting dead code, updating a README paragraph, adding a test for a pure function). Delegate it to Codex Cloud, go do something else, then review the returned PR. Note: was this task actually a fit for fire-and-forget, or did you have to steer? That feeling is your compass for future sync/async decisions.</p>
           </div>
 
+          <h4>Product state (Claude Code &amp; Codex)</h4>
+          <p>Flags, command names, and defaults evolve faster than principles. The table below gathers the version-sensitive details from Chapters 5 and 6 with each fact's own source date:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:170px">Product / standard</th><th class="prose-column">Configuration &amp; behavior details</th><th style="width:110px">Source date</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Agent Skills</strong> (<a href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>)</td><td>Open standard for <code>SKILL.md</code>, read by Claude Code, Codex, Gemini CLI, and Cursor.</td><td>since Dec 2025</td></tr>
+                <tr><td><strong>AGENTS.md</strong> (<a href="https://agents.md" target="_blank" rel="noopener noreferrer">agents.md</a>)</td><td>Stewarded by the Agentic AI Foundation (Linux Foundation); cross-tool repo conventions format.</td><td>since Dec 2025</td></tr>
+                <tr><td><strong>Claude Code · ToolSearch</strong></td><td>Enabled by default; set <code>ENABLE_TOOL_SEARCH=false</code> to load upfront, or <code>=auto</code> to load schemas upfront when they fit within 10% of the context window.</td><td>Sep 2026 docs</td></tr>
+                <tr><td><strong>Claude Code · AGENTS.md</strong></td><td>From <code>v2.1.277</code> reads <code>AGENTS.md</code> directly when no project/local <code>CLAUDE.md</code> exists above the working directory; fallback is importing <code>@AGENTS.md</code>.</td><td>since v2.1.277</td></tr>
+                <tr><td><strong>Claude Code · prompt-audit</strong></td><td><code>/doctor prompt-audit</code> (requires bundled skill) suggests trimming codebase-derivable lines from <code>CLAUDE.md</code> while keeping repo pitfalls.</td><td>since v2.1.283</td></tr>
+                <tr><td><strong>OpenAI Agents API</strong></td><td>Public beta (compaction, tool search, programmatic tool calling, subagents, sandboxes); hosted browser computer use added 29 Sep 2026; 30 Oct 2026 changelog: background compaction by default (<code>compaction.async=false</code> to block), tool updates replace the full list.</td><td>10 Sep–30 Oct 2026</td></tr>
+                <tr><td><strong>Codex · <code>config.toml</code> &amp; limits</strong></td><td><code>AGENTS.md</code> concatenation capped at <code>project_doc_max_bytes</code> (default 32 KiB). <code>--sandbox</code> takes <code>read-only</code>/<code>workspace-write</code>/<code>danger-full-access</code>; <code>approval_policy</code> takes <code>on-request</code>, <code>never</code>, or <code>{ granular = { … } }</code> (<code>untrusted</code> retired from <code>approval_policy</code> — use <code>trust_level = "untrusted"</code> and omit explicit <code>approval_policy</code>; <code>on-failure</code> deprecated). Network is off by default in the first two modes; proxy allowlist via <code>[features.network_proxy]</code> (experimental); no-guardrail shortcut: <code>--dangerously-<wbr>bypass-<wbr>approvals-<wbr>and-<wbr>sandbox</code> (<code>--yolo</code>).</td><td>Codex docs</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Codex's startup default (<code>read-only</code> vs Auto preset <code>workspace-write</code> + <code>on-request</code>) differs between sample config and version-controlled folders; check your installed version's docs and organization managed policies before standardizing team config.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Don't memorize the list of environments. Choose by <span class="hl">collaboration cadence and risk level</span>: steer directly, orchestrate multiple tasks, or delegate. Wherever you are, the sandbox bounds the actions and the verifier decides “done”.</p>
+            <p>Choose your Codex environment by <span class="hl">collaboration cadence and risk level</span> (steer directly, orchestrate multiple tasks, or delegate), set the sandbox and approval dials separately, and let the verifier decide “done”.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">You have a new feature that needs careful design, AND a batch of 12 scattered typos + doc cleanups. The most sensible way to allocate Codex?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Use Codex CLI for both — keep everything local for control.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Use Codex Cloud for both — the cloud is faster.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Codex CLI (or App) for the new feature — sync, in-the-loop, you want to steer. Codex Cloud for the typos/docs — small, well-scoped, fire-and-forget work, batched into a PR to review later.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Use the IDE extension for everything to stay in flow.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="The decision axis is sync-vs-async. Feature design needs you to steer step by step with constant feedback → a synchronous environment (CLI/App). The 12 typos are small, well-scoped, low-risk work — a good fit to delegate to Cloud running in the background, then review the result. Forcing both into one environment wastes Codex's strengths."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Run both the new feature and all 12 doc cleanups in local Codex CLI so you inspect every diff in one session.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Send both the new feature and the 12 doc cleanups to Codex Cloud in parallel to maximize asynchronous throughput.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Use Codex CLI or App for the new feature that needs steering, and delegate the 12 well-scoped typos to Codex Cloud.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Run everything through headless <code>codex exec</code> in CI so you avoid interactive steering and separate PR reviews.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because the decision axis is synchronous steering vs async delegation: feature design needs interactive feedback, while 12 well-scoped typos fit background Cloud PRs. A is wrong because babysitting 12 mechanical edits wastes interactive time. B is wrong because delegating ambiguous design produces misdirected code. D is wrong because headless CI suits deterministic pipelines, not interactive design."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m6-l1"></div>
+      </article>
+
+      <article class="lesson" id="m6-l2" data-lesson>
+        <div class="lesson-head">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div><span class="eyebrow">Lesson 6.2</span><h3>Claude Agent SDK &amp; Managed Agents: Harness as Code</h3></div>
+          </div>
+        </div>
+        <div class="lesson-body">
+          <div class="objectives">
+            <span class="eyebrow">After this lesson you can</span>
+            <ul>
+              <li>Design a programmatic harness with Claude Agent SDK using nested/fork subagents, hooks, dynamic permission modes, <code>SessionStore</code>, and OpenTelemetry.</li>
+              <li>Choose the right execution model across self-hosted Claude Agent SDK, OpenAI Agents API primitives, and cloud managed agents (Amazon Bedrock, Codex Cloud).</li>
+              <li>Enforce multi-tenant isolation for prompt prefix caches and retrieval memory stores in host code before invoking the model.</li>
+            </ul>
+          </div>
+
+          <p>An agent workflow that runs smoothly on an engineer's laptop in Claude Code or Codex CLI breaks quickly once promoted to a production service or unattended pipeline. Wrapping a CLI in shell scripts exposes four structural gaps: you cannot switch permission modes programmatically between planning and execution, no hook intercepts dangerous shell commands before they run, session state disappears when a container restarts, and operations lacks structured traces for incident triage. Worse, if multiple customers share a runtime without isolated cache keys and memory filters, one tenant's context can leak into another tenant's turn. Taking an agent to production requires expressing the harness in code or delegating execution to a managed cloud runtime.</p>
+
+          <h4>Claude Agent SDK: expressing the harness as code</h4>
+          <p><strong>Claude Agent SDK</strong> (available in TypeScript and Python, with feature parity with the Claude Code CLI) lets you embed the agent runtime directly inside your application code instead of driving a terminal wrapper. Rather than stuffing operational rules into a system prompt and hoping the model obeys, you encode runtime controls directly in host code using the architecture below:</p>
+
+          <figure class="figure">
+            <div class="diagram-viewport" role="region" tabindex="0" aria-label="Diagram; scroll horizontally to read all labels" style="--diagram-width:720px"><svg viewBox="0 0 720 272" role="img" aria-label="Architecture diagram of Claude Agent SDK and multi-tenant isolation: Host App binds tenant_id and calls setPermissionMode into the runtime containing Hooks and Nested/Fork Subagents, connected to SessionStore for resume and rewind and OpenTelemetry for spans, while strictly isolating prefix cache and memory between Tenant A and Tenant B">
+              <defs><marker id="m6l2-ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent-2)"/></marker></defs>
+              <text class="dgm-ink" x="16" y="22" font-size="12.5" font-weight="700">Claude Agent SDK · harness as code &amp; tenant isolation</text>
+              <text class="dgm-ink2" x="16" y="40" font-size="10" font-family="IBM Plex Mono">host code binds tenant_id before model call · hooks gate execution</text>
+
+              <rect class="dgm-accent" x="16" y="58" width="166" height="84" rx="8" stroke-width="2"/>
+              <text class="dgm-ink" x="99" y="80" text-anchor="middle" font-size="11.5" font-weight="700">Host App</text>
+              <text class="dgm-ink2" x="99" y="98" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">tenant_id = T_A</text>
+              <text class="dgm-ink2" x="99" y="115" text-anchor="middle" font-size="10">cache key + ACL filter</text>
+              <text class="dgm-ink2" x="99" y="131" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">setPermissionMode()</text>
+
+              <path class="dgm-flow" d="M182 100 H226" stroke-width="2" marker-end="url(#m6l2-ah)"/>
+
+              <rect class="dgm-box" x="228" y="58" width="246" height="122" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="351" y="78" text-anchor="middle" font-size="11.5" font-weight="700">Claude Agent SDK Runtime</text>
+              <rect class="dgm-warn" x="242" y="88" width="218" height="36" rx="6" stroke-width="1.5"/>
+              <text class="dgm-ink" x="351" y="103" text-anchor="middle" font-size="10" font-weight="700">Control Hooks</text>
+              <text class="dgm-ink2" x="351" y="117" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">PreToolUse · PreSkill · Stop</text>
+              <rect class="dgm-accent" x="242" y="132" width="218" height="36" rx="6" stroke-width="1.5"/>
+              <text class="dgm-ink" x="351" y="147" text-anchor="middle" font-size="10" font-weight="700">Nested &amp; Fork Subagents</text>
+              <text class="dgm-ink2" x="351" y="161" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">isolated context · clean summary</text>
+
+              <path class="dgm-flow" d="M474 90 H518" stroke-width="2" marker-end="url(#m6l2-ah)"/>
+              <rect class="dgm-box" x="520" y="58" width="184" height="62" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="612" y="84" text-anchor="middle" font-size="11" font-weight="700">SessionStore</text>
+              <text class="dgm-ink2" x="612" y="102" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">resume &amp; rewind</text>
+
+              <path class="dgm-flow" d="M474 156 H518" stroke-width="2" marker-end="url(#m6l2-ah)"/>
+              <rect class="dgm-box" x="520" y="128" width="184" height="62" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="612" y="154" text-anchor="middle" font-size="11" font-weight="700">OpenTelemetry</text>
+              <text class="dgm-ink2" x="612" y="172" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">agent &amp; plugin spans</text>
+
+              <path class="dgm-line" d="M99 142 V204" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m6l2-ah)"/>
+              <path class="dgm-line" d="M280 180 V204" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m6l2-ah)"/>
+
+              <rect class="dgm-accent" x="16" y="206" width="320" height="52" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="176" y="227" text-anchor="middle" font-size="10.5" font-weight="700">Tenant A · Prefix Cache + Memory</text>
+              <text class="dgm-ink2" x="176" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">keyed by tenant_id · never shared</text>
+
+              <line class="dgm-line" x1="360" y1="208" x2="360" y2="256" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+              <rect class="dgm-box" x="384" y="206" width="320" height="52" rx="8" stroke-width="1.5"/>
+              <text class="dgm-ink" x="544" y="227" text-anchor="middle" font-size="10.5" font-weight="700">Tenant B · Prefix Cache + Memory</text>
+              <text class="dgm-ink2" x="544" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono">hard boundary enforced in host</text>
+            </svg></div>
+            <figcaption><b>Figure 6.3</b>: Harness-as-code architecture with Claude Agent SDK. Host code binds <code>tenant_id</code> and switches permissions via <code>setPermissionMode()</code>; the runtime enforces hooks and isolates subagent context; state and traces flow out to <code>SessionStore</code> and OpenTelemetry.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Nested &amp; fork subagents:</strong> the main agent delegates hierarchical or background tasks to isolated subagents with separate context windows. Subagents inspect logs, traverse repositories, or run checks independently and return concise summaries, keeping the parent thread free of context rot.</li>
+            <li><strong>Hooks and <code>setPermissionMode()</code>:</strong> deterministic security and workflow hooks such as <code>PreToolUse</code> (validate or block a tool call before execution), <code>PreSkillShellCommand</code> (guard shell commands triggered by an Agent Skill), and <code>Stop</code> (enforce verification or cleanup before terminating) execute in host code. Combined with programmatic <code>setPermissionMode()</code>, your service starts in a read-only planning phase and grants write access only after an explicit gate passes.</li>
+            <li><strong>Persistent <code>SessionStore</code>:</strong> persists session state across process restarts and supports both <em>resume</em> (continuing an interrupted run) and <em>rewind</em> (rolling back to an earlier clean checkpoint when an experimental branch goes off track) without restarting from scratch.</li>
+            <li><strong>OpenTelemetry integration:</strong> emits standardized telemetry spans for both agent turns and plugins, letting engineering teams monitor latency, tool failures, and execution paths inside the same observability stack used by their backend services.</li>
+          </ul>
+
+          <h4>Choosing an execution model: SDK, Agents API, or Cloud Managed Agents</h4>
+          <p>Three production deployment models represent different degrees of infrastructure ownership. Rather than treating one option as universally best, choose based on how much runtime control, auditability, and operational overhead your team needs:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:180px">Execution model</th>
+                  <th class="prose-column">Core capabilities &amp; controls</th>
+                  <th class="prose-column">Best fit when</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Claude Agent SDK</strong> (TS / Python)</td>
+                  <td>Self-hosted harness inside your service: nested &amp; fork subagents, hooks (<code>PreToolUse</code>, <code>PreSkillShellCommand</code>, <code>Stop</code>), <code>setPermissionMode()</code>, <code>SessionStore</code> resume/rewind, and OpenTelemetry.</td>
+                  <td>You need deep loop control, direct access to internal services, custom security hooks, and integration with your own telemetry stack.</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenAI Agents API</strong></td>
+                  <td>Managed API primitives: background compaction, tool search, programmatic tool calling, isolated subagents, and built-in sandboxes.</td>
+                  <td>You want standard harness primitives over an API while minimizing custom loop orchestration and sandbox maintenance.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cloud Managed Agents</strong> (Bedrock / Codex Cloud)</td>
+                  <td>Shifts execution off developer laptops into isolated, auditable cloud environments: Claude Managed Agents on Amazon Bedrock with <strong>AWS IAM</strong> controls, and Codex Cloud sandboxes for automated background tasks.</td>
+                  <td>Your organization requires centralized audit trails, cloud identity policies (IAM), and strict separation between developer workstations and agent execution.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Both Claude Code and OpenAI Codex share the MCP ecosystem (<code>claude mcp add</code> and <code>codex mcp add</code>). Packaging internal tools as standard MCP servers means your data access and authentication layer stays portable across local CLI sessions, self-hosted SDK services, and cloud managed runtimes without rewriting connectors per vendor.</p>
+
+          <h4>Multi-tenant isolation: prefix cache and memory stores</h4>
+          <p>When multiple organizations share one agent backend, optimizing cost through prompt prefix caching and persistent memory becomes a data-leak vector if tenant boundaries are weak. The non-negotiable rule is to <strong>never share prompt prefix caches or memory stores across tenants</strong>. Host code must bind both cache keys and retrieval filters to <code>tenant_id</code> before calling the model, rather than instructing the model in prose to cite only Company A's records.</p>
+
+          <div class="code-card">
+            <div class="prompt-head"><span>Illustrative pattern · binding tenant_id &amp; hooks in host code</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre>// Host code authenticates the caller and locks scope before invoking the runtime
+const tenantId = verifySessionJwt(req).tenantId;
+
+const session = await sessionStore.openOrResume({
+  sessionId: `${tenantId}:${req.conversationId}`,
+  prefixCacheScope: `tenant:${tenantId}`,      // strict prefix cache isolation
+  memoryFilter: { tenant_id: tenantId },       // mandatory retrieval filter
+  hooks: {
+    PreToolUse: (call) =&gt; assertTenantScope(call, tenantId),
+    PreSkillShellCommand: (cmd) =&gt; allowlistedCommandOnly(cmd),
+    Stop: (state) =&gt; requireVerificationCheck(state)
+  }
+});
+
+// Start read-only; unlock writes only after an explicit approval gate
+session.setPermissionMode("read-only");
+const plan = await session.run(req.task);
+if (plan.approved) {
+  session.setPermissionMode("workspace-write");
+  await session.run("Execute the approved plan");
+}
+// On downstream failure, rewind to a clean checkpoint instead of patching dirty state
+// await sessionStore.rewind(session.id, plan.checkpointId);</pre>
+          </div>
+
+          <p>This pattern highlights the core difference between prompt-level guardrails and harness-level enforcement. Even if an indirect prompt injection inside a retrieved document nudges the model to query another tenant's records or run an unapproved shell command, <code>PreToolUse</code> and <code>PreSkillShellCommand</code> reject the action before it touches real infrastructure. Likewise, when an execution branch fails, <code>SessionStore</code> lets your service rewind to a verified checkpoint rather than letting poisoned turns accumulate in history.</p>
+
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Exact method signatures and configuration flags for Claude Agent SDK, OpenAI Agents API, and Claude Managed Agents on Amazon Bedrock evolve across releases. The snippet above illustrates the architectural contract (binding <code>tenant_id</code> in host code, phase-based permission switching, pre-execution hooks, and session rewind); verify current SDK reference docs and your organization's IAM policies before deploying to production.</p>
+          </div>
+
+          <div class="takeaway" role="note" aria-label="Lesson summary">
+            <p>Express the harness in code (or run it in an IAM-governed managed cloud runtime) so <span class="hl">permission modes, hooks, session rewind, and <code>tenant_id</code> isolation</span> are enforced by the host rather than trusted to model compliance.</p>
+          </div>
+
+          <div class="quiz" data-correct="1">
+            <span class="eyebrow">Quick check</span>
+            <p class="quiz-q">Your team runs a document-analysis agent for 20 enterprise customers on Claude Agent SDK. To cut token cost, an engineer proposes sharing one prompt prefix cache containing sample docs and conversation notes across all customers, adding a system prompt rule telling the model to cite only the active company's data. What is the right call?</p>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Approve the proposal because prompt prefix caching only stores internal attention states and cannot leak data across sessions.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Reject shared caches and memory stores; bind prefix cache keys and retrieval filters to <code>tenant_id</code> in host code before calling the model, and enforce scope in <code>PreToolUse</code>.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Keep the shared prefix cache for cost savings, and enable OpenTelemetry tracing to alert the team after any cross-tenant leak occurs.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Switch the entire runtime to <code>setPermissionMode()</code> in read-only mode so the model cannot access another customer's documents.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because multi-tenant isolation forbids sharing prefix caches or memory stores across tenants and requires binding tenant_id in host code plus enforcing scope in PreToolUse before execution. A is wrong because sharing cached prefixes or memory with tenant data creates cross-tenant leakage that prompt instructions cannot reliably block. C is wrong because OpenTelemetry observes and traces incidents after the fact rather than preventing data leaks. D is wrong because read-only mode only blocks writes and does not prevent unauthorized reads without tenant_id filtering."></div>
+          </div>
+        </div>
+        <div class="lesson-nav" data-navfor="m6-l2"></div>
       </article>
 
       <!-- ============ CHAPTER 7 ============ -->
@@ -1880,7 +2064,7 @@ trust_level = "untrusted"</pre></div>
 
           <div class="callout info">
             <div class="callout-title">Cognition case · many agents read, one agent writes</div>
-            <p>Cognition (04/2026) <em>narrowed</em> its own 2025 "don't build multi-agents" advice — they don't retract the old warning, they carve out a narrower class of patterns that does work: <em>"multiple agents contribute intelligence to a task while writes stay single-threaded"</em>. The dividing line they report is <strong>reading versus writing</strong>: many agents <em>reading</em> in parallel (exploring, mapping a codebase, reviewing) don't collide, while many agents <em>writing</em> into one file tree produce conflicts and contradictory decisions. That is exactly the shape of the five patterns above: the scout and the reviewer are READ agents, the builder is the WRITE agent, and worktrees exist precisely to keep write streams apart. This is one company's published experience rather than a controlled result — but it matches something you can measure yourself: count merge conflicts as you add agents that write concurrently.</p>
+            <p>Cognition (04/2026) narrowed its earlier multi-agent warning into a clear split between <strong>reads and writes</strong>: many agents <em>reading</em> in parallel (scouting, mapping, reviewing) contribute intelligence without colliding, while <em>writes</em> stay single-threaded or isolated via worktrees to avoid merge conflicts.</p>
           </div>
 
           <div class="callout warn"><div class="callout-title">The reality of cost &amp; risk</div><p><strong>Cost:</strong> parallel agents burn the rate limit <em>in parallel</em> — doubling the agents doubles the rate of consuming your quota. <strong>Risk:</strong> more parallel branches = more merges = more conflicts &amp; integration points. Use parallelization when the work is <em>independent</em> and coordination costs are acceptable.</p></div>
@@ -1890,18 +2074,23 @@ trust_level = "untrusted"</pre></div>
             <p>Pick a change with a security angle (handling user input, auth, uploads). Build it with one tool. Then open the <em>other</em> tool with a review prompt focused only on security, <em>without</em> pasting the design rationale. Note what the independent reviewer finds, what it misses, and verify each finding with a test or documentation.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Cognition's "many read, one writes" observation (04/2026) is one company's field report, not a controlled study. Switching tools or models alone does not guarantee statistically independent errors — real independence comes from isolating the review context and running a separate verifier.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Separate builder and reviewer so the reviewer gets <span class="hl">acceptance criteria + diff + evidence</span> instead of all of the builder's self-justification. You can use a new session, a subagent or a different tool; what matters is an independent context and verifier. A scout helps map unknown territory; sync/async is chosen by the need to steer and the level of risk.</p>
+            <p>Separate builder and reviewer so the reviewer gets <span class="hl">acceptance criteria + diff + evidence</span> in a clean context instead of the builder's rationale; use scouts for unknown areas and choose sync/async by steering need.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">You ask an agent to design an auth endpoint and then ask that same agent to security-review it in the same session. It reports "no issues". Why should you be suspicious, and what do you do?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>It's fine — designing and reviewing in one session is efficient.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>The reviewer is sharing the builder's assumptions and self-justification. Create a fresh review session/context, feed only the acceptance criteria, diff and evidence; require running a separate security verifier. You can use the same model, a subagent or a different tool.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>You need a smarter model.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Security review should come later, once the implementation is done.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="A reviewer using the builder's whole context can inherit the same assumptions and be anchored to the earlier rationale. Separate the review context, feed acceptance criteria + diff + evidence, then run a separate security verifier. Swapping the tool logo doesn't create independence on its own; designing the context and the check is what creates it."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Keep the same session to save tokens and ask the agent to adopt a security-auditor persona with an OWASP checklist.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Open a fresh review context with only acceptance criteria, diff and evidence, then run an independent security verifier.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Run <code>/compact</code> inside the current session and ask the same agent to re-check the summarized auth design.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Skip design-stage security review and wait until the full feature is merged before asking another agent to audit it.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because isolating context removes the builder's assumptions and self-justification while an independent verifier tests the auth boundary. A is wrong because role-playing in the same thread retains prior anchoring. C is wrong because compaction preserves the builder's own conclusions. D is wrong because delaying auth review until after merge raises remediation cost."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m7-l1"></div>
@@ -1977,18 +2166,23 @@ trust_level = "untrusted"</pre></div>
             <p>Pick a feature you're about to build. Session 1: <em>only</em> brainstorm options + draft the PRD, no code. Have a second agent review the PRD as a security + QA role. Session 2 (fresh): implement against the finalized PRD. Compare with the old "think and code at once" habit — did rework, quality and review time improve or regress?</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>Reviewing a spec in a separate context surfaces missing criteria early when requirements are ambiguous, but it does not guarantee a bug-free implementation; always check both the spec and runtime evidence before changing process.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Use AI to examine requirements <span class="hl">before coding</span> when uncertainty is high. Review acceptance criteria, then implement and verify. Keep the spec in an artifact and update it when evidence changes; measure the value of this workflow rather than assuming one SDLC phase always wins.</p>
+            <p>Validate requirements with AI <span class="hl">before coding</span> when uncertainty is high, lock acceptance criteria in a living artifact, and only then move to implementation and verification.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">Your agent builds CSV import code that runs but misses encoding, missing-column and large-file cases. The prompt was detailed. What should you do next?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>The model isn't good enough — switch to a stronger model.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>The prompt should be longer, with even more specific requirements.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Inspect the acceptance criteria and trace: were encoding, missing columns and file-size limits specified and tested? Review missing requirements separately, then fix and verify the implementation; the symptom alone does not identify the root cause.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>You need more code review — fix the bugs after it's done.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="A detailed prompt is not evidence of complete requirements or correct implementation. Check the spec, tests and tool trace to distinguish missing criteria from implementation errors. Separate review can help expose gaps; verify its findings. Code review and model/tool limitations remain relevant."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Rewrite a longer prompt in the same chat session listing extra constraints for every CSV edge case you noticed.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Open a fresh code-review session to patch encoding, missing columns, and file limits directly on the current branch.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Check acceptance criteria, tests and trace to see if those cases were specified, update the spec, then fix and verify.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Keep the existing spec unchanged and add an automatic retry loop in the harness whenever a malformed CSV fails.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because you must separate missing spec criteria from implementation bugs before patching. A is wrong because stuffing more rules into the same chat bloats context without fixing testable criteria. B is wrong because patching code directly leaves the spec gap intact. D is wrong because retrying without explicit acceptance criteria repeats the same incomplete assumptions."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m8-l1"></div>
@@ -2066,17 +2260,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Architecture is <span class="hl">constrained search</span>. Let AI <span class="hl">widen the options</span> and play <span class="hl">multiple expert personas</span> (each role a subagent) to critique the design; you hold the decisions &amp; trade-offs. Record them as ADRs, draw diagrams as code.</p>
+            <p>Use AI to <span class="hl">widen architecture options</span> and run <span class="hl">multiple persona-subagents</span> against real constraints; arbitrate trade-offs yourself, record them in ADRs, and keep diagrams as code.</p>
           </div>
 
           <div class="quiz" data-correct="0">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">You want AI to help choose between 3 architectures for a new system. The most effective way to use AI?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Spawn multiple persona-subagents (SRE, security, cost) to critique all 3 options against the real constraints; use the output to write an ADR; you arbitrate &amp; decide.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Ask "which architecture is best?" and follow the answer.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Let AI choose and implement it right away for speed.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Pick the architecture you know best, skip AI at this step.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="AI is strong at widening the search space and playing multi-perspective experts, weak at bearing the trade-offs against your real context. 'Which architecture is best?' yields a context-free average answer. A persona panel critiquing each option against specific constraints (operations, security, cost) surfaces real risks; you — the one who knows the context — arbitrate and decide, recording it as an ADR."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Spawn persona-subagents (SRE, security, cost) to critique all 3 options against real constraints, then write an ADR.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Describe the problem in one prompt and ask the AI to score and rank all 3 options so you adopt the highest scorer.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Have an agent build a quick working prototype of the most popular architecture and decide later from benchmarks.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Skip AI consultation to avoid generic advice and immediately choose the architecture your team already knows best.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="A is right because isolated persona critiques surface risks per constraint while you own the trade-off in an ADR. B is wrong because a single-prompt scorecard yields a context-free average answer. C is wrong because prototyping before checking constraints locks you into a premature option. D is wrong because skipping AI forfeits wider option exploration and early blind-spot detection."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m9-l1"></div>
@@ -2154,17 +2348,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>When using an agent, you <span class="hl">steer the loop of writing and checking code</span>. <span class="hl">Tests are an executable spec</span> + an automatic feedback loop; <span class="hl">plan mode</span> locks the strategy before touching code; <span class="hl">worktrees</span> enable parallel refactors; compaction fights degradation.</p>
+            <p>Steer implementation loops with <span class="hl">tests as executable specs</span>, lock strategy upfront in <span class="hl">plan mode</span>, isolate independent refactors in <span class="hl">worktrees</span>, and compact when history degrades quality.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">You hand the agent a ~1000-line refactor across many files. After 40 minutes it drifts, edits unrelated files, and breaks something that was working. What went wrong and how do you fix it?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>The model isn't good enough — switch to Opus.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Inspect the trace for unclear requirements, missing feedback or unhelpful history. Clarify the plan and run appropriate checks after changes; use worktrees for independent tasks and compact when evidence calls for less context.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Refactoring isn't a fit for AI — do it by hand.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Raise the agent's max iterations.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Drift can come from an unclear plan, missing feedback or context bloat. Inspect the trace to test these hypotheses; this symptom alone does not rule out model limitations. Plan mode locks the strategy before touching code (avoiding random trial-and-error). Tests after each file give an objective right/wrong signal (a hook automates it). A worktree isolates independent parts. Compaction fights the context rot of a long session. Change the model or iteration budget only if the trace/eval supports that hypothesis."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Raise the iteration cap and token budget so the agent has enough turns to revisit and repair the broken files.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Check the trace for drift, lock the strategy in plan mode, run test hooks after edits, and isolate work in worktrees.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Split the prompt into 10 sequential requests inside the same long chat so the agent retains full project history.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Avoid using agents on refactors above 500 lines because models cannot maintain consistency across multiple files.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because drift stems from missing plans, missing test feedback, or bloated context; locking a plan, running test hooks, and isolating independent pieces addresses all three. A is wrong because more iterations without objective checks spread errors further. C is wrong because 10 turns in one long thread worsens context rot. D is wrong because large refactors succeed when bounded by tests, plans, and worktrees."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m10-l1"></div>
@@ -2206,7 +2400,7 @@ trust_level = "untrusted"</pre></div>
 
           <div class="callout info">
             <div class="callout-title">Cognition case · a reviewer with separate context</div>
-            <p>Cognition reports (04/2026) that a reviewer running on a <em>clean context</em> (blind to the builder's design rationale) catches on average about <strong>2 bugs per PR</strong>, roughly <strong>58% of which they classify as serious</strong>, and works <em>better</em> when it does not share context with the builder. The same team also reversed its 2025 anti-multi-agent advice toward "many agents READ, one agent WRITES" (Chapter 7) — and a reviewer is a textbook READ agent. These are one company's numbers on their own codebase, so read them as a direction. The part worth carrying over is that <strong>the independence lives in the context, not in swapping tool logos</strong>.</p>
+            <p>Cognition reports (04/2026) that a reviewer running on a <em>clean context</em> (blind to the builder's design rationale) catches about <strong>2 bugs per PR</strong> on average, roughly <strong>58% classified as serious</strong>, and outperforms a shared-context reviewer. The core lesson is <strong>context independence</strong>, not swapping tool logos.</p>
           </div>
 
           <figure class="figure">
@@ -2252,18 +2446,23 @@ trust_level = "untrusted"</pre></div>
             <p>For an existing AI feature: collect 20 real inputs (including a few that once went wrong). Record the expected outputs. Write a simple scoring script. Now change one thing in the prompt and re-run — you'll see immediately whether it improves or regresses, instead of guessing.</p>
           </div>
 
+          <div class="callout info">
+            <div class="callout-title">Limits</div>
+            <p>The ~2 bugs/PR and 58% serious figures (04/2026) are Cognition vendor metrics on their codebase. Isolating context reduces anchoring to the builder's rationale but does not guarantee statistical independence because models can share training blind spots; for evals, a single before/after pair cannot isolate a unique cause unless fixtures and expected outcomes are frozen and reviewed.</p>
+          </div>
+
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Separate the reviewer from the builder, split review by lens when it's genuinely needed, and verify findings through a builder→validator chain. AI can suggest edge cases; the owner decides which behavior matters and which threshold is enough to ship. AI features need <span class="hl">evals as regression tests</span>.</p>
+            <p>Separate the reviewer from the builder, split review by lens when risk warrants it, verify every finding with evidence, and run <span class="hl">evals as regression tests</span> for AI features.</p>
           </div>
 
           <div class="quiz" data-correct="1">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">Your team wants to add "AI review" to the process. Someone proposes: have the same agent that wrote the code review it, then open the PR. What's the problem, and a better way?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>No problem — self-review is enough and saves time.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Self-review can preserve the builder's assumptions. Add a separate review context with a focused checklist; use extra lenses where risk justifies them, then reproduce and validate each finding.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>AI shouldn't review — only humans review.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>One review is enough, multi-perspective is a waste.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Separate context can reduce anchoring in the builder's reasoning, but does not guarantee statistical independence or more bugs found. Self-review may help too. Evaluate missed bugs and false positives, and accept only evidence-backed findings."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Having the builder self-review is enough if you append a security and performance checklist to the end of its session.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Use a fresh review context with a focused checklist (adding lenses for high risk) and verify each finding with evidence.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Keep AI out of code review altogether and rely only on humans, since AI reviewers fabricate issues and cannot be trusted.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Run every review criterion together in one broad prompt so separate lenses do not duplicate comments on the same diff.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="B is right because a separate context reduces anchoring to the builder's assumptions and verification filters out false positives. A is wrong because self-review in the same thread inherits prior assumptions. C is wrong because AI reviewers add value on repeatable checklists when findings are verified. D is wrong because combining every criterion in one pass misses specialized risks on large PRs."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m11-l1"></div>
@@ -2334,17 +2533,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>AI is easier to check where there's a <span class="hl">clear signal</span> (CI diffs, logs, incidents). Use it to assist analysis, keep humans in the high-risk decision loop. AI features also need <span class="hl">observability + a hard cost ceiling</span>.</p>
+            <p>Place AI at operational points with a <span class="hl">clear signal</span> (CI diffs, logs, incidents), keep humans in high-risk decisions, and enforce <span class="hl">observability + a hard cost ceiling</span> on the AI features themselves.</p>
           </div>
 
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">You want to bring AI into operations. Which is the <em>safest and most valuable</em> application point to start with?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Give the agent the power to auto-rollback production when it sees an error.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Let the agent auto-merge a PR if the AI review says "OK".</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Generate runbooks from scattered knowledge &amp; postmortems, and PR review that auto-labels risk (suggestions, no auto-merge) — work with a clear signal, humans still hold the final decision.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Give the agent full on-call authority in place of a human.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="A good starting point is work with a clear objective signal AND that keeps humans in the high-risk decision loop. Runbook generation and risk-labeling PR review hit both criteria: high value, low risk, no dangerous authority handed to the model's judgment. Auto-rollback, auto-merge, or replacing on-call all hand high-risk authority to the model — violating the 'authorization belongs to the harness/human, not the model' principle (Chapter 4)."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Grant the agent permission to automatically roll back production deploys whenever 5xx error rates cross a threshold.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Configure CI so the agent automatically merges any pull request once both unit tests and AI review pass.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Draft runbooks from postmortems and label PR risks as suggestions while keeping humans in the final decision loop.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Assign the agent to overnight on-call shifts so it can triage alerts and restart unhealthy production services directly.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because runbook drafting and risk-labeling PR review use clear objective signals (logs, diffs) while keeping humans in control of high-risk actions. A, B, and D hand high-impact execution authority directly to model judgment, violating the harness-authorization rule."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m12-l1"></div>
@@ -2427,17 +2626,17 @@ trust_level = "untrusted"</pre></div>
           </div>
 
           <div class="takeaway" role="note" aria-label="Lesson summary">
-            <p>Individual skill doesn't spread on its own. Bring AI to a team through <span class="hl">standards → a learn-by-doing pilot → a mentored rollout</span>; measure <span class="hl">team-level success</span>, not lines of code; and know <span class="hl">when NOT to use AI</span>. The tool only amplifies; <span class="hl">discipline decides what gets amplified</span>.</p>
+            <p>Roll out AI to a team in three phases — <span class="hl">standards → learn-by-doing pilot → mentored rollout</span> — measure <span class="hl">team-level outcomes</span> instead of lines of code, and define <span class="hl">when not to use AI</span>.</p>
           </div>
 
           <div class="quiz" data-correct="3">
             <span class="eyebrow">Quick check</span>
             <p class="quiz-q">Your boss wants to measure the team's AI adoption. Someone proposes tracking "lines of AI-generated code per week". Why is this a bad metric, and what should you measure?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>It's not bad — more AI code = higher productivity.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Just measuring the total API bill is enough.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Measure the hours saved as self-reported by the agent.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Lines of code is a counterproductive metric (it encourages bloated, hard-to-maintain code). Measure team-level outcomes: lead time, escaped-to-prod defect rate, review health, cost/outcome (per merged PR, per closed ticket) — and watch for skill atrophy.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="Lines of code/week rewards exactly what we don't want: more code, more bloat, harder to maintain — and AI generates volume very easily. A good metric ties to OUTCOMES at the team level: shorter lead time, fewer defects escaping to prod, healthy review, and cost per unit of value (merged PR/closed ticket). Also watch for skill atrophy so today's 'productivity' doesn't become tomorrow's technical &amp; cognitive debt."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>It is a solid early metric because the share of AI-generated lines directly reflects engineering adoption speed.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Replace it with the total monthly API bill so leadership can track AI spend across the engineering group directly.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Track suggestion acceptance rate together with hours saved self-reported by engineers at the end of each sprint.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Line count rewards bloat; measure lead time, escaped prod defects, review health and cost per merged PR instead.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="D is right because team-level metrics must track real delivery outcomes (lead time, escaped defects, review health, cost per merged PR). A is wrong because raw code volume does not equal quality or delivery speed. B is wrong because total spend ignores value delivered. C is wrong because acceptance rates and self-reported hours miss rework and escaped bugs."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m13-l1"></div>
@@ -2516,11 +2715,11 @@ trust_level = "untrusted"</pre></div>
           <div class="quiz" data-correct="2">
             <span class="eyebrow">Quick check · cross-chapter synthesis</span>
             <p class="quiz-q">An AI feature running in prod suddenly returns skewed results after you "just added a few documents to the context to be safe". What's the right diagnosis &amp; fix sequence, combining what you've learned?</p>
-            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Rewrite the system prompt tighter and switch to a stronger model, then redeploy immediately.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Add even more documents so the model has enough context, and raise max_tokens so it thinks harder.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Diagnose bottom-up: inspect the <em>actual context</em> (Ch.1–2) — the added documents may introduce stale facts, conflicting instructions or positional noise; compare against the prior payload; log what's being loaded, trim it, place the key part at the start/end; build an <em>eval</em> (Ch.11) to measure regression; and have an <em>independent</em> tool (Ch.7,11) review the change before it hits prod.</span></button>
-            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>A rollback is enough — the problem will fix itself once the added documents are removed, no measurement or verification needed.</span></button>
-            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="This is a synthesis test: 'add documents to be safe' is exactly the reflex Chapter 2 warns about — added context may introduce stale facts, conflicts or position-sensitive failures; the symptom does not establish which cause applies. The right sequence is to diagnose bottom-up (Ch.1): see what the context actually holds before touching the prompt or the model. Then make the fix measurable with an eval (Ch.11) so you're sure it improved and didn't regress, and have an independent tool review the change (Ch.7,11) before prod. A plain rollback restores the state but gives you no understanding — and you'll repeat the mistake."></div>
+            <button class="quiz-opt" onclick="quizPick(this,0)"><span class="quiz-letter">A</span><span>Tighten the system prompt with new few-shot examples covering the added documents, redeploy, and monitor feedback.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,1)"><span class="quiz-letter">B</span><span>Switch to top-50 RAG over the full document store with prompt caching so the model gets broad context at low cost.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,2)"><span class="quiz-letter">C</span><span>Inspect the actual context payload vs before, trim noise and move key facts to start/end, then verify via eval and review.</span></button>
+            <button class="quiz-opt" onclick="quizPick(this,3)"><span class="quiz-letter">D</span><span>Roll back the added documents immediately to restore production and close the incident without building an eval.</span></button>
+            <div class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true" data-explain="C is right because bottom-up diagnosis checks the actual context payload for stale facts, conflicts, or positional drift, trims it, and validates via eval plus independent review. A is wrong because editing the prompt ignores the context-layer cause. B is wrong because top-50 RAG adds noise without resolving source conflicts. D is wrong because rolling back without measuring leaves the root cause unverified."></div>
           </div>
         </div>
         <div class="lesson-nav" data-navfor="m14-l1"></div>
@@ -2563,6 +2762,7 @@ const LESSONS=[
   {id:'m5-l1', mod:5, part:'Part II · Mastering the tools', title:'Claude Code · Layered architecture', desc:'CORE / DELEGATION / EXTENSION — CLAUDE.md, Skills, subagents, worktrees, MCP, ToolSearch, async.'},
   {id:'m5-l2', mod:5, part:'Part II · Mastering the tools', title:'Trimming · Context across model generations', desc:'The arbitration cost when sources conflict; six shifts Anthropic describes; auditing CLAUDE.md with six labels; the boundary that stays uncut.'},
   {id:'m6-l1', mod:6, part:'Part II · Mastering the tools', title:'Codex · Work environments & safety bounds', desc:'Work surfaces, Agents API harness primitives, AGENTS.md as a map, sandbox/approval and sync vs async.'},
+  {id:'m6-l2', mod:6, part:'Part II · Mastering the tools', title:'Claude Agent SDK & Managed Agents: Harness as Code', desc:'Nested/fork subagents, hooks, setPermissionMode, SessionStore rewind, OpenTelemetry, cloud managed agents, and multi-tenant isolation.'},
   {id:'m7-l1', mod:7, part:'Part II · Mastering the tools', title:'Combining Claude Code + Codex', desc:'Cross-tool builder+reviewer, scout, parallel worktrees, sync+async, the reality of cost.'},
   {id:'m8-l1', mod:8, part:'Part III · Applying it to the SDLC', title:'Discovery & Specification', desc:'Separating the spec/code phases, brainstorm, scout, a living PRD, multi-perspective review.'},
   {id:'m9-l1', mod:9, part:'Part III · Applying it to the SDLC', title:'Architecture & Design', desc:'Constrained search, ADRs, expert personas, threat modeling, diagrams as code.'},
